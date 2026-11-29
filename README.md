@@ -1,3 +1,5 @@
+Prepared for review: **v60 / 60.0.0**. [User Master password policy](docs/REVIEW-v60.md). Includes pending v59 safeguards; not deployed.
+
 Prepared for review: **v59 / 59.0.0**. [Safeguards and SQL migration review](docs/REVIEW-v59.md). Not deployed; production approval is required.
 
 Current release: **v58.1 / 58.1.0**. [Project monitoring and first-load fix](docs/RELEASE-v58.1.md).
