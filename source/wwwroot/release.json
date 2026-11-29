@@ -1,9 +1,8 @@
 {
-  "version": "60.0.0",
-  "label": "v60",
-  "previous_application": "v59 review / production v58.1",
+  "version": "57.0.0",
+  "label": "v57",
+  "previous_application": "v56",
   "required_database_patch": "v35",
-  "optional_database_migration": "database/20-Project-Configuration-v59.sql (project metadata only; password policy needs no schema migration)",
-  "date": "2026-11-29",
-  "features": "User Master workspace password policy (6\u2013128 minimum, default 15), owner-only audited setting, matching server/create/reset/change validation; includes pending v59 safeguards"
+  "date": "2026-11-26",
+  "features": "Company-aware daily/activity/task, self-work, follow-up and weekly allocation; direct project-level work without company selection when tracking is disabled"
 }

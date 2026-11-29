@@ -1,12 +1,4 @@
-Prepared for review: **v60 / 60.0.0**. [User Master password policy](docs/REVIEW-v60.md). Includes pending v59 safeguards; not deployed.
-
-Prepared for review: **v59 / 59.0.0**. [Safeguards and SQL migration review](docs/REVIEW-v59.md). Not deployed; production approval is required.
-
-Current release: **v58.1 / 58.1.0**. [Project monitoring and first-load fix](docs/RELEASE-v58.1.md).
-
-Previous release: **v58 / 58.0.0**. [Project monitoring and installation](docs/RELEASE-v58.md).
-
-Previous release: **v57 / 57.0.0**. [Allocation tracking modes and installation](docs/RELEASE-v57.md).
+Current release: **v57 / 57.0.0**. [Allocation tracking modes and installation](docs/RELEASE-v57.md).
 
 Previous release: **v56 / 56.0.0**. [Project and company masters: update guide](docs/RELEASE-v56.md).
 
