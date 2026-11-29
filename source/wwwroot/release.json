@@ -1,8 +1,9 @@
 {
-  "version": "58.1.0",
-  "label": "v58.1",
-  "previous_application": "v58",
+  "version": "60.0.0",
+  "label": "v60",
+  "previous_application": "v59 review / production v58.1",
   "required_database_patch": "v35",
-  "date": "2026-11-27",
-  "features": "Company-wise and consolidated project monitoring; project-level views/reports/exports without company fields when tracking is disabled; shared mobile monitoring; immediate monitoring navigation on initial load"
+  "optional_database_migration": "database/20-Project-Configuration-v59.sql (project metadata only; password policy needs no schema migration)",
+  "date": "2026-11-29",
+  "features": "User Master workspace password policy (6\u2013128 minimum, default 15), owner-only audited setting, matching server/create/reset/change validation; includes pending v59 safeguards"
 }
