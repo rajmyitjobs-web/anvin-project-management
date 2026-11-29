@@ -1,9 +1,9 @@
 {
-  "version": "61.0.0",
-  "label": "v61",
-  "previous_application": "v60 review / production v58.1",
+  "version": "62.0.0",
+  "label": "v62",
+  "previous_application": "v61.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/20-Project-Configuration-v59.sql (project metadata only; password policy needs no schema migration)",
   "date": "2026-11-29",
-  "features": "Shared Activity Status and Update Actual editor: one activity date, hours, status, completion, remarks, optional follow-up; includes pending v59 safeguards and v60 password policy"
+  "features": "Independent own/all timesheet viewing and Excel export permissions; server-scoped employee reports; PM, CTO and CEO all-employee scope"
 }

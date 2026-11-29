@@ -1,0 +1,37 @@
+MY PROJECT MANAGEMENT v62.0.0 — TIMESHEET PERMISSIONS
+Review update based on deployed v61.0.0. Not deployed by this package.
+
+Administration > Role permissions now has three independent controls:
+- View own timesheet: enabled by default for existing active roles.
+- View all employee timesheets: enabled by default for Project manager, CTO and
+  CEO only. Other roles, including Project lead, remain own-only even if granted
+  project visibility, allocation permissions or a forged all-timesheet flag.
+- Export timesheets to Excel: enabled by default for existing active roles;
+  requires timesheet viewing access. Independent of Export reports.
+
+The workspace owner retains full access. Clearing an executive/manager's all-view
+permission reduces them to own-only, provided own-view remains enabled. Custom
+roles are own-only. Role delegation does not grant global timesheet access.
+
+The server supplies a scoped, read-only timesheet projection from saved actual
+allocations, including executive access to projects outside normal project scope.
+Excel export rechecks the user's current permissions and date/employee filters on
+an authenticated server RPC. Own-only users cannot request another employee ID.
+General project/task access and actual-update permissions are unchanged; existing
+project access may independently expose project work details in other modules.
+Only timesheet reports and their exports use these new controls.
+
+No tables, columns or SQL migration required. Role flags use the existing
+Workspaces.SettingsJson.rolePermissions; timesheets continue to derive from
+WorkspaceRecords task allocation actuals. Existing settings use defaults until
+saved in Role permissions. Existing hours, billing and audit history are retained.
+
+Staging installation: back up existing site and SQL database. Stop the review
+IIS pool, copy publish/ files over the existing publish directory, preserve
+appsettings*.json, web.config, Keys and App_Data, then restart. Reload desktop
+with Ctrl+F5 and reopen installed mobile apps. Confirm Version 62.
+
+Verify with consultant/project-lead and PM/CTO/CEO logins, date ranges, multiple
+employees, view/export permissions disabled, and existing actual corrections.
+Automated domain/browser/security checks accompany this update. Real IIS/SQL
+staging verification remains pending. Production deployment requires approval.

@@ -1,5 +1,5 @@
-My Project Management v61
-Application version: 61.0.0
-Base: production v58.1 plus pending v59 and v60 review updates
+My Project Management v62
+Application version: 62.0.0
+Base: v61.0.0
 Prepared: 29 November 2026 (Qatar)
-Review candidate. No production deployment is authorized by this package.
+Timesheet permissions review update.
