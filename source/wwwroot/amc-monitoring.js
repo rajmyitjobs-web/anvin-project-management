@@ -1,6 +1,5 @@
 /* Release v24: AMC contract cycles, session compliance and weekly suggestions. */
 window.APP_RELEASE={version:'61.0.0',label:'v61',date:'2026-11-29'};
-window.APP_RELEASE={version:'60.0.0',label:'v60',date:'2026-11-29'};
 permissionLabels.viewAmcCompliance='View AMC visit/hour compliance and alerts';for(const role of ['Project manager','Project lead','ERP consultant'])defaultPermissions[role].viewAmcCompliance=role!=='ERP consultant';
 function syncAmcPermissions(d=data){for(const r of ['Project manager','Project lead','ERP consultant']){d.rolePermissions[r]??={};if(d.rolePermissions[r].viewAmcCompliance===undefined)d.rolePermissions[r].viewAmcCompliance=r!=='ERP consultant';}}
 const amcSnapshot=applySharedSnapshot;applySharedSnapshot=function(s){syncAmcPermissions(s.data);return amcSnapshot(s);};
