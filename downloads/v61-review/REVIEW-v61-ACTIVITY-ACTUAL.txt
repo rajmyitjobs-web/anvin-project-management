@@ -1,0 +1,61 @@
+MY PROJECT MANAGEMENT — v61.0.0 REVIEW CANDIDATE
+Prepared: 29 November 2026 (Qatar)
+Production remains v58.1.0. Do not deploy without approval.
+
+WHAT CHANGED
+Activity Status, Update Actual and completion-only task updates now open the same
+editor on desktop and mobile. Enter status, completion %, one activity date,
+actual hours and remarks. Next-session date/hours and manager follow-up reminder
+are optional, grouped below the main fields. No start/end time or session-unit
+entry is required. Saved actuals load for editing; planned hours are suggested
+only for work not previously reported. Use Status only / 0 hours when appropriate.
+
+Select an employee/allocation if the activity has multiple daily allocations.
+Consultants can update their own work. Managers need the existing actual-time
+correction right to change other employees' actuals. Existing client deduction
+permissions remain in force. For shared client work choose Yes or No separately
+for each employee; all reported employee hours remain in timesheets. Internal
+hours are confirmed as no client deduction. Company context appears only when
+company-wise tracking is enabled.
+
+Saving corrects the selected allocation's hours rather than appending another
+legacy session. Timesheets and monitoring continue to use that allocation.
+Repeated unchanged saves do not add an actual-history entry. Historical sessions
+remain available under Recorded work and instructions. Existing task, allocation,
+company and calendar identities are preserved. No allocations are fabricated for
+legacy activities without daily work: allocate daily work first to record hours.
+Completion-only sign-off tasks keep zero hours and stay out of timesheet totals.
+
+A confirmed next-session date/hours creates or updates a date-only calendar
+reminder for this allocation. It does not record worked hours or automatically
+create a new daily allocation. Plan the next visit's allocation separately. Pending
+client confirmation or Open status clears that allocation's confirmed reminder
+where permissions allow. Other employees' reminders and past meetings are retained.
+Manager reminder dates remain the existing project/task-level follow-up field.
+
+SERVER VALIDATION / DATABASE
+Existing server-side actual, audit, status, employee and billing validation stays
+active. Changed next-session values are checked for valid date/time and 0.01–8
+hours; unchanged historical reminder values are preserved. Hours-only calendar
+entries do not reserve a clock-time appointment. Uses existing task/allocation
+fields in dbo.WorkspaceRecords.PayloadJson. No v61 SQL schema migration is needed.
+This cumulative review also includes pending v59 configuration safeguards and
+v60 User Master password policy; see their included review guides. The optional
+v59 metadata script is preview-only by default and is never run by this package.
+
+INSTALL ONLY IN AN APPROVED REVIEW/STAGING ENVIRONMENT
+1. Back up the database and existing site files; keep a rollback copy/version.
+2. Stop the review IIS application pool; copy publish/ over the existing review
+   publish directory. Preserve appsettings*.json, web.config, Keys and App_Data.
+   These environment-specific files are deliberately excluded from this update.
+3. Restart the review pool. Reload desktop/mobile; check Version 61. Clear stale
+   mobile site cache/reopen the installed app if it still shows the old form.
+4. Verify own and manager updates, shared client deductions, timesheet totals,
+   follow-up calendar changes and both company modes on a staging SQL database.
+5. Production deployment requires separate approval. No hosting or CI changes.
+
+VALIDATION
+See PR validation results for Release build, existing browser and security suites,
+new shared-editor regression tests and server next-session validation tests.
+A real Windows IIS / SQL Server staging round trip remains a deployment check;
+no production SQL or application deployment was performed.
