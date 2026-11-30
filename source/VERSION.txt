@@ -1,5 +1,5 @@
-My Project Management v62
-Application version: 62.0.0
-Base: v61.0.0
-Prepared: 29 November 2026 (Qatar)
-Timesheet permissions review update.
+My Project Management v63
+Application version: 63.0.0
+Base: v62.0.0
+Prepared: 30 November 2026 (Qatar)
+Grouped permissions and Activity Master access review update.
