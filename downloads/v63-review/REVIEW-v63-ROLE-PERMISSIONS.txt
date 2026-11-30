@@ -1,0 +1,47 @@
+MY PROJECT MANAGEMENT v63.0.0 — GROUPED ROLE PERMISSIONS
+Review update based on deployed v62.0.0. Not deployed by this package.
+Prepared: 30 November 2026 (Qatar).
+
+Role permissions are now grouped under:
+Visibility & dashboards; Masters & setup; Projects & planning; Daily work & actual
+updates; Timesheets; Meetings & calendar; Change requests & approvals; Reports &
+AMC monitoring; Users & administration; Delete records.
+The existing checkbox keys, role mappings, save behavior and reserved timesheet
+controls are preserved. Every permission appears once; future unknown permissions
+fall under Other permissions.
+
+ACTIVITY MASTER ACCESS FIX
+Previously Maintain activity master also required View all projects. The menu,
+form, server save and Excel import now accept Maintain activity master alone.
+Do not enable all-project visibility just to let someone maintain activities.
+The activity catalog remains a shared list for the workspace. A rename updates
+existing activity references on the server while preserving task IDs, allocation
+actuals and history; unrelated project data is not exposed to the maintainer.
+Revoked permissions and inactive accounts/roles remain denied. The existing
+Module Master visibility requirement and other permissions are unchanged.
+
+HOW TO ASSIGN
+Owner: Administration > Role permissions > Masters & setup > Maintain activity
+master. Tick the person's assigned role and Save permissions. The user can
+refresh or sign in again and open Masters & Setup > Activity master.
+
+Permissions apply to ALL users in the selected role, not just one person. For
+one consultant: create a separate role in Role master with Consultant/ERP
+consultant base scope, grant that role only the intended permissions, and assign
+it to the person in User master. Existing consultant-role members are unchanged.
+No account credentials or role assignments are changed automatically.
+
+DATABASE / INSTALLATION
+No SQL table, column or schema migration. Existing Workspaces.SettingsJson role
+permissions and activity catalog remain in use; existing transactions are kept.
+Back up the staging site and database. Stop the staging IIS pool, copy publish/
+over the existing publish directory, preserve appsettings*.json, web.config,
+Keys and App_Data, then restart. Reload with Ctrl+F5; confirm Version 63.
+Hosting and CI/CD settings are unchanged. Production deployment needs approval.
+
+VALIDATION
+Release build, browser tests (group/save parity, consultant menu/form/import and
+revoked access), domain tests (server catalog/import access, unseen reference
+rename without project visibility, unchanged actuals and denial checks), login
+security integration tests and Windows x64 publish. Real IIS/SQL staging
+verification remains a deployment check; no production SQL was executed.
