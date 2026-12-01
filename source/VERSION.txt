@@ -1,5 +1,5 @@
-My Project Management v64
-Application version: 64.0.0
-Base: v63.0.0
+My Project Management v65
+Application version: 65.0.0
+Base: v64.0.0
 Prepared: 1 December 2026 (Qatar)
-Confirmed role permission saving and access inspection review update.
+Access management and duplicate lead-role merge review update.
