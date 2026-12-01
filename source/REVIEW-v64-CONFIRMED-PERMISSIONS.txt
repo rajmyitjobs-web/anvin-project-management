@@ -1,0 +1,54 @@
+MY PROJECT MANAGEMENT v64.0.0 — CONFIRMED PERMISSION SAVES
+Review update based on deployed v63.0.0; not deployed by this package.
+Prepared: 1 December 2026 (Qatar).
+
+PROBLEM ADDRESSED
+The old permission form showed a success toast immediately after changing browser
+state, before the shared database write finished. On a failed write the owner
+could see checked boxes while another login still received old permissions.
+Also, a background snapshot could redraw a permission form with unsaved edits.
+These are confirmed code paths; the specific cause in a user's existing account
+must be verified from saved database permissions, not inferred from checkboxes.
+
+CHANGES
+Shared-mode Save permissions now waits for prior pending saves, writes the role
+settings through the existing authorized commit, waits for completion, rereads
+saved role permissions and compares them with the selected values. Success is
+shown only after matching confirmation. Controls are disabled during a save.
+Failures retain checkbox edits and show the actual error without claiming success.
+Browser-only previews explicitly say their permissions are saved in that browser
+and do not update company logins. Inactive/owner/server permissions are unchanged.
+
+Unsaved permission edits and active saves are protected from background redraws.
+Older snapshots cannot replace a confirmed newer revision. The existing explicit
+Reload shared records confirmation still permits discarding unsaved edits when
+no permission save is running. Navigation away discards unsubmitted checkbox
+edits as before; no permission changes are automatically granted or saved.
+
+READ-ONLY ACCOUNT CHECK (NO CONSOLE REQUIRED)
+Owner: Administration > Role permissions > Check saved user access.
+Select Shessy (or another team member), then Check saved access. The panel reads
+the shared database and shows the saved role label and stable key, profile/role
+active state, Create projects, Project Excel upload/template, Activity Master
+access, and the shared revision. No password or account credential is displayed.
+The check does not change roles or permissions. It reports team-profile status;
+company login disabled/reset settings remain in User Master.
+
+If the panel reports Disabled while a checkbox is ticked, resolve the shared save
+error and confirm the save. If the panel reports Enabled but a staff login still
+hides buttons, inspect that login/workspace using this saved role result. This
+update does not invent an additional permission or bypass existing access checks.
+
+DATABASE / INSTALL
+No SQL schema or data migration. Uses the existing settings commit and snapshot
+APIs. Existing role flags, accounts, mappings, projects and actuals are preserved.
+Back up the staging site/database, stop its IIS pool, copy publish/ over the
+existing publish directory, preserve appsettings*.json, web.config, Keys and
+App_Data, restart and refresh with Ctrl+F5. Confirm Version 64.
+No hosting or CI changes. Production deployment needs approval.
+
+VALIDATION
+Browser regressions cover confirmed writes, failure retention/no false success,
+dirty-form polling protection, saved-member access results and stale revisions.
+Existing browser/domain/security suites, Release build and Windows x64 publish
+are run. Real SQL/IIS staging round-trip remains a deployment check.
