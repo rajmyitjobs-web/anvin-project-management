@@ -1,0 +1,68 @@
+MY PROJECT MANAGEMENT v65.0.0 — ACCESS MANAGEMENT / DUPLICATE LEAD ROLE MERGE
+Base: deployed v64.0.0. Prepared 1 December 2026 (Qatar). Review only.
+
+User Master combines profile, role identity and company-login status. Existing
+Add user + login, Edit profile/role, Set/reset password and workspace password
+policy controls are retained. Role Master displays stable identities and adds an
+owner-only duplicate lead-role merge. Permissions stay grouped, show role code/key
+and bind submitted checkbox values to their rendered role key instead of a mutable
+column index. User Access is a separate owner-only saved-access report including
+profile/role activation, login disabled/initial-change states and configured vs
+available actions. Project scope and existing permission enforcement remain active.
+The previous Check saved user access panel remains available for compatibility.
+
+MERGING THE TWO TEAM LEAD ENTRIES
+No live role is merged on deployment. Owner opens Role Master > Merge duplicate
+lead roles. The suggested pair is matched by normalized duplicate names/labels;
+preview verifies distinct permanent keys, the same Project lead base scope and
+active status. Built-in Project lead must be kept as target. Owner reviews affected
+users and the union of supported enabled actions, downloads a recovery backup,
+and explicitly confirms merge/reload. The combined role can grant actions to users
+of either role, so the permission preview must be reviewed.
+
+The protected API locks/rechecks workspace revision and merges in one transaction.
+Source profiles move to target role with the same member IDs and active states.
+Db.Save revokes moved users' sessions; passwords and existing disabled-login states are preserved. Existing projects,
+allocations, hours and historical actor/role references are untouched. Source
+metadata, old/new permissions and affected IDs remain in merge history. Case-insensitive role seeding also prevents new case-only duplicate Team Lead entries and uses deterministic unique workflow codes/labels. Aliases
+prevent the seeded Team lead role from being recreated; older settings saves
+preserve this protected metadata. Generic settings cannot remove/reintroduce a
+retired key. No roles, users or permissions are changed automatically.
+
+Blocked old saves/backups do not prevent this owner-reviewed repair. The recovery
+file retains current browser state and the prior pending backup. Only after the
+confirmed merge and successful shared reload is the pending marker cleared. Prior
+unsaved edits are not silently applied. Re-select intended Consultant permissions
+and verify the shared save/User Access results afterwards. If other unrelated role
+collisions remain, validation blocks the merge; resolve them separately.
+
+LIMITS / DATABASE
+Exact duplicate permanent keys, unrelated role types and different active states
+are blocked for review. This release provides the action; actual workspace keys
+and permissions are verified in its live preview. No authenticated live merge has
+been performed by this review build.
+
+No SQL schema migration. Existing Workspaces.SettingsJson holds role metadata,
+permission maps, aliases and merge history; TeamMembers.Payload holds role links.
+Existing AppUsers security stamps are revoked for changed role profiles. Optional
+21-Role-Diagnostics-v65.sql is READ ONLY, checks duplicate keys/codes/labels and
+counts profiles. It does not choose roles, merge data or grant permissions.
+
+INSTALL / ROLLBACK
+Back up site files and SQL database. In approved staging, stop IIS pool, copy
+publish/ over existing publish directory, preserve appsettings*.json, web.config,
+Keys and App_Data, restart and reload with Ctrl+F5. Confirm Version 65. No hosting
+or CI/CD settings changed. No SQL scripts run automatically.
+Before a role merge, take a SQL backup. An application downgrade alone does not
+undo a data merge; old seed code can recreate retired roles. A rollback must
+coordinate role metadata/member mappings from database backup or merge history.
+Do not import the recovery file as a full workspace over existing live records.
+
+VALIDATION
+Release solution build, full browser and domain/CR suites, login security tests,
+Windows x64 publish. New tests cover owner/revision/review guards, alias/seeding
+protection, preserved member IDs/active states/history, permission union, restored
+permission saves, initial-password access gates, stable checkbox mapping, backup
+and conflict handling and integrated User Master. SQL diagnostic parsed with SQL
+Server 2022-compatible ScriptDom. Real SQL/IIS merge verification remains a staging
+check. Production deployment is not performed. The owner reviews and runs the live merge in the application.
