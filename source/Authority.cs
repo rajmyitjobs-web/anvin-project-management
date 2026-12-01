@@ -5,11 +5,11 @@ namespace MyProjectManagement;
 public static class Authority {
  public static readonly string[] ProjectFlags=["assignTasks","managePlans","scheduleMeetings","updateTasks","correctActualTimes","manageWeeklyPlans","rescheduleAllocations","manageClientHours"];
  public static void Seed(JsonObject settings){
-  ChangeRequests.Seed(settings);var roles=MasterData.Roles(settings);
+  RoleCatalogRepair.Apply(settings);ChangeRequests.Seed(settings);var roles=MasterData.Roles(settings);
   if(!roles.OfType<JsonObject>().Any(r=>J.S(r,"name")=="CEO"))roles.Add(new JsonObject{["name"]="CEO",["code"]=roles.OfType<JsonObject>().Any(r=>J.S(r,"code")=="CEO")?"CEO_OVERSIGHT":"CEO",["label"]=roles.OfType<JsonObject>().Any(r=>J.S(r,"label")=="CEO")?"CEO oversight":"CEO",["baseRole"]="Project manager",["active"]=true,["description"]="Executive dashboard and read-only CR oversight; CTO remains final technical approver"});
   settings["roleMaster"]=roles;var permissions=settings["rolePermissions"]!.AsObject();
   foreach(var role in new[]{"CEO","CTO"}){permissions[role]??=new JsonObject();foreach(var flag in MasterData.Flags.Append("createOwnWork"))if(permissions[role]![flag] is null)permissions[role]![flag]=flag is "viewOwnTimesheets" or "viewAllTimesheets" or "exportTimesheets" or "viewAllProjects" or "viewAllChangeRequests" or "viewExecutiveDashboard" or "exportReports" or "viewAmcCompliance"||role=="CTO"&&flag=="reviewChangeRequestsCTO";}
-  foreach(var r in roles.OfType<JsonObject>()){string role=J.S(r,"name");permissions[role]??=new JsonObject();permissions[role]!["viewExecutiveDashboard"]??=role=="Project manager";}
+  foreach(var r in roles.OfType<JsonObject>()){string role=J.S(r,"name");permissions[role]??=new JsonObject();permissions[role]!["viewExecutiveDashboard"]??=role=="Project manager";}RoleCatalogRepair.Apply(settings);
  }
  public static bool ActiveMember(Snapshot s,string id)=>s.Members.TryGetValue(id,out var m)&&J.B(m,"active",true)&&MasterData.RoleActive(s.Settings,J.S(m,"role"));
  public static bool Manager(Snapshot s,string id)=>ActiveMember(s,id)&&MasterData.BaseRole(s.Settings,J.S(s.Members[id],"role"))=="Project manager"&&J.S(s.Members[id],"role") is not ("CTO" or "CEO");

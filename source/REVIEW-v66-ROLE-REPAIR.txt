@@ -1,0 +1,12 @@
+V66 REVIEW UPDATE — BASE V65
+Not deployed. No live roles or users changed by preparing this package.
+
+Install after approval: back up the database and existing publish directory, stop the IIS site, overlay publish/ files, then restart. Preserve appsettings*.json, web.config, Keys and App_Data. No SQL schema migration or manual DELETE is required. Role settings and audit use existing SettingsJson storage.
+
+Automatic role metadata repair makes legacy duplicate codes/labels unique without changing role keys, user assignments or permission maps. Legacy case-distinct keys remain supported; new case-only duplicate roles are rejected. Permission saving now has an owner-only endpoint with revision and CSRF validation, independent of unrelated master validation and pending backups. Existing unsaved work is preserved.
+
+Owner action: Role master > Preview Team Lead → Lead. Review users, source scopes and combined actions. Download recovery backup, acknowledge review/reload, then Replace roles and reload. This creates/reuses active Lead with Project lead scope, migrates users from matching Team Lead roles, retires old keys and creates aliases. Combined actions apply to Lead users; all-timesheet access remains reserved for PM/CTO/CEO. Existing PM dependencies block replacement until reassigned. Inactive source-role users remain inactive. Member IDs, passwords, disabled logins and historical transactions are preserved. Moved users sign in again. An audit is stored. This action is explicit and is not run automatically on deployment.
+
+Verify: Role permissions > Save permissions, then User Access for each affected member, including Shessy. Sign affected users out/in and verify permitted actions. Earlier unsaved backups remain recoverable.
+
+Rollback application: restore v65 binaries/site files. Data replacement rollback requires review of the saved recovery/audit and database backup; do not overwrite later transactions with an old backup. No production migration has been executed here.

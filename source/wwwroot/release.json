@@ -1,9 +1,9 @@
 {
-  "version": "65.0.0",
-  "label": "v65",
-  "previous_application": "v64.0.0",
+  "version": "66.0.0",
+  "label": "v66",
+  "previous_application": "v65.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/20-Project-Configuration-v59.sql (project metadata only; password policy needs no schema migration)",
   "date": "2026-12-01",
-  "features": "Restructured User/Role/Permission/Access management; owner-reviewed duplicate lead-role merge with audit, aliases and preserved user identities"
+  "features": "Permanent legacy role metadata repair; isolated permission saving; reviewed Team Lead to Lead user migration"
 }
