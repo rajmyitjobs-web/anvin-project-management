@@ -1,0 +1,244 @@
+diff --git a/source/Program.cs b/source/Program.cs
+index 76b155a..1379806 100644
+--- a/source/Program.cs
++++ b/source/Program.cs
+@@ -33,7 +33,7 @@ app.MapPost("/api/rpc/{method}",async(string method,HttpContext ctx,Db db)=>{var
+ SpreadsheetImports.Map(app,(ctx,db)=>Current(ctx,db));
+ Authority.Map(app,(ctx,db)=>Current(ctx,db));
+ ChangeRequestApi.Map(app,(ctx,db)=>Current(ctx,db));
+-app.MapGet("/api/health",()=>Results.Json(new{status="running",version="63.0.0",database="Microsoft SQL Server",databaseCheck="Not performed by this endpoint"}));
++app.MapGet("/api/health",()=>Results.Json(new{status="running",version="64.0.0",database="Microsoft SQL Server",databaseCheck="Not performed by this endpoint"}));
+ app.Run();
+ static async Task<JsonObject> Body(HttpContext c)=>(await JsonNode.ParseAsync(c.Request.Body))?.AsObject()??throw new ApiError(400,"JSON object required");
+ static Task<AppUser> Current(HttpContext c,Db db,bool allowPasswordChange=false)=>AuthEndpoints.Current(c,c.RequestServices.GetRequiredService<IAccountStore>(),allowPasswordChange);
+diff --git a/source/REVIEW-v64-CONFIRMED-PERMISSIONS.txt b/source/REVIEW-v64-CONFIRMED-PERMISSIONS.txt
+new file mode 100644
+index 0000000..21eec54
+--- /dev/null
++++ b/source/REVIEW-v64-CONFIRMED-PERMISSIONS.txt
+@@ -0,0 +1,54 @@
++MY PROJECT MANAGEMENT v64.0.0 — CONFIRMED PERMISSION SAVES
++Review update based on deployed v63.0.0; not deployed by this package.
++Prepared: 1 December 2026 (Qatar).
++
++PROBLEM ADDRESSED
++The old permission form showed a success toast immediately after changing browser
++state, before the shared database write finished. On a failed write the owner
++could see checked boxes while another login still received old permissions.
++Also, a background snapshot could redraw a permission form with unsaved edits.
++These are confirmed code paths; the specific cause in a user's existing account
++must be verified from saved database permissions, not inferred from checkboxes.
++
++CHANGES
++Shared-mode Save permissions now waits for prior pending saves, writes the role
++settings through the existing authorized commit, waits for completion, rereads
++saved role permissions and compares them with the selected values. Success is
++shown only after matching confirmation. Controls are disabled during a save.
++Failures retain checkbox edits and show the actual error without claiming success.
++Browser-only previews explicitly say their permissions are saved in that browser
++and do not update company logins. Inactive/owner/server permissions are unchanged.
++
++Unsaved permission edits and active saves are protected from background redraws.
++Older snapshots cannot replace a confirmed newer revision. The existing explicit
++Reload shared records confirmation still permits discarding unsaved edits when
++no permission save is running. Navigation away discards unsubmitted checkbox
++edits as before; no permission changes are automatically granted or saved.
++
++READ-ONLY ACCOUNT CHECK (NO CONSOLE REQUIRED)
++Owner: Administration > Role permissions > Check saved user access.
++Select Shessy (or another team member), then Check saved access. The panel reads
++the shared database and shows the saved role label and stable key, profile/role
++active state, Create projects, Project Excel upload/template, Activity Master
++access, and the shared revision. No password or account credential is displayed.
++The check does not change roles or permissions. It reports team-profile status;
++company login disabled/reset settings remain in User Master.
++
++If the panel reports Disabled while a checkbox is ticked, resolve the shared save
++error and confirm the save. If the panel reports Enabled but a staff login still
++hides buttons, inspect that login/workspace using this saved role result. This
++update does not invent an additional permission or bypass existing access checks.
++
++DATABASE / INSTALL
++No SQL schema or data migration. Uses the existing settings commit and snapshot
++APIs. Existing role flags, accounts, mappings, projects and actuals are preserved.
++Back up the staging site/database, stop its IIS pool, copy publish/ over the
++existing publish directory, preserve appsettings*.json, web.config, Keys and
++App_Data, restart and refresh with Ctrl+F5. Confirm Version 64.
++No hosting or CI changes. Production deployment needs approval.
++
++VALIDATION
++Browser regressions cover confirmed writes, failure retention/no false success,
++dirty-form polling protection, saved-member access results and stale revisions.
++Existing browser/domain/security suites, Release build and Windows x64 publish
++are run. Real SQL/IIS staging round-trip remains a deployment check.
+diff --git a/source/VERSION.txt b/source/VERSION.txt
+index 1b3dac6..72fffd4 100644
+--- a/source/VERSION.txt
++++ b/source/VERSION.txt
+@@ -1,5 +1,5 @@
+-My Project Management v63
+-Application version: 63.0.0
+-Base: v62.0.0
+-Prepared: 30 November 2026 (Qatar)
+-Grouped permissions and Activity Master access review update.
++My Project Management v64
++Application version: 64.0.0
++Base: v63.0.0
++Prepared: 1 December 2026 (Qatar)
++Confirmed role permission saving and access inspection review update.
+diff --git a/source/wwwroot/amc-monitoring.js b/source/wwwroot/amc-monitoring.js
+index 401a6c7..5d0f5c4 100644
+--- a/source/wwwroot/amc-monitoring.js
++++ b/source/wwwroot/amc-monitoring.js
+@@ -1,5 +1,5 @@
+ /* Release v24: AMC contract cycles, session compliance and weekly suggestions. */
+-window.APP_RELEASE={version:'63.0.0',label:'v63',date:'2026-11-30'};
++window.APP_RELEASE={version:'64.0.0',label:'v64',date:'2026-12-01'};
+ permissionLabels.viewAmcCompliance='View AMC visit/hour compliance and alerts';for(const role of ['Project manager','Project lead','ERP consultant'])defaultPermissions[role].viewAmcCompliance=role!=='ERP consultant';
+ function syncAmcPermissions(d=data){for(const r of ['Project manager','Project lead','ERP consultant']){d.rolePermissions[r]??={};if(d.rolePermissions[r].viewAmcCompliance===undefined)d.rolePermissions[r].viewAmcCompliance=r!=='ERP consultant';}}
+ const amcSnapshot=applySharedSnapshot;applySharedSnapshot=function(s){syncAmcPermissions(s.data);return amcSnapshot(s);};
+@@ -42,7 +42,7 @@ const amcDailyView=dailyView;dailyView=function(){return amcDailyView()+`<div id
+ const amcTimesheets=timesheetsView;timesheetsView=function(){return amcTimesheets()+`<div id="amcAlertsPanel">${amcWarningPanel()}</div>`;};
+ const amcDetail=detailView;detailView=function(){let p=project(state.project),html=amcDetail();if(p&&projectType(p)==='amc')html=`<div class="notice">AMC: ${dateText(p.amc?.start)} – ${dateText(p.amc?.end)} · ${esc(amcCycles.find(c=>c.id===p.amc?.cycle)?.name||'Contract not configured')} · ${p.amc?.visits||'—'} visits/cycle · ${p.amc?.hours||'—'} hours/visit ${roleAllows('viewAmcCompliance')?'<button class="btn small" data-nav="amc-monitor">AMC monitoring</button>':''}</div>`+html;return html;};
+ const amcShell=shell;shell=function(){syncAmcPermissions();let html=amcShell().replace('</nav>',`${roleAllows('viewAmcCompliance')?`<button data-nav="amc-monitor" class="${state.page==='amc-monitor'?'active':''}">${icon('alert')} AMC monitoring</button>`:''}</nav>`);return html;};
+-const amcRender=renderView;renderView=function(){syncAmcPermissions();if(state.page==='amc-monitor'){$('#view').innerHTML=(roleAllows('viewAmcCompliance')?amcMonitorView():denied())+footer();let crumb=$('.crumb b');if(crumb)crumb.textContent='AMC monitoring';}else amcRender();let top=$('.topright');if(top&&!$('#appVersion'))top.insertAdjacentHTML('beforeend','<span id="appVersion" class="sub">Version 63</span>');if(['amc-monitor','weekly-plan','overview','detail','daily','employee-timesheets'].includes(state.page))requestAmcStatus();};
++const amcRender=renderView;renderView=function(){syncAmcPermissions();if(state.page==='amc-monitor'){$('#view').innerHTML=(roleAllows('viewAmcCompliance')?amcMonitorView():denied())+footer();let crumb=$('.crumb b');if(crumb)crumb.textContent='AMC monitoring';}else amcRender();let top=$('.topright');if(top&&!$('#appVersion'))top.insertAdjacentHTML('beforeend','<span id="appVersion" class="sub">Version 64</span>');if(['amc-monitor','weekly-plan','overview','detail','daily','employee-timesheets'].includes(state.page))requestAmcStatus();};
+ const amcCloudBanner=cloudBanner;cloudBanner=function(){amcCloudBanner();if(cloud.active&&!cloud.dirty&&!cloud.saving&&!cloud.error&&['amc-monitor','weekly-plan','overview','detail','daily','employee-timesheets'].includes(state.page))queueMicrotask(()=>requestAmcStatus());};
+ document.addEventListener('change',e=>{if(e.target.id==='amcWeek'){weeklyState.week=weekStart(e.target.value);renderView();}if(e.target.closest('[data-weekly-row]')){let node=$('#amcDraftWarnings');if(node)node.innerHTML=amcDraftWarnings();}});
+ document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.amcDaily){let [id,date]=b.dataset.amcDaily.split('|');Object.assign(planState,{project:id,date,employee:'all',status:'all'});navigate('daily');}if(b.dataset.amcProject){state.project=b.dataset.amcProject;editProjectPlan(b.dataset.amcProject);}if(b.dataset.amcAction==='suggest-week')prepareAmcSuggestions();if(b.dataset.amcAction==='export'&&can('exportReports'))downloadExcel('AMC-Compliance-v46-'+weeklyState.week,[{name:'AMC cycle compliance',rows:[['Project code','Project name','Cycle start','Cycle end','Required visits','Required hours','Attended visits','Qualified visits','Onsite hours once','Visits gap','Hours gap','Closed cycle'],...amcSummaries().flatMap(s=>s.periods.map(p=>[s.projectCode,s.projectName,p.start,p.end,p.requiredVisits,p.requiredHours,p.attendedVisits,p.qualifiedVisits,p.actualHours,p.visitsGap,p.hoursGap,p.closed?'Yes':'No']))]}]);});
+diff --git a/source/wwwroot/cloud.js b/source/wwwroot/cloud.js
+index b4f6b83..4c88819 100644
+--- a/source/wwwroot/cloud.js
++++ b/source/wwwroot/cloud.js
+@@ -11,7 +11,7 @@ async function cloudRpc(name,args){await refreshCloudSession();let r=await fetch
+ function cloudRecords(d){let rows=new Map();for(const [key,kind] of [['projects','project'],['tasks','task'],['meetings','meeting'],['activity','activity']])for(const item of d[key]||[])rows.set(kind+':'+item.id,{kind,id:item.id,payload:item});return rows;}
+ function cloudDiff(base,next){let old=cloudRecords(base),current=cloudRecords(next),changes={records:[],members:[]};for(const [id,row]of current)if(!old.has(id)||JSON.stringify(row.payload)!==JSON.stringify(old.get(id).payload))changes.records.push(row);for(const [id,row]of old)if(!current.has(id))changes.records.push({kind:row.kind,id:row.id,payload:null});let oldMembers=new Map((base.members||[]).map(m=>[m.id,m]));for(const member of next.members||[])if(JSON.stringify(member)!==JSON.stringify(oldMembers.get(member.id)))changes.members.push({id:member.id,payload:member});if(JSON.stringify(base.rolePermissions)!==JSON.stringify(next.rolePermissions))changes.settings={rolePermissions:next.rolePermissions,moduleMaster:next.moduleMaster,activityMaster:next.activityMaster,roleMaster:next.roleMaster,activityTypes:next.activityTypes,customers:next.customers};if(JSON.stringify(base.moduleMaster)!==JSON.stringify(next.moduleMaster))changes.settings={rolePermissions:next.rolePermissions,moduleMaster:next.moduleMaster,activityMaster:next.activityMaster,roleMaster:next.roleMaster,activityTypes:next.activityTypes,customers:next.customers};if(JSON.stringify(base.activityMaster)!==JSON.stringify(next.activityMaster))changes.settings={rolePermissions:next.rolePermissions,moduleMaster:next.moduleMaster,activityMaster:next.activityMaster,roleMaster:next.roleMaster,activityTypes:next.activityTypes,customers:next.customers};if(JSON.stringify(base.roleMaster)!==JSON.stringify(next.roleMaster))changes.settings={rolePermissions:next.rolePermissions,moduleMaster:next.moduleMaster,activityMaster:next.activityMaster,roleMaster:next.roleMaster,activityTypes:next.activityTypes,customers:next.customers};if(JSON.stringify(base.activityTypes)!==JSON.stringify(next.activityTypes))changes.settings={rolePermissions:next.rolePermissions,moduleMaster:next.moduleMaster,activityMaster:next.activityMaster,roleMaster:next.roleMaster,activityTypes:next.activityTypes,customers:next.customers};if(JSON.stringify(base.customers)!==JSON.stringify(next.customers))changes.settings={rolePermissions:next.rolePermissions,moduleMaster:next.moduleMaster,activityMaster:next.activityMaster,roleMaster:next.roleMaster,activityTypes:next.activityTypes,customers:next.customers};return changes;}
+ function cloudChanged(c){return Boolean(c.records.length||c.members.length||c.settings);}
+-function cloudBanner(){let old=$('#cloudState');if(old)old.remove();let el=document.createElement('div');el.id='cloudState';el.className='cloudbanner';el.innerHTML=cloud.error?`<strong>Shared save needs attention:</strong> ${esc(cloud.error)} <button class="textlink" data-cloud-action="export-pending">Download unsaved backup</button> <button class="textlink" data-cloud-action="reload">Reload shared records</button>`:cloud.saving||cloud.dirty?'Saving to the shared database…':'Shared database connected · '+esc(cloud.session?.user?.email||'Signed in')+' · updates checked every 10 seconds';el.innerHTML+=' <span id="erpSaveVersion" style="margin-left:12px;font-weight:650">Save fix 2</span> <span>Version 63 · Grouped permissions</span>';$('.main')?.prepend(el);}
++function cloudBanner(){let old=$('#cloudState');if(old)old.remove();let el=document.createElement('div');el.id='cloudState';el.className='cloudbanner';el.innerHTML=cloud.error?`<strong>Shared save needs attention:</strong> ${esc(cloud.error)} <button class="textlink" data-cloud-action="export-pending">Download unsaved backup</button> <button class="textlink" data-cloud-action="reload">Reload shared records</button>`:cloud.saving||cloud.dirty?'Saving to the shared database…':'Shared database connected · '+esc(cloud.session?.user?.email||'Signed in')+' · updates checked every 10 seconds';el.innerHTML+=' <span id="erpSaveVersion" style="margin-left:12px;font-weight:650">Save fix 2</span> <span>Version 64 · Confirmed permissions</span>';$('.main')?.prepend(el);}
+ function applySharedSnapshot(snapshot){data=snapshot.data;data.members=data.members||[];members=data.members;data.rolePermissions={...JSON.parse(JSON.stringify(defaultPermissions)),...data.rolePermissions};roleNames.forEach(r=>{if(data.rolePermissions[r].correctActualTimes===undefined)data.rolePermissions[r].correctActualTimes=r==='Project manager';});normalizePlanning();cloud.viewer=snapshot.viewer;cloud.revision=snapshot.revision;cloud.base=JSON.parse(JSON.stringify(data));if(cloud.viewer.isOwner)state.role='manager';else{state.role='consultant';state.consultant=cloud.viewer.memberId;}cloud.dirty=false;cloud.error='';cloud.active=true;cloud.applyingSnapshot=true;try{render();cloud.base=JSON.parse(JSON.stringify(data));}finally{cloud.applyingSnapshot=false;}cloudBanner();let task=new URLSearchParams(location.search).get('task');if(task&&!cloud.openedTask){cloud.openedTask=task;let t=data.tasks.find(t=>t.id===task);if(t){state.page='tasks';render();taskDetail(task);}else toast('This task is unavailable or is not assigned to your account.');}}
+ async function loadShared(){let snapshot=await cloudRpc('erp_load',{w:cloud.config.workspace});applySharedSnapshot(snapshot);}
+ async function flushShared(){let securityGeneration=typeof sqlGeneration==='number'?sqlGeneration:0;if(!cloud.active||cloud.saving||cloud.error)return;let captured=JSON.parse(JSON.stringify(data)),diff=cloudDiff(cloud.base,captured);if(!cloudChanged(diff)){cloud.dirty=false;cloudBanner();return;}cloud.saving=true;cloudBanner();try{let result=await cloudRpc('erp_commit',{w:cloud.config.workspace,expected_revision:cloud.revision,changes:diff});if(typeof sqlGeneration==='number'&&securityGeneration!==sqlGeneration)return;cloud.revision=result.revision;cloud.base=captured;cloud.dirty=cloudChanged(cloudDiff(cloud.base,data));sessionStorage.removeItem('implement.cloud.pending');}catch(e){if(typeof sqlGeneration==='number'&&securityGeneration!==sqlGeneration)return;cloud.error=e.message;sessionStorage.setItem('implement.cloud.pending',JSON.stringify({workspace:cloud.config.workspace,data:captured,at:new Date().toISOString()}));}finally{if(typeof sqlGeneration!=='number'||securityGeneration===sqlGeneration){cloud.saving=false;cloudBanner();if(cloud.dirty&&!cloud.error)cloud.timer=setTimeout(flushShared,300);}}}
+diff --git a/source/wwwroot/index.html b/source/wwwroot/index.html
+index 4324e68..fbb9e53 100644
+--- a/source/wwwroot/index.html
++++ b/source/wwwroot/index.html
+@@ -1,2 +1,2 @@
+ <!doctype html>
+-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#153b32"><title>My Project Management · ERP Delivery</title><link rel="stylesheet" href="styles.css?v=37"><link rel="stylesheet" href="enterprise-theme.css?v=52"><script src="appearance-init.js?v=48"></script></head><body><div id="app"></div><dialog id="modal"></dialog><div id="toast" role="status"></div><script src="app.js?v=58"></script><script src="planner.js?v=58"></script><script src="cloud-config.js"></script><script src="cloud.js?v=63"></script><script src="module-master.js?v=20261120-master1"></script><script src="time-allocation.js?v=63"></script><script src="mssql.js?v=60"></script><script src="employee-dashboard.js?v=43"></script><script src="user-role-master.js?v=51"></script><script src="activity-types-reports.js?v=58"></script><script src="excel-export.js?v=20261121-workforce1"></script><script src="workforce-planning.js?v=62"></script><script src="amc-monitoring.js?v=63"></script><script src="project-module-owners.js?v=58"></script><script src="project-psr.js?v=37"></script><script src="simple-hours.js?v=57"></script><script src="user-guide.js?v=37"></script><script src="grouped-navigation.js?v=37"></script><script src="enterprise-theme.js?v=37"></script><script src="change-requests.js?v=55.1"></script><script src="spreadsheet-import.js?v=57"></script><script src="weekly-spreadsheet-import.js?v=57"></script><script src="project-plan-scope.js?v=40"></script><script src="amc-plan-actual.js?v=41"></script><script src="office-direct-work.js?v=58"></script><script src="quick-work.js?v=57"></script><script src="completion-tasks.js?v=57"></script><script src="master-spreadsheet-import.js?v=57"></script><script src="amc-period-edit.js?v=45"></script><script src="implementation-template.js?v=46"></script><script src="implementation-plan.js?v=55"></script><script src="change-request-form.js?v=52"></script><script src="cr-point-reviews.js?v=52"></script><script src="authority.js?v=50"></script><script src="user-credentials.js?v=60"></script><script src="project-company-master.js?v=56"></script><script src="planning-company-mode.js?v=55"></script><script src="allocation-company-mode.js?v=57"></script><script src="project-monitoring.js?v=58.1"></script><script src="project-configuration-guard.js?v=59"></script><script src="password-policy.js?v=60"></script><script src="activity-actual.js?v=61"></script><script src="timesheet-permissions.js?v=62"></script><script src="permission-groups.js?v=63"></script></body></html>
++<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#153b32"><title>My Project Management · ERP Delivery</title><link rel="stylesheet" href="styles.css?v=37"><link rel="stylesheet" href="enterprise-theme.css?v=52"><script src="appearance-init.js?v=48"></script></head><body><div id="app"></div><dialog id="modal"></dialog><div id="toast" role="status"></div><script src="app.js?v=58"></script><script src="planner.js?v=58"></script><script src="cloud-config.js"></script><script src="cloud.js?v=64"></script><script src="module-master.js?v=20261120-master1"></script><script src="time-allocation.js?v=63"></script><script src="mssql.js?v=60"></script><script src="employee-dashboard.js?v=43"></script><script src="user-role-master.js?v=51"></script><script src="activity-types-reports.js?v=58"></script><script src="excel-export.js?v=20261121-workforce1"></script><script src="workforce-planning.js?v=62"></script><script src="amc-monitoring.js?v=64"></script><script src="project-module-owners.js?v=58"></script><script src="project-psr.js?v=37"></script><script src="simple-hours.js?v=57"></script><script src="user-guide.js?v=37"></script><script src="grouped-navigation.js?v=37"></script><script src="enterprise-theme.js?v=37"></script><script src="change-requests.js?v=55.1"></script><script src="spreadsheet-import.js?v=57"></script><script src="weekly-spreadsheet-import.js?v=57"></script><script src="project-plan-scope.js?v=40"></script><script src="amc-plan-actual.js?v=41"></script><script src="office-direct-work.js?v=58"></script><script src="quick-work.js?v=57"></script><script src="completion-tasks.js?v=57"></script><script src="master-spreadsheet-import.js?v=57"></script><script src="amc-period-edit.js?v=45"></script><script src="implementation-template.js?v=46"></script><script src="implementation-plan.js?v=55"></script><script src="change-request-form.js?v=52"></script><script src="cr-point-reviews.js?v=52"></script><script src="authority.js?v=50"></script><script src="user-credentials.js?v=60"></script><script src="project-company-master.js?v=56"></script><script src="planning-company-mode.js?v=55"></script><script src="allocation-company-mode.js?v=57"></script><script src="project-monitoring.js?v=58.1"></script><script src="project-configuration-guard.js?v=59"></script><script src="password-policy.js?v=60"></script><script src="activity-actual.js?v=61"></script><script src="timesheet-permissions.js?v=62"></script><script src="permission-groups.js?v=63"></script><script src="permission-save.js?v=64"></script></body></html>
+diff --git a/source/wwwroot/mobile-app.js b/source/wwwroot/mobile-app.js
+index 15c7e06..81e0dce 100644
+--- a/source/wwwroot/mobile-app.js
++++ b/source/wwwroot/mobile-app.js
+@@ -17,7 +17,7 @@ if(ms.screen==='hours'){timesheetState.employee=staff();let sheet=employeeTimesh
+ if(ms.screen==='meetings'){let list=data.meetings.filter(canViewMeeting).filter(m=>(staff()==='all'||m.assignee===staff())&&m.date>=planState.date).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));html=`<label class="field">From date<input id="mobileWorkDate" type="date" value="${planState.date}"></label>${roleAllows('scheduleMeetings')?'<button class="btn primary" data-action="new-meeting">Schedule meeting</button>':''}`+(list.map(m=>`<article class="m-card"><div class="m-card-top"><span>${dateText(m.date)} · ${m.hoursOnly?'Hours only':esc(m.time)+' Qatar'}</span>${badge(m.type)}</div><h2>${esc(m.title)}</h2><p>${esc(project(m.project)?.name||'')} · ${esc(person(m.assignee).name)}</p><p>${esc(m.location||'')}</p><button class="btn" data-meeting="${m.id}">Meeting details / calendar</button></article>`).join('')||empty('No meetings from this date.'));}
+ if(ms.screen==='projects')html=projects();
+ if(ms.screen==='status'){let p=project(ms.project);html=!p||!canViewProject(p)?empty('Project is unavailable.'):'<button class="btn" data-mobile-screen="projects">All projects</button>'+projectMonitoringView(p,true);if(p&&canViewProject(p)&&projectType(p)==='amc'){html+=amcProjectPlanBody(p);requestAmcStatus();}}
+-if(ms.screen==='more')html=`<div class="m-menu">${roleAllows('viewExecutiveDashboard')?'<button data-mobile-screen="executive-dashboard">Executive dashboard</button>':''}<button data-mobile-screen="authority-delegation">Authority delegation</button>${['createChangeRequests','reviewChangeRequestsPM','reviewChangeRequestsCTO','viewAllChangeRequests'].some(roleAllows)?'<button data-mobile-screen="change-requests">Change requests / approvals</button>':''}<button data-mobile-screen="meetings">Meetings</button><button data-mobile-screen="projects">Project status</button><button data-mobile-install>Install on this phone</button><button data-cloud-action="password">Change password</button><button data-cloud-action="signout">Sign out</button><a href="./">Open desktop application</a><a href="./manual/">User manual</a></div><section class="m-card"><h2>My Project Management</h2><p>Version 63 · Mobile companion</p><p>Company email/password login. Online connection required to load or save work. Actual updates feed the same daily allocations and timesheets.</p></section>`;
++if(ms.screen==='more')html=`<div class="m-menu">${roleAllows('viewExecutiveDashboard')?'<button data-mobile-screen="executive-dashboard">Executive dashboard</button>':''}<button data-mobile-screen="authority-delegation">Authority delegation</button>${['createChangeRequests','reviewChangeRequestsPM','reviewChangeRequestsCTO','viewAllChangeRequests'].some(roleAllows)?'<button data-mobile-screen="change-requests">Change requests / approvals</button>':''}<button data-mobile-screen="meetings">Meetings</button><button data-mobile-screen="projects">Project status</button><button data-mobile-install>Install on this phone</button><button data-cloud-action="password">Change password</button><button data-cloud-action="signout">Sign out</button><a href="./">Open desktop application</a><a href="./manual/">User manual</a></div><section class="m-card"><h2>My Project Management</h2><p>Version 64 · Mobile companion</p><p>Company email/password login. Online connection required to load or save work. Actual updates feed the same daily allocations and timesheets.</p></section>`;
+ view.innerHTML=html;document.querySelectorAll('[data-mobile-screen]').forEach(b=>b.classList.toggle('active',b.dataset.mobileScreen===ms.screen));mobileStatus();}
+ shell=function(){return `<div class="shell m-shell"><main class="main"><header class="m-header"><a class="m-brand" href="mobile.html"><span>MP</span><b>My Project<br>Management</b></a><button class="btn small" data-mobile-screen="more" aria-label="Account and settings">Account</button></header><div id="mobileStatus" class="m-sync" role="status"></div><div class="m-toolbar"><h1>${title()}</h1><button class="btn small" data-mobile-refresh>Refresh</button></div>${teamAllowed()&&ms.screen!=='change-requests'?`<label class="m-staff">Work for<select id="mobileStaff"><option value="self" ${ms.staff==='self'?'selected':''}>${actorId()==='workspace-owner'?'Accessible team':'Me'}</option><option value="all" ${ms.staff==='all'?'selected':''}>All accessible staff</option>${options(activeMembers(),ms.staff)}</select></label>`:''}<label class="m-search" ${ms.screen==='change-requests'?'hidden':''}><input type="search" id="mobileSearch" placeholder="Search activity or project" value="${esc(ms.search)}" aria-label="Search activity or project"></label><div id="view"></div><nav class="m-nav" aria-label="Mobile navigation">${[['home','Today'],['work','Work'],['visits','Visits'],['hours','Hours'],['more','More']].map(([id,label])=>`<button data-mobile-screen="${id}" class="${ms.screen===id?'active':''}">${label}</button>`).join('')}</nav></main></div>`;};
+ renderView=function(){renderMobile();};
+diff --git a/source/wwwroot/mobile-sw.js b/source/wwwroot/mobile-sw.js
+index 00a485a..86cf247 100644
+--- a/source/wwwroot/mobile-sw.js
++++ b/source/wwwroot/mobile-sw.js
+@@ -1,4 +1,4 @@
+-const CACHE='mpm-mobile-public-v63';
++const CACHE='mpm-mobile-public-v64';
+ self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(['./mobile-offline.html','./mobile-icon-192.png','./mobile-icon-512.png'])));self.skipWaiting();});
+ self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('mpm-mobile-public-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
+ self.addEventListener('fetch',event=>{let url=new URL(event.request.url);if(event.request.method!=='GET'||url.origin!==self.location.origin)return;if(event.request.mode==='navigate'&&url.pathname.endsWith('/mobile.html'))event.respondWith(fetch(event.request,{cache:'no-store'}).catch(()=>caches.match('./mobile-offline.html')));});
+diff --git a/source/wwwroot/mobile.html b/source/wwwroot/mobile.html
+index 261c95a..74b9db2 100644
+--- a/source/wwwroot/mobile.html
++++ b/source/wwwroot/mobile.html
+@@ -1,2 +1,2 @@
+ <!doctype html>
+-<html lang="en" data-mobile="true"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#153b32"><title>My Project Management · Mobile</title><link rel="manifest" href="mobile-manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="My Projects"><link rel="stylesheet" href="styles.css?v=37"><link rel="stylesheet" href="enterprise-theme.css?v=52"><script src="appearance-init.js?v=48"></script><link rel="stylesheet" href="mobile.css?v=43"></head><body><div id="app"></div><dialog id="modal"></dialog><div id="toast" role="status"></div><script src="app.js?v=58"></script><script src="planner.js?v=58"></script><script src="cloud-config.js"></script><script src="cloud.js?v=63"></script><script src="module-master.js?v=20261120-master1"></script><script src="time-allocation.js?v=63"></script><script src="mssql.js?v=60"></script><script src="employee-dashboard.js?v=43"></script><script src="user-role-master.js?v=51"></script><script src="activity-types-reports.js?v=58"></script><script src="excel-export.js?v=20261121-workforce1"></script><script src="workforce-planning.js?v=62"></script><script src="amc-monitoring.js?v=63"></script><script src="project-module-owners.js?v=58"></script><script src="project-psr.js?v=37"></script><script src="simple-hours.js?v=57"></script><script src="user-guide.js?v=37"></script><script src="grouped-navigation.js?v=37"></script><script src="enterprise-theme.js?v=37"></script><script src="change-requests.js?v=55.1"></script><script src="spreadsheet-import.js?v=57"></script><script src="weekly-spreadsheet-import.js?v=57"></script><script src="project-plan-scope.js?v=40"></script><script src="amc-plan-actual.js?v=41"></script><script src="office-direct-work.js?v=58"></script><script src="quick-work.js?v=57"></script><script src="completion-tasks.js?v=57"></script><script src="master-spreadsheet-import.js?v=57"></script><script src="amc-period-edit.js?v=45"></script><script src="implementation-template.js?v=46"></script><script src="implementation-plan.js?v=55"></script><script src="change-request-form.js?v=52"></script><script src="cr-point-reviews.js?v=52"></script><script src="authority.js?v=50"></script><script src="user-credentials.js?v=60"></script><script src="project-company-master.js?v=56"></script><script src="planning-company-mode.js?v=55"></script><script src="allocation-company-mode.js?v=57"></script><script src="project-monitoring.js?v=58.1"></script><script src="project-configuration-guard.js?v=59"></script><script src="password-policy.js?v=60"></script><script src="activity-actual.js?v=61"></script><script src="timesheet-permissions.js?v=62"></script><script src="permission-groups.js?v=63"></script><script src="mobile-app.js?v=63"></script></body></html>
++<html lang="en" data-mobile="true"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#153b32"><title>My Project Management · Mobile</title><link rel="manifest" href="mobile-manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="My Projects"><link rel="stylesheet" href="styles.css?v=37"><link rel="stylesheet" href="enterprise-theme.css?v=52"><script src="appearance-init.js?v=48"></script><link rel="stylesheet" href="mobile.css?v=43"></head><body><div id="app"></div><dialog id="modal"></dialog><div id="toast" role="status"></div><script src="app.js?v=58"></script><script src="planner.js?v=58"></script><script src="cloud-config.js"></script><script src="cloud.js?v=64"></script><script src="module-master.js?v=20261120-master1"></script><script src="time-allocation.js?v=63"></script><script src="mssql.js?v=60"></script><script src="employee-dashboard.js?v=43"></script><script src="user-role-master.js?v=51"></script><script src="activity-types-reports.js?v=58"></script><script src="excel-export.js?v=20261121-workforce1"></script><script src="workforce-planning.js?v=62"></script><script src="amc-monitoring.js?v=64"></script><script src="project-module-owners.js?v=58"></script><script src="project-psr.js?v=37"></script><script src="simple-hours.js?v=57"></script><script src="user-guide.js?v=37"></script><script src="grouped-navigation.js?v=37"></script><script src="enterprise-theme.js?v=37"></script><script src="change-requests.js?v=55.1"></script><script src="spreadsheet-import.js?v=57"></script><script src="weekly-spreadsheet-import.js?v=57"></script><script src="project-plan-scope.js?v=40"></script><script src="amc-plan-actual.js?v=41"></script><script src="office-direct-work.js?v=58"></script><script src="quick-work.js?v=57"></script><script src="completion-tasks.js?v=57"></script><script src="master-spreadsheet-import.js?v=57"></script><script src="amc-period-edit.js?v=45"></script><script src="implementation-template.js?v=46"></script><script src="implementation-plan.js?v=55"></script><script src="change-request-form.js?v=52"></script><script src="cr-point-reviews.js?v=52"></script><script src="authority.js?v=50"></script><script src="user-credentials.js?v=60"></script><script src="project-company-master.js?v=56"></script><script src="planning-company-mode.js?v=55"></script><script src="allocation-company-mode.js?v=57"></script><script src="project-monitoring.js?v=58.1"></script><script src="project-configuration-guard.js?v=59"></script><script src="password-policy.js?v=60"></script><script src="activity-actual.js?v=61"></script><script src="timesheet-permissions.js?v=62"></script><script src="permission-groups.js?v=63"></script><script src="permission-save.js?v=64"></script><script src="mobile-app.js?v=64"></script></body></html>
+diff --git a/source/wwwroot/permission-save.js b/source/wwwroot/permission-save.js
+new file mode 100644
+index 0000000..3ab7045
+--- /dev/null
++++ b/source/wwwroot/permission-save.js
+@@ -0,0 +1,22 @@
++/* v64: confirm shared role saves, retain unsaved checkbox edits, inspect saved user access. */
++let permissionSavePending=false;
++const permissionSaveView=permissionsView;
++permissionsView=function(){let html=permissionSaveView();if(state.role!=='manager')return html;return html+`<section class="panel" style="padding:20px;margin-top:20px"><h2>Check saved user access</h2><p>Read the assigned role and permissions from the shared database. This does not change the user.</p><label class="field">Team member<select id="permissionAccessMember">${options(members.map(m=>({id:m.id,name:m.name+' · '+roleLabel(m.role)})))}</select></label><button type="button" class="btn" data-check-permission-access>Check saved access</button><div id="permissionAccessResult" role="status" aria-live="polite" style="white-space:pre-wrap;margin-top:12px"></div></section>`;};
++const permissionSnapshotApply=applySharedSnapshot;
++applySharedSnapshot=function(snapshot){let form=$('#permissionForm');if(permissionSavePending||form?.dataset.dirty==='1'||cloud.active&&Number(snapshot.revision)<Number(cloud.revision))return;return permissionSnapshotApply(snapshot);};
++document.addEventListener('change',e=>{let form=e.target.closest('#permissionForm');if(form&&e.target.matches('input[type="checkbox"]'))form.dataset.dirty='1';});
++function permissionFeedback(message,error=false){let form=$('#permissionForm');if(form){let el=$('#permissionSaveStatus');if(!el){el=document.createElement('div');el.id='permissionSaveStatus';el.className='notice';el.setAttribute('role','status');el.setAttribute('aria-live','polite');form.prepend(el);}el.textContent=message;el.dataset.error=String(error);}toast(message);}
++const browserPermissionSave=savePermissions;
++savePermissions=async function(formData){if(state.role!=='manager'||permissionSavePending)return false;if(!cloud.active){let result=browserPermissionSave(formData);permissionFeedback('Saved in this browser only. Company logins require permissions saved in the shared workspace.');return result;}
++ let workspace=cloud.config?.workspace,generation=sqlGeneration,form=$('#permissionForm'),next={};for(const [i,role] of roleNames.entries()){next[role]={};for(const key of Object.keys(permissionLabels))next[role][key]=formData.get(i+'_'+key)==='on';}
++ const same=()=>cloud.active&&cloud.config?.workspace===workspace&&sqlGeneration===generation&&cloud.viewer?.isOwner;
++ permissionSavePending=true;let controls=form?[...form.querySelectorAll('input,button')].map(el=>({el,disabled:el.disabled})):[];controls.forEach(x=>x.el.disabled=true);permissionFeedback('Saving permissions to the shared database…');
++ try{if(!same())throw Error('Only the signed-in workspace owner can save role permissions.');await ensureSharedSaved();if(!same())throw Error('Session changed. Sign in again.');data.rolePermissions=next;save();await ensureSharedSaved();if(!same())throw Error('Session changed. Sign in again.');let snapshot=await cloudRpc('erp_load',{w:workspace});if(!same())return false;
++  let actual=snapshot.data?.rolePermissions||{};for(const role of Object.keys(next))for(const key of Object.keys(next[role]))if(actual[role]?.[key]!==next[role][key])throw Error('Saved permissions differ from the selected settings. Check saved user access before retrying.');
++  if(form)form.dataset.dirty='';permissionSavePending=false;render();permissionFeedback('Role permissions confirmed in the shared database. Staff can refresh to load them.');return true;
++ }catch(e){if(same()){if(form)form.dataset.dirty='1';permissionFeedback('Permissions not confirmed: '+e.message,true);}return false;}finally{permissionSavePending=false;controls.forEach(x=>x.el.disabled=x.disabled);}
++};
++async function checkSavedUserAccess(){let output=$('#permissionAccessResult'),selected=$('#permissionAccessMember')?.value;if(!output)return;if(!cloud.active){output.textContent='This is a browser-only preview. Open the company sign-in application to inspect saved access.';return;}if(!cloud.viewer?.isOwner){output.textContent='Only the workspace owner can check saved user access.';return;}let generation=sqlGeneration,workspace=cloud.config?.workspace;output.textContent='Reading saved access…';try{let snapshot=await cloudRpc('erp_load',{w:workspace});if(generation!==sqlGeneration||workspace!==cloud.config?.workspace||!cloud.active||$('#permissionAccessMember')?.value!==selected)return;let member=snapshot.data.members.find(m=>m.id===selected);if(!member)throw Error('This member is not in the signed-in workspace.');let role=snapshot.data.roleMaster.find(r=>r.name===member.role),flags=snapshot.data.rolePermissions?.[member.role]||{},active=member.active!==false&&!!role&&role.active!==false;output.textContent=[member.name,'Saved role: '+(role?.label||member.role)+' (key: '+member.role+')','Account profile: '+(active?'Active':'Inactive — access blocked'),'Create projects: '+(active&&flags.createProjects===true?'Enabled':'Disabled'),'Project Excel upload/template: '+(active&&flags.createProjects===true?'Enabled':'Disabled'),'Maintain activity master: '+(active&&flags.manageActivityMaster===true?'Enabled':'Disabled'),'Shared revision: '+snapshot.revision].join('\n');}catch(e){output.textContent='Unable to check saved access: '+e.message;}}
++document.addEventListener('click',e=>{if(e.target.closest('[data-check-permission-access]'))checkSavedUserAccess();});
++// The existing reload confirmation explicitly authorizes discarding unsaved edits.
++document.addEventListener('click',e=>{if(!e.target.closest('[data-cloud-action="confirm-reload"]'))return;if(permissionSavePending){e.preventDefault();e.stopImmediatePropagation();toast('Wait for the permission save to finish before reloading.');return;}let form=$('#permissionForm');if(form)form.dataset.dirty='';},true);
+diff --git a/source/wwwroot/release.json b/source/wwwroot/release.json
+index 5c2fa87..7f2b329 100644
+--- a/source/wwwroot/release.json
++++ b/source/wwwroot/release.json
+@@ -1,9 +1,9 @@
+ {
+-  "version": "63.0.0",
+-  "label": "v63",
+-  "previous_application": "v62.0.0",
++  "version": "64.0.0",
++  "label": "v64",
++  "previous_application": "v63.0.0",
+   "required_database_patch": "v35",
+   "optional_database_migration": "database/20-Project-Configuration-v59.sql (project metadata only; password policy needs no schema migration)",
+-  "date": "2026-11-30",
+-  "features": "Grouped role permission matrix; Activity Master maintenance and Excel import independent of all-project visibility"
++  "date": "2026-12-01",
++  "features": "Confirmed shared permission saves; unsaved checkbox and stale-poll protection; read-only saved-user access check"
+ }
+diff --git a/tests/browser/package.json b/tests/browser/package.json
+index a449777..ec5133e 100644
+--- a/tests/browser/package.json
++++ b/tests/browser/package.json
+@@ -3,7 +3,7 @@
+   "version": "49.0.0",
+   "private": true,
+   "scripts": {
+-    "test": "node logout.cjs && node change-request-form.cjs && node project-company-master.cjs && node planning-company-mode.cjs && node allocation-company-mode.cjs && node project-monitoring.cjs && node configuration-guard.cjs && node password-policy.cjs && node activity-actual.cjs && node timesheet-permissions.cjs && node permission-groups.cjs"
++    "test": "node logout.cjs && node change-request-form.cjs && node project-company-master.cjs && node planning-company-mode.cjs && node allocation-company-mode.cjs && node project-monitoring.cjs && node configuration-guard.cjs && node password-policy.cjs && node activity-actual.cjs && node timesheet-permissions.cjs && node permission-groups.cjs && node permission-save.cjs"
+   },
+   "devDependencies": {
+     "jsdom": "31.0.1"
+diff --git a/tests/browser/permission-save.cjs b/tests/browser/permission-save.cjs
+new file mode 100644
+index 0000000..b6ab65f
+--- /dev/null
++++ b/tests/browser/permission-save.cjs
+@@ -0,0 +1,18 @@
++const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),path=require('path'),{JSDOM}=require('jsdom');
++const root=process.env.MPM_TEST_SOURCE||path.resolve(__dirname,'../../source');
++const dom=new JSDOM('<div id="app"></div><dialog id="modal"></dialog><div id="toast"></div>',{url:'https://company.test/',runScripts:'outside-only'}),w=dom.window,c=dom.getInternalVMContext(),run=s=>vm.runInContext(s,c),$=s=>w.document.querySelector(s);w.TextEncoder=TextEncoder;w.TextDecoder=TextDecoder;w.Blob=Blob;w.DecompressionStream=DecompressionStream;w.scrollTo=()=>{};w.setInterval=()=>0;w.matchMedia=()=>({matches:false,addListener(){},addEventListener(){}});w.fetch=async()=>({ok:true,json:async()=>({authenticated:false,csrf:'csrf'})});w.HTMLDialogElement.prototype.showModal=function(){this.open=true};w.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new w.Event('close'));};
++const scripts=[...fs.readFileSync(path.join(root,'wwwroot/index.html'),'utf8').matchAll(/<script src="([^"?]+)(?:\?[^"]*)?"/g)].map(m=>m[1]);for(const f of scripts)run(fs.readFileSync(path.join(root,'wwwroot',f),'utf8'));
++
++const tick=()=>new Promise(r=>setTimeout(r,20));
++(async()=>{await tick();run(`cloud.active=true;cloud.config={provider:'mssql',workspace:'workspace64'};cloud.viewer={isOwner:true};cloud.error='';cloud.saving=false;cloud.dirty=false;state.role='manager';state.page='permissions';cloud.base=JSON.parse(JSON.stringify(data));render();let writes64=0,fail64=false,stored64=JSON.parse(JSON.stringify(data)),revision64=3;ensureSharedSaved=async()=>{if(fail64)throw Error('SQL save denied');if(JSON.stringify(stored64.rolePermissions)!==JSON.stringify(data.rolePermissions)){writes64++;stored64=JSON.parse(JSON.stringify(data));revision64++;cloud.revision=revision64;cloud.base=JSON.parse(JSON.stringify(data));}};cloudRpc=async function(name,args){if(name!=='erp_load')throw Error('Unexpected write');return {revision:revision64,data:JSON.parse(JSON.stringify(stored64)),viewer:{isOwner:true}};};let cons64=roleNames.indexOf('ERP consultant')`);
++let input=$('#permissionForm [name="'+run('cons64')+'_createProjects"]');input.checked=true;input.dispatchEvent(new w.Event('change',{bubbles:true}));assert.equal($('#permissionForm').dataset.dirty,'1');run('let applied64=false,originalApply64=permissionSnapshotApply;');let old=run('data');run('applySharedSnapshot({revision:99,data:{}})');assert($('#permissionForm'));assert.equal($('#permissionForm [name="'+run('cons64')+'_createProjects"]').checked,true);
++let f=new w.FormData($('#permissionForm'));let pending=run('savePermissions')(f);assert($('#permissionSaveStatus').textContent.includes('Saving'));assert($('#permissionForm button[type="submit"]').disabled);await pending;assert($('#permissionSaveStatus').textContent.includes('confirmed in the shared database'));assert.equal(run("stored64.rolePermissions['ERP consultant'].createProjects"),true);assert.equal(run('writes64'),1);
++// Read persisted member role/flags without exposing credentials or changing account mappings.
++run("stored64.members=JSON.parse(JSON.stringify(members));let staff64=stored64.members.find(m=>m.role==='ERP consultant')");$('#permissionAccessMember').value=run('staff64.id');await run('checkSavedUserAccess()');assert($('#permissionAccessResult').textContent.includes('Create projects: Enabled'));assert($('#permissionAccessResult').textContent.includes('ERP consultant'));assert.equal(run('writes64'),1);
++// Failure retains selection and never reports a successful save.
++input=$('#permissionForm [name="'+run('cons64')+'_createProjects"]');input.checked=false;input.dispatchEvent(new w.Event('change',{bubbles:true}));run('fail64=true');await run('savePermissions')(new w.FormData($('#permissionForm')));assert($('#permissionSaveStatus').textContent.includes('Permissions not confirmed'));assert($('#permissionSaveStatus').textContent.includes('SQL save denied'));assert.equal(input.checked,false);assert.equal(run("stored64.rolePermissions['ERP consultant'].createProjects"),true);assert(!$('#permissionForm button[type="submit"]').disabled);
++// Stale poll responses do not replace a confirmed higher revision.
++run("$('#permissionForm').dataset.dirty='';cloud.revision=10");run('applySharedSnapshot({revision:9,data:{}})');assert(run('data.members.length>0'));
++// Explicitly confirmed reload discards retained checkbox edits through the existing reload path.
++run('fail64=false;cloud.revision=revision64');let reload=w.document.createElement('button');reload.type='button';reload.dataset.cloudAction='confirm-reload';w.document.body.append(reload);reload.click();await tick();assert.notEqual($('#permissionForm').dataset.dirty,'1');assert.equal($('#permissionForm [name="'+run('cons64')+'_createProjects"]').checked,true);assert.equal(run('writes64'),1);
++console.log('PASS v64: confirmed database save, no premature success, blocked writes retain checkboxes, dirty-form poll guard, saved-member access check, stale response protection.');dom.window.close();})().catch(e=>{console.error(e);process.exitCode=1;dom.window.close()});
