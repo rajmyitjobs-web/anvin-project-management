@@ -1,3 +1,7 @@
+## v66 — 1 December 2026
+
+Deterministic legacy role code/label repair preserves permanent keys and assigned access. Owner-only permission endpoint avoids unrelated workspace validation. Reviewed Team Lead to Lead replacement migrates members, retains history and disabled access, audits changes and prevents role recreation. No schema migration.
+
 ## v49 — 24 November 2026
 
 Word CR format: Client, Date, Project, Requested by and CR number; module/form changes and remarks. Imports and mapped edits produce synchronized Word versions while retaining originals. Side-by-side preview, customer/project number validation, stable form IDs, amendment responses and previous-comment acknowledgment in sequential PM/CTO approvals. Existing v35 CR tables and v48 login security retained. Added Word, workflow and UI tests.
