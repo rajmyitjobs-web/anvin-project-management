@@ -1,3 +1,7 @@
+## v70 — 2 December 2026
+
+Hide customer result list after selection and initially on project edit. Show the selected customer once in the search field; click/focus or Arrow Down reopens results. Outside click/Escape closes results without changing customer ID. Retain required ID selection and accessible validation. Includes previous review updates; production base v66. No schema migration.
+
 ## v69 — 2 December 2026
 
 Project Master create/edit forms support case-insensitive customer name/code substring search with explicit customer ID selection. Inactive current mappings remain editable, other inactive customers excluded. Existing saving and SQL schema unchanged. Includes v67/v68 AMC Schedule review updates; production base v66.
