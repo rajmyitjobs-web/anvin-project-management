@@ -1,9 +1,9 @@
 {
-  "version": "66.0.0",
-  "label": "v66",
-  "previous_application": "v65.0.0",
+  "version": "70.0.0",
+  "label": "v70",
+  "previous_application": "v66.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/20-Project-Configuration-v59.sql (project metadata only; password policy needs no schema migration)",
-  "date": "2026-12-01",
-  "features": "Permanent legacy role metadata repair; isolated permission saving; reviewed Team Lead to Lead user migration"
+  "date": "2026-12-02",
+  "features": "Customer search collapses after selection and reopens on click/focus; includes v67-v69 AMC Schedule and customer search review updates"
 }

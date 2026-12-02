@@ -1,3 +1,19 @@
+## v70 — 2 December 2026
+
+Hide customer result list after selection and initially on project edit. Show the selected customer once in the search field; click/focus or Arrow Down reopens results. Outside click/Escape closes results without changing customer ID. Retain required ID selection and accessible validation. Includes previous review updates; production base v66. No schema migration.
+
+## v69 — 2 December 2026
+
+Project Master create/edit forms support case-insensitive customer name/code substring search with explicit customer ID selection. Inactive current mappings remain editable, other inactive customers excluded. Existing saving and SQL schema unchanged. Includes v67/v68 AMC Schedule review updates; production base v66.
+
+## v68 — 2 December 2026
+
+Move AMC suggestion preparation exclusively to the AMC Schedule page. Remove AMC worksheet check and Add missing AMC suggestions from the normal weekly visit worksheet; retain ordinary manual planning and saved allocations. Supersedes v67 review; installed base remains v66. No schema migration.
+
+## v67 — 2 December 2026
+
+Separate AMC Schedule page on desktop/mobile with contract-derived proposals, full-workspace conflict checks, AMC employee selection, explicit daily/weekly/calendar push and audited date/time/employee rescheduling. Monitoring shows AMC Schedule before cycle fulfillment. Recorded work and existing transaction IDs are preserved. No SQL schema migration.
+
 ## v66 — 1 December 2026
 
 Deterministic legacy role code/label repair preserves permanent keys and assigned access. Owner-only permission endpoint avoids unrelated workspace validation. Reviewed Team Lead to Lead replacement migrates members, retains history and disabled access, audits changes and prevents role recreation. No schema migration.

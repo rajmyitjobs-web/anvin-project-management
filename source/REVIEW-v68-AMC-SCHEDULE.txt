@@ -1,0 +1,23 @@
+Supersedes v67 review. AMC suggestions are now prepared only on AMC Schedule. The normal Weekly visit worksheet no longer includes AMC check/suggestion controls. Existing weekly allocations and manual entry remain available.
+
+MY PROJECT MANAGEMENT V68 — AMC SCHEDULE REVIEW UPDATE
+Base application: v66. Prepared: 2 December 2026, Qatar.
+Not deployed. No live schedules were created or changed during development.
+
+Desktop: Projects & Planning > AMC Schedule. Mobile: More > AMC Schedule.
+Monitoring now places AMC Schedule below Project/Customer and above Cycle fulfillment.
+Visits derive from contract start/end, frequency, visit count and hours. Review proposed date/time, choose the AMC employee, activity and company where required, then Push to daily allocations. The same saved work appears in weekly schedules and calendar. Actual reporting creates employee timesheets through the existing flow.
+
+Pending saved visits can change date/time/allocated employee for client requests. Reason required, allocation IDs retained, audit appended. Existing team visits keep their saved attendee count; employees can be replaced from AMC setup. Recorded/completed work cannot be rescheduled. Dates stay inside the original cycle; use follow-up work outside it.
+
+Full-workspace conflicts include allocations from AMC and implementation projects, plus meetings, even when the scheduler cannot view the other project's details. Hours-only allocations conservatively block their day. Proposals also avoid other proposed slots. Server rechecks shared revision, employee roster, dates, exact contract duration, permissions and conflicts on save.
+
+Required rights: View AMC compliance, Manage weekly plans, Assign tasks and project access; Reschedule allocations for saved visits.
+Default range: selected week to +90 days; maximum range 367 days; maximum 500 displayed visits, then narrow the range/project. Preferred time then 15-minute start slots from 08:00–20:00. Calendar days; no travel buffer. Existing unlinked visits are warned about, not automatically converted or overwritten. New visits count selected visit employee(s); older visits keep previous required-attendee semantics.
+
+INSTALLATION AFTER APPROVAL
+Back up database and current publish directory. Stop IIS site; overlay only publish/ files from the v66-to-v68 delta; preserve appsettings*.json, web.config, Keys and App_Data; restart site. Confirm version 67. No schema migration, SQL table creation, hosting change or CI/CD change is required. Data uses existing WorkspaceRecords JSON. No script deletes data.
+
+Manual: /manual/AMC-Schedule-v68.html
+Validation: Release build, domain/workflow tests, browser suite, isolated security tests and Windows publish. SQL live end-to-end checks remain an installation verification step; no production database was used.
+Rollback binaries: restore v66 site files. Keep generated allocations and audit JSON. Reverting binaries does not remove saved work; review any later data rollback against the backup before applying it.

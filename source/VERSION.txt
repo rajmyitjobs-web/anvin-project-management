@@ -1,5 +1,6 @@
-My Project Management v66
-Application version: 66.0.0
-Base: v65.0.0
-Prepared: 1 December 2026 (Qatar)
-Permanent role repair and Team Lead to Lead replacement review update.
+My Project Management v70
+Application version: 70.0.0
+Installed base: v66.0.0
+Supersedes: v67-v69 review packages
+Prepared: 2 December 2026 (Qatar)
+Customer picker shows only one selected value; results reopen on interaction.

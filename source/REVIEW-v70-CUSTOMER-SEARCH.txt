@@ -1,0 +1,15 @@
+Customer picker adjustment: results start hidden and close after a selection. The selected customer appears once in the search field. Click/focus that field or press Arrow Down to reopen choices; clicking elsewhere or Escape closes them. Current customer ID is retained unless you type a new search. A typed query must be confirmed by selecting a result.
+
+MY PROJECT MANAGEMENT V70 — CUSTOMER SEARCH REVIEW UPDATE
+Base installed version: v66. Supersedes v67-v69 review downloads. Not deployed.
+
+Project Master > Create project or Edit project > Customer: type any part of a customer name or code. Matching is case-insensitive and matches anywhere in the text. Select a result to confirm it. The dropdown stores the existing customer ID, not the typed text. No match cannot be saved as a customer. Existing inactive customer links are retained during editing; other inactive customers are not offered. Large results show the first 50 matches and ask for a more specific search. Clearing/changing search requires choosing a result again.
+
+Examples: type Holding to find Al Emadi Holding; type part of the customer code to distinguish customers with the same name. Both desktop and mobile use the same picker. Manual weekly customer selectors and Excel import behavior are unchanged.
+
+This cumulative review package also contains v67/v68 AMC Schedule, daily allocation push, conflict checks and audited rescheduling. The AMC suggestion controls are removed from the normal weekly visit worksheet and are on AMC Schedule. Read REVIEW-v68-AMC-SCHEDULE.txt in source/ for that workflow; manual /manual/AMC-Schedule-v68.html.
+
+Install only after approval: back up database and publish folder, stop IIS site, overlay publish/ files, retain appsettings*.json, web.config, Keys and App_Data, then restart. Confirm Version 69 and refresh the browser. No SQL schema migration or hosting/CI/CD change is needed. Existing customer IDs, projects, company configuration, transactions and roles are retained.
+
+Validation: Release build/Windows publish; browser regression suite including create/edit substring search, customer IDs, duplicate names, no-match validation, inactive history and capped results. Earlier v67 domain/security tests apply to the included AMC changes. Production data was not used.
+Rollback binaries: restore v66 publish files. Saved records stay in the existing database; do not overwrite newer transactions from an old backup without reviewing them.
