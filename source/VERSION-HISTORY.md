@@ -1,3 +1,7 @@
+## v67 — 2 December 2026
+
+Separate AMC Schedule page on desktop/mobile with contract-derived proposals, full-workspace conflict checks, AMC employee selection, explicit daily/weekly/calendar push and audited date/time/employee rescheduling. Monitoring shows AMC Schedule before cycle fulfillment. Recorded work and existing transaction IDs are preserved. No SQL schema migration.
+
 ## v66 — 1 December 2026
 
 Deterministic legacy role code/label repair preserves permanent keys and assigned access. Owner-only permission endpoint avoids unrelated workspace validation. Reviewed Team Lead to Lead replacement migrates members, retains history and disabled access, audits changes and prevents role recreation. No schema migration.
