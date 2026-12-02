@@ -3,7 +3,7 @@
   "version": "49.0.0",
   "private": true,
   "scripts": {
-    "test": "node logout.cjs && node change-request-form.cjs && node project-company-master.cjs && node planning-company-mode.cjs && node allocation-company-mode.cjs && node project-monitoring.cjs && node configuration-guard.cjs && node password-policy.cjs && node activity-actual.cjs && node timesheet-permissions.cjs && node permission-groups.cjs && node permission-save.cjs && node access-management.cjs && node amc-schedule.cjs"
+    "test": "node logout.cjs && node change-request-form.cjs && node project-company-master.cjs && node planning-company-mode.cjs && node allocation-company-mode.cjs && node project-monitoring.cjs && node configuration-guard.cjs && node password-policy.cjs && node activity-actual.cjs && node timesheet-permissions.cjs && node permission-groups.cjs && node permission-save.cjs && node access-management.cjs && node amc-schedule.cjs && node project-customer-search.cjs"
   },
   "devDependencies": {
     "jsdom": "31.0.1"

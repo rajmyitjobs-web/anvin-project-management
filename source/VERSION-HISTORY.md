@@ -1,3 +1,7 @@
+## v69 — 2 December 2026
+
+Project Master create/edit forms support case-insensitive customer name/code substring search with explicit customer ID selection. Inactive current mappings remain editable, other inactive customers excluded. Existing saving and SQL schema unchanged. Includes v67/v68 AMC Schedule review updates; production base v66.
+
 ## v68 — 2 December 2026
 
 Move AMC suggestion preparation exclusively to the AMC Schedule page. Remove AMC worksheet check and Add missing AMC suggestions from the normal weekly visit worksheet; retain ordinary manual planning and saved allocations. Supersedes v67 review; installed base remains v66. No schema migration.

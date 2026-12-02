@@ -1,6 +1,6 @@
-My Project Management v68
-Application version: 68.0.0
+My Project Management v69
+Application version: 69.0.0
 Installed base: v66.0.0
-Supersedes: v67 review package
+Supersedes: v67/v68 review packages
 Prepared: 2 December 2026 (Qatar)
-AMC suggestions moved exclusively to AMC Schedule.
+Customer substring search in Project Master plus AMC Schedule review updates.
