@@ -1,3 +1,7 @@
+## v68 — 2 December 2026
+
+Move AMC suggestion preparation exclusively to the AMC Schedule page. Remove AMC worksheet check and Add missing AMC suggestions from the normal weekly visit worksheet; retain ordinary manual planning and saved allocations. Supersedes v67 review; installed base remains v66. No schema migration.
+
 ## v67 — 2 December 2026
 
 Separate AMC Schedule page on desktop/mobile with contract-derived proposals, full-workspace conflict checks, AMC employee selection, explicit daily/weekly/calendar push and audited date/time/employee rescheduling. Monitoring shows AMC Schedule before cycle fulfillment. Recorded work and existing transaction IDs are preserved. No SQL schema migration.

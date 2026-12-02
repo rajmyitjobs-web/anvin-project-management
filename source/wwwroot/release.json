@@ -1,9 +1,9 @@
 {
-  "version": "67.0.0",
-  "label": "v67",
+  "version": "68.0.0",
+  "label": "v68",
   "previous_application": "v66.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/20-Project-Configuration-v59.sql (project metadata only; password policy needs no schema migration)",
   "date": "2026-12-02",
-  "features": "Separate AMC Schedule page, contract-derived conflict-checked proposals, daily/weekly/calendar push and audited employee/date/time rescheduling"
+  "features": "AMC Schedule owns suggestion preparation; removed legacy weekly worksheet AMC controls; includes v67 AMC scheduling and rescheduling"
 }
