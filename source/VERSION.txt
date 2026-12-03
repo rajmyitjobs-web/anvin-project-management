@@ -1,6 +1,5 @@
-My Project Management v70
-Application version: 70.0.0
-Installed base: v66.0.0
-Supersedes: v67-v69 review packages
-Prepared: 2 December 2026 (Qatar)
-Customer picker shows only one selected value; results reopen on interaction.
+My Project Management v71
+Application version: 71.0.0
+Installed base: v70.0.0
+Prepared: 3 December 2026 (Qatar)
+Default daily dashboard, pending task/date filters and overdue alerts.

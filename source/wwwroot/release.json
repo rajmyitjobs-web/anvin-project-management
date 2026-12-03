@@ -1,9 +1,9 @@
 {
-  "version": "70.0.0",
-  "label": "v70",
-  "previous_application": "v66.0.0",
+  "version": "71.0.0",
+  "label": "v71",
+  "previous_application": "v70.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/20-Project-Configuration-v59.sql (project metadata only; password policy needs no schema migration)",
-  "date": "2026-12-02",
-  "features": "Customer search collapses after selection and reopens on click/focus; includes v67-v69 AMC Schedule and customer search review updates"
+  "date": "2026-12-03",
+  "features": "Dashboard default landing with today and earlier pending allocations; My tasks pending as of today; date-range filters and labeled overdue alerts"
 }
