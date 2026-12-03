@@ -1,9 +1,9 @@
 {
-  "version": "71.0.0",
-  "label": "v71",
-  "previous_application": "v70.0.0",
+  "version": "72.0.0",
+  "label": "v72",
+  "previous_application": "v71.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/20-Project-Configuration-v59.sql (project metadata only; password policy needs no schema migration)",
   "date": "2026-12-03",
-  "features": "Dashboard default landing with today and earlier pending allocations; My tasks pending as of today; date-range filters and labeled overdue alerts"
+  "features": "AMC project selection defaults schedule range to contract dates; owner-controlled backdated allocation/actual policy with client/server validation and audit"
 }

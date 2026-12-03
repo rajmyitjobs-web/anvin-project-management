@@ -1,3 +1,7 @@
+## v72 — 3 December 2026
+
+Selecting an AMC project loads its start/end dates into the editable schedule range, including multi-year contracts. Add owner-only Work date settings in User Master: Allow backdated work allocations and activity updates. Disabled by default; enabled dates pass existing permissions/cycle/conflict validation. Preserve stored history and block future actual work. Client forms/import previews and server saves enforce policy; independent configuration save retains pending work. No schema migration.
+
 ## v71 — 3 December 2026
 
 Default sign-in landing is the individual/team dashboard. Default work tracker shows today’s allocations and earlier pending items, with labeled red overdue alerts. My tasks defaults to pending as of today. Both pages have date ranges and reset actions; future/completed work remains available through filters. Preserve own/team authorization, task links, background navigation, actual editing and logout reset. No schema migration.
