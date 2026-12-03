@@ -1,3 +1,7 @@
+## v73 — 3 December 2026
+
+Move AMC project to the first filter row, above Schedule from/to. Position-only UI change; scheduling and date-policy behavior retained from v72. Cumulative review package for installed v71 or local v72.
+
 ## v72 — 3 December 2026
 
 Selecting an AMC project loads its start/end dates into the editable schedule range, including multi-year contracts. Add owner-only Work date settings in User Master: Allow backdated work allocations and activity updates. Disabled by default; enabled dates pass existing permissions/cycle/conflict validation. Preserve stored history and block future actual work. Client forms/import previews and server saves enforce policy; independent configuration save retains pending work. No schema migration.

@@ -1,5 +1,6 @@
-My Project Management v72
-Application version: 72.0.0
+My Project Management v73
+Application version: 73.0.0
 Installed base: v71.0.0
+Supersedes: v72 review package
 Prepared: 3 December 2026 (Qatar)
-AMC contract date defaults and configurable backdated work.
+AMC project selector first, then Schedule from/to.

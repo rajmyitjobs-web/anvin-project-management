@@ -1,9 +1,9 @@
 {
-  "version": "72.0.0",
-  "label": "v72",
+  "version": "73.0.0",
+  "label": "v73",
   "previous_application": "v71.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/20-Project-Configuration-v59.sql (project metadata only; password policy needs no schema migration)",
   "date": "2026-12-03",
-  "features": "AMC project selection defaults schedule range to contract dates; owner-controlled backdated allocation/actual policy with client/server validation and audit"
+  "features": "AMC project filter moved above Schedule from/to; includes v72 contract date defaults and backdated-work configuration"
 }
