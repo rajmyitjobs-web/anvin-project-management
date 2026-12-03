@@ -1,3 +1,7 @@
+## v71 — 3 December 2026
+
+Default sign-in landing is the individual/team dashboard. Default work tracker shows today’s allocations and earlier pending items, with labeled red overdue alerts. My tasks defaults to pending as of today. Both pages have date ranges and reset actions; future/completed work remains available through filters. Preserve own/team authorization, task links, background navigation, actual editing and logout reset. No schema migration.
+
 ## v70 — 2 December 2026
 
 Hide customer result list after selection and initially on project edit. Show the selected customer once in the search field; click/focus or Arrow Down reopens results. Outside click/Escape closes results without changing customer ID. Retain required ID selection and accessible validation. Includes previous review updates; production base v66. No schema migration.

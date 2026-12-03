@@ -1,0 +1,19 @@
+MY PROJECT MANAGEMENT V71 — DEFAULT DAILY DASHBOARD REVIEW UPDATE
+Base: v70. Prepared: 3 December 2026 (Qatar). Not deployed.
+
+SIGN-IN AND NAVIGATION
+My dashboard / Team dashboards is the default desktop landing after sign-in or reopening the application. Own/team data scope remains controlled by existing permissions. Explicit task links still open their task. Background refreshes do not navigate users away from a page or reset chosen filters. Sign-out clears dashboard/date filters. Mobile retains its Today landing, with earlier pending allocations highlighted.
+
+MY DASHBOARD
+Default Show = Today + earlier pending. Shows all today's allocations, including completed work today, and earlier work that is not Completed. Undated pending work is included when no date has been assigned. Future allocations and completed past work are not shown by default. Earlier pending rows use a red-tinted background and Overdue — update required label. Each row retains its existing actual/status action.
+
+MY TASKS / TASK ALLOCATION
+Default Work view = Pending as of today. Shows pending tasks with allocated work dates today or earlier (or no assigned date). Completed and future-only tasks are excluded initially. Date matching uses the accessible employee allocation dates when available, otherwise the task planned finish/due date. Red alerts apply to overdue list rows/cards. Task date labels include the year. Existing record normalization may supply a project's due date for older undated tasks; those follow that assigned date.
+
+DATE FILTERS
+Both pages have From and To dates. Selecting dates switches to a date-range view; use Show/status filters to narrow it. Invalid From > To displays an error and no work rows. Today + earlier pending / Pending as of today buttons restore the default. My tasks also offers All dates to include future work. Project, employee, module, search, card/list and update controls retain their existing behavior. Filters do not change stored dates or task status. All day comparisons use Asia/Qatar.
+
+DATA AND INSTALLATION
+No SQL schema migration. Existing shared tasks/allocations, status, date, hours, membership and project permissions provide the dashboard. No transactions are created or updated by filtering. Installation after approval: back up publish files/database, stop IIS site, overlay publish/ from this v70-to-v71 delta, preserve appsettings*.json, web.config, Keys and App_Data, restart and refresh. Confirm Version 71. Restore v70 files for binary rollback; no data rollback is needed for this display change.
+
+Validation: Release build and Windows publish; browser regression tests for defaults, date ranges, overdue labels, private data scope, allocation dates, cards, login/background refresh, deep links and logout reset. No production database was used.
