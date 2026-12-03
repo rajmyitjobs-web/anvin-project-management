@@ -1,0 +1,7 @@
+My Project Management v74 review update from v73
+
+Changes: required * labels; top linked validation summaries; highlighted invalid fields; conditional rules; Excel preview validation; retain entries until confirmed save.
+
+Local update: back up your application and database. Stop the IIS application pool, overlay contents of publish/ on the existing application, then start the pool and refresh the browser. Preserve appsettings*.json, web.config, Keys and App_Data. This package excludes those environment files. No SQL migration is required. Source changes and tests are included for review.
+
+Check missing required fields, corrections, conditional remarks, Excel previews and a rejected save before wider use. Unknown connection outcomes require backup/reload to avoid duplicate retries. Azure deployment is not included.

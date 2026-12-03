@@ -1,3 +1,7 @@
+## v74 — 3 December 2026
+
+Shared form validation: required asterisks, linked top error summaries, inline field highlights and retained entries. Include conditional fields and Excel previews. Wait for shared save confirmation; rejected transactions retain edits and safely restore records for corrected retry. Unknown save outcomes require backup/reload before retry. No SQL schema migration.
+
 ## v73 — 3 December 2026
 
 Move AMC project to the first filter row, above Schedule from/to. Position-only UI change; scheduling and date-policy behavior retained from v72. Cumulative review package for installed v71 or local v72.
