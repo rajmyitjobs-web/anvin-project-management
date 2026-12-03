@@ -1,0 +1,24 @@
+V73 layout adjustment: AMC project is now the first filter, in the row above Schedule from and Schedule to. Position only; all v72 behavior is retained. This cumulative package updates v71 and can overlay the local v72 review installation. Supersedes v72 review.
+
+MY PROJECT MANAGEMENT V73 — AMC DATES AND BACKDATED WORK REVIEW UPDATE
+Base: v71. Prepared: 3 December 2026 (Qatar). Not deployed.
+
+AMC SCHEDULE
+Selecting an AMC project copies its AMC start date into Schedule from and end date into Schedule to. These fields remain editable. Refresh retains manual date changes. Changing project loads that project's dates. All projects returns to the normal selected-week/+90-day range. Selected project ranges support up to ten years; all-project ranges remain limited to 367 days. The existing 500-visit display cap remains: narrow the range if necessary.
+
+ENABLE BACKDATED WORK
+Sign in as workspace owner > User Master > Work date settings > Edit Work date settings > tick Allow backdated work allocations and activity updates > Save settings. The owner can also open Work date settings from AMC Schedule.
+
+The checkbox defaults OFF. While off, new backdated allocations, rescheduling/plan changes on past-dated work and backdated actual/status updates are blocked. Past work remains visible and existing unchanged history is retained. A late allocation can still be reported with today's actual work date. Tick the setting to permit authorized work for past dates, including AMC visits in their original historical cycle. Untick it to block new backdated changes again. Other roles cannot change this setting.
+
+Permissions, project access, actual correction rights, employee conflicts, per-visit hours, original AMC cycle and recorded-visit locks remain enforced. Future actual hours remain prohibited. Project Master contract/baseline dates themselves are not work transactions and are not blocked by this setting. Dates use Qatar time.
+
+The policy is enforced server-side on direct task/allocation saves and imports, and client-side on forms/previews. Configuration changes have an audit event and revision check. Generic settings writes cannot override it. The setting is exposed to signed-in users as a read-only boolean so forms can explain their validation.
+
+PENDING WORK
+Configuration can be saved without discarding unsaved work or an earlier backup. If a previous backdated save failed, enable the setting, then use User Master > Work date settings > Retry pending save. This explicitly retries the retained changes; other validation or revision conflicts still need resolution. Download unsaved backups before reloading shared data.
+
+INSTALLATION AFTER APPROVAL
+Back up database and publish files. Stop the IIS site, overlay publish/ from this v71-to-v73 delta, preserve appsettings*.json, web.config, Keys and App_Data, restart and refresh. Confirm Version 73. No SQL schema migration is required: existing Workspaces.SettingsJson and WorkspaceRecords activity/task JSON store the policy, audit and work dates. No destructive database script is included. Roll back binaries with the v71 publish backup; do not discard later transactions. The older v71 server does not enforce the new work-date policy.
+
+Validation: Release build and Windows publish; domain/workflow, browser regression and isolated HTTP security tests. Covers contract defaults and manual overrides, multi-year ranges, owner-only/CSRF/revision/audit checks, disabled/enabled backdating, actual-date rules, settings bypass protection and pending-work retention. No production database was used.
