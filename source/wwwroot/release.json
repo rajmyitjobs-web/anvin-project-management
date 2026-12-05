@@ -1,9 +1,9 @@
 {
-  "version": "73.0.0",
-  "label": "v73",
-  "previous_application": "v71.0.0",
+  "version": "75.0.0",
+  "label": "v75",
+  "previous_application": "v73.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/20-Project-Configuration-v59.sql (project metadata only; password policy needs no schema migration)",
-  "date": "2026-12-03",
-  "features": "AMC project filter moved above Schedule from/to; includes v72 contract date defaults and backdated-work configuration"
+  "date": "2026-12-05",
+  "features": "Required asterisks inline beside field labels; includes v74 form validation"
 }
