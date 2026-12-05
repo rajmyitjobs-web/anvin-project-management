@@ -1,0 +1,3 @@
+afae595c22bc73255b8a00fc4a644377ee2ad5ba5caf11df24e659f254c7f33e  MyProjectManagement-Review-Update-v80-from-v79.zip
+bc1a6c4e1c655694ee5f816ad223b91cede78f2ffa8de6664f5b04a4b42506a3  REVIEW-v80-HIDE-AMC-GRID.txt
+e2305b1e083ceaec36f4de9783a523384e2c19bc31b6ecf3b097bc281d510496  SOURCE-CHANGES-v80.patch

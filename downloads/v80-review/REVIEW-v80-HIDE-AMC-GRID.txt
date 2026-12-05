@@ -1,0 +1,5 @@
+My Project Management v80 review update from v79
+
+Hide the separate AMC contract periods grid on Project Master. AMC date editing remains available through Edit project; existing contract data, schedules and history are retained. No SQL migration.
+
+Back up application/database, stop IIS pool, overlay publish/ contents, preserve appsettings*.json, web.config, Keys and App_Data, restart and refresh. Review only; not deployed.
