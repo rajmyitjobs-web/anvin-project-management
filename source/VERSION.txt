@@ -1,5 +1,6 @@
-My Project Management v74
-Application version: 74.0.0
+My Project Management v75
+Application version: 75.0.0
 Installed base: v73.0.0
-Prepared: 3 December 2026 (Qatar)
-Required labels, top validation summaries, highlighted fields and confirmed saves.
+Supersedes: v74 review update
+Prepared: 5 December 2026 (Qatar)
+Required asterisks beside field labels, with v74 form validation.
