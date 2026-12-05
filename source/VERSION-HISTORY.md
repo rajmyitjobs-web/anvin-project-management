@@ -1,3 +1,7 @@
+## v77 — 5 December 2026
+
+All implementations: 15 rows by default, editable 1–1000 rows per page or All, Previous/Next and row totals above/below the grid. Filter application resets to page one; changed record counts clamp page. Move authorized Edit/Monitor controls beside each project name to avoid horizontal scrolling for these actions. Preserve metrics, access and other actions. No SQL migration.
+
 ## v76 — 5 December 2026
 
 Project Master: All implementations before AMC contract periods. Add project/customer search, stage, project in charge and date range filters, explicit stage column, dated staff planned/actual days and AMC required/actual visits/hours. Office metrics blank. Read-only presentation; preserve authorization and transaction data. No SQL migration.

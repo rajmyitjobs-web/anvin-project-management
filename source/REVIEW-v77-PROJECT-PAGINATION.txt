@@ -1,0 +1,7 @@
+My Project Management v77 review update from v76
+
+All implementations shows 15 rows by default. Type any count from 1 to 1000, or choose/type All, in Rows per page; press Enter or leave the field. Suggestions include 15, 20, 50, 100 and All. Matching totals, current page, Previous and Next appear above and below the grid. Filter Apply returns to page one; Reset/logout restore 15.
+
+Edit project and Monitor now appear directly under each project name, retaining existing role permissions, so those actions do not require horizontal scrolling. Existing stage/date metrics and contract periods are unchanged.
+
+Back up the application/database, stop IIS pool, overlay publish/ contents, retain appsettings*.json, web.config, Keys and App_Data, restart and refresh. No SQL migration. Review only, not deployed.
