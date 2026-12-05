@@ -1,5 +1,5 @@
-My Project Management v79
-Application version: 79.0.0
-Installed base: v78.0.0
+My Project Management v80
+Application version: 80.0.0
+Installed base: v79.0.0
 Prepared: 5 December 2026 (Qatar)
-Substring-search dropdowns across forms, filters and import previews.
+Hide AMC contract periods grid from Project Master.
