@@ -1,3 +1,7 @@
+## v76 — 5 December 2026
+
+Project Master: All implementations before AMC contract periods. Add project/customer search, stage, project in charge and date range filters, explicit stage column, dated staff planned/actual days and AMC required/actual visits/hours. Office metrics blank. Read-only presentation; preserve authorization and transaction data. No SQL migration.
+
 ## v75 — 5 December 2026
 
 Keep mandatory asterisks on the same line as field label text, including flex-column form labels and upload fields. Preserve conditional markers and existing validation. Cumulative review update from v73, superseding v74. No SQL migration.

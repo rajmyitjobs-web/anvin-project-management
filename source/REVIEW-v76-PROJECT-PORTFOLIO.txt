@@ -1,0 +1,9 @@
+My Project Management v76 review update from v75
+
+Project Master: All implementations first; AMC contract periods below. Search by project/code/customer; filter stage, project in charge and overlapping project/AMC dates. Click Apply filters; Reset returns all stages through today.
+
+Planned / actual days are employee hours divided by eight, in the selected work-date range. Planned dates and actual work dates are independent. Legacy planned sessions without allocations use planned start/due; legacy actual sessions retain their date. Multiple employees contribute staff days. Status/progress and stage remain current.
+
+AMC required visits use the existing due-date distribution within contract cycles, through To (today when blank). Actual onsite visits and longest attendee hours count once per shared visit; only accessible records/current contract are included. Future scheduled visits are not actuals. Office totals stay blank. Filters affect the All implementations grid, while contract periods remain an accessible contract register.
+
+Local update: back up application/database. Stop IIS pool, overlay publish/ contents, preserve appsettings*.json, web.config, Keys and App_Data, restart and refresh. No SQL migration. Review only; Azure deployment not included.
