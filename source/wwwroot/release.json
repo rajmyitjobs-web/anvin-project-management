@@ -1,9 +1,9 @@
 {
-  "version": "76.0.0",
-  "label": "v76",
-  "previous_application": "v75.0.0",
+  "version": "77.0.0",
+  "label": "v77",
+  "previous_application": "v76.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/20-Project-Configuration-v59.sql (project metadata only; password policy needs no schema migration)",
   "date": "2026-12-05",
-  "features": "Project Master grid order, project/customer/stage/incharge/date filters, planned/actual days and AMC visit/hour totals"
+  "features": "Project pagination default 15, editable rows per page and All; Edit and Monitor beside project names"
 }
