@@ -1,0 +1,7 @@
+My Project Management v79 review update from v78
+
+Click a dropdown in a form, filter or Excel preview, type any part of the item name/code, and select a match. Keyboard: Arrow Down/Enter opens; arrows move, Enter selects, Escape cancels, Tab closes. Current values remain until a different item is selected. No matching items leaves the original value unchanged.
+
+Native single-select controls retain names/IDs, permissions, required validation and input/change behavior. Disabled choices cannot be selected. Long lists show up to 100 matches; type more to narrow them. Dynamic controls and changing options are supported. Existing customer search is retained; native multiple-selection/list-box controls are unaffected. No SQL migration or application data changes.
+
+Back up application/database, stop IIS pool, overlay publish/ contents, preserve appsettings*.json, web.config, Keys and App_Data, restart and refresh. Review only; Azure deployment not included.
