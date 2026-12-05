@@ -1,3 +1,7 @@
+## v78 — 5 December 2026
+
+New Implementation template is header-only: Implementation ACTIVITY, Activity, Responsible, Planned Consumption days/sessions, Planned start/Finish, Assigned People; Company only for company-tracked projects. PLAN START removed from new downloads. Explicit dates define the working-date window; half-day sessions spread within it for every selected employee. Preserve legacy offset templates, stored plans, permissions, atomic validation and existing daily/weekly links. No SQL migration.
+
 ## v77 — 5 December 2026
 
 All implementations: 15 rows by default, editable 1–1000 rows per page or All, Previous/Next and row totals above/below the grid. Filter application resets to page one; changed record counts clamp page. Move authorized Edit/Monitor controls beside each project name to avoid horizontal scrolling for these actions. Preserve metrics, access and other actions. No SQL migration.
