@@ -1,0 +1,9 @@
+My Project Management v78 review update from v77
+
+New Implementation download: header-only first sheet, no sample activities or PLAN START. Columns: Implementation ACTIVITY; Activity; Responsible; Planned Consumption (days); Planned Consumption (Sessions); Planned start; Planned Finish; Assigned People. Company appended only when tracking enabled. Reference sheets list project companies/modules, activity codes and people.
+
+Enter your own labels from kickoff through total consumption. Activity maps to an active New Implementation Activity Master code or unique name. Us requires one or more employees, separated by semicolons. Client creates a dependency without staff allocations; Phase / Module wise headings and Total rows are display-only and excluded from totals. Optional legacy Row Type can explicitly classify custom headings.
+
+Days x 2 = half-day sessions. Planned start/finish dates are independent from consumption. Sessions spread across available working dates within the window, up to eight hours per employee per day; insufficient capacity is rejected. Every employee receives the full row consumption. Allocations feed the existing daily/weekly/calendar views, with no actual hours until reported. Legacy offset templates still work, with the legacy kickoff field shown when read. No stored plans are regenerated.
+
+Back up app/database, stop IIS pool, overlay publish/ contents, preserve appsettings*.json, web.config, Keys and App_Data, restart/refresh. No SQL migration. Review only; not deployed.

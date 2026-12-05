@@ -1,0 +1,5 @@
+671eed1ed99cb9ee51af51748eaf32cdd3a49230654b974021791e686fff87ac  MyProjectManagement-Review-Update-v78-from-v77.zip
+f20bda5eca58c4d401127a0d549a44f05e422fbf5a6e62daf08af9bbe521790e  New-Implementation-Plan-Company-v78.xlsx
+15c93ade833feb59c487faae8c889f4324200dc27c1a9f7609d62345abf2623c  New-Implementation-Plan-Project-v78.xlsx
+f1487de5b3e6b3fe00a7cc0fe914f46dfc7031f401d2fe0011cfd813583091c5  REVIEW-v78-IMPLEMENTATION-TEMPLATE.txt
+27186fe2ca4c20dbe4ca57766b2e43267a56081ca23ae5bd6775a58f56961b15  SOURCE-CHANGES-v78.patch
