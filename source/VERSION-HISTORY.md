@@ -1,3 +1,7 @@
+## v79 — 5 December 2026
+
+Add substring search to native single-select dropdowns across forms, filters and import previews. Search labels, codes/values and option groups; select explicitly, with keyboard navigation and mobile popup support. Preserve native values, change handlers, disabled options and required validation. Existing customer search remains in place; list boxes/multi-selects remain native. No SQL migration.
+
 ## v78 — 5 December 2026
 
 New Implementation template is header-only: Implementation ACTIVITY, Activity, Responsible, Planned Consumption days/sessions, Planned start/Finish, Assigned People; Company only for company-tracked projects. PLAN START removed from new downloads. Explicit dates define the working-date window; half-day sessions spread within it for every selected employee. Preserve legacy offset templates, stored plans, permissions, atomic validation and existing daily/weekly links. No SQL migration.
