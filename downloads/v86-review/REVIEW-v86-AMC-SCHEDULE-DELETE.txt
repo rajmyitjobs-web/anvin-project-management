@@ -1,0 +1,11 @@
+My Project Management v86 review update from v84
+
+AMC Schedule: use Allocated employee to filter the employees shown on saved visits and proposed in-charge. The selector supports substring search. All employees restores the full list. Date/project filters still apply.
+
+After Review & allocate, Delete schedule is available only while the whole visit has no activity, actual or billing update. Confirm a required reason. It cancels all attendees together and removes the linked daily allocations, weekly schedules and calendar events. The contract visit remains due and can be allocated again. Unrelated allocations/manual calendar events and historical audit are preserved. Updated visits cannot be deleted; this is enforced server-side too.
+
+Requires existing AMC view, weekly planning, task allocation and rescheduling permissions within project scope. Does not grant generic task deletion. Revision/contract checks reject stale requests. Cancellation reason and full task before-images are retained in the activity audit. No SQL schema migration.
+
+Includes all v85 PSR implementation-day and standard desktop/mobile Back navigation changes. Supersedes the v85 review package. Azure remains v84 until deployment is requested.
+
+Local update: back up application/database, stop IIS pool, overlay publish/ contents, preserve appsettings*.json, web.config, Keys and App_Data, restart and refresh. Review only; not deployed.
