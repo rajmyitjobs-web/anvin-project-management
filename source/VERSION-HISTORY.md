@@ -1,3 +1,7 @@
+## v80 — 5 December 2026
+
+Hide the separate AMC contract periods grid on Project Master. Retain Edit project, AMC contract editing, stored dates/history and schedules. Presentation-only change; no SQL migration.
+
 ## v79 — 5 December 2026
 
 Add substring search to native single-select dropdowns across forms, filters and import previews. Search labels, codes/values and option groups; select explicitly, with keyboard navigation and mobile popup support. Preserve native values, change handlers, disabled options and required validation. Existing customer search remains in place; list boxes/multi-selects remain native. No SQL migration.

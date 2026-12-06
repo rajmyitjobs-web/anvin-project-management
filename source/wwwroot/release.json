@@ -1,9 +1,9 @@
 {
-  "version": "79.0.0",
-  "label": "v79",
-  "previous_application": "v78.0.0",
+  "version": "80.0.0",
+  "label": "v80",
+  "previous_application": "v79.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/20-Project-Configuration-v59.sql (project metadata only; password policy needs no schema migration)",
   "date": "2026-12-05",
-  "features": "Substring-search dropdowns across forms, filters and import previews, with keyboard/mobile support and retained native values"
+  "features": "Hide the separate AMC contract periods grid from Project Master; retain project AMC editing"
 }
