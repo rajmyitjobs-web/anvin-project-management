@@ -1,9 +1,9 @@
 {
-  "version": "84.0.0",
-  "label": "v84",
-  "previous_application": "v82.0.0",
+  "version": "85.0.0",
+  "label": "v85",
+  "previous_application": "v84.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/20-Project-Configuration-v59.sql (project metadata only; password policy needs no schema migration)",
   "date": "2026-12-06",
-  "features": "Implementation days mandatory only for New Implementation in Project Master and Excel import; optional for other types"
+  "features": "PSR implementation-day budget/remaining/utilization and standard Back controls on desktop/mobile pages and forms"
 }

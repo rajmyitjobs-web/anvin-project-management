@@ -1,6 +1,5 @@
-My Project Management v84
-Application version: 84.0.0
-Installed base: v82.0.0
-Supersedes: v83 review update
+My Project Management v85
+Application version: 85.0.0
+Installed base: v84.0.0
 Prepared: 6 December 2026 (Qatar)
-Implementation days mandatory for New Implementation only.
+PSR implementation days and standard application Back navigation.

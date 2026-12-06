@@ -1,3 +1,7 @@
+## v85 — 6 December 2026
+
+PSR explicitly shows Project Master implementation days, budget hours, used/remaining days and consumption percentage in report/print/export. Preserve cumulative client-deducted actuals and separate current activity completion. Add desktop/mobile Back buttons with page/project/filter history, home fallback, modal close/discard guards and logout cleanup. Never snapshot records or authorization. No SQL migration.
+
 ## v84 — 6 December 2026
 
 Implementation days is required only for New Implementation in Project Master and Project Master Excel imports. Warranty optional; AMC/Office retain stored values while the field is hidden. Show conditional asterisk and top validation. Preserve unrelated legacy transactions when the old budget is unset; require it when creating/converting/editing implementation master details. Cumulative review update from v82; supersedes v83. No SQL migration.
