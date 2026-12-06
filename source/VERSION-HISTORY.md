@@ -1,3 +1,7 @@
+## v83 — 6 December 2026
+
+Add optional Implementation days to Project Master create/edit for New Implementation and Warranty. Reuse clientMandays so existing budget/PSR reporting stays consistent; 1 day = 8 hours. Preserve AMC/Office values when hidden, permit clearing, validate new values 0–100000 with two decimals, and preserve unchanged legacy budgets. No SQL migration.
+
 ## v82 — 6 December 2026
 
 Add Project Coordinator (PCOORD), based on Project lead, for all-project data entry/planning/allocation and reporting. Allow project/customer/activity/module maintenance, weekly/AMC plans, meeting entry, actual entry/corrections and CR initiation/oversight. Deny default user administration, deletion, billing decisions, PM/CTO reviews and all-employee timesheets. Idempotent seeding preserves existing custom roles, owner permission edits/deactivation and retired keys; avoid code collisions. No SQL migration.
