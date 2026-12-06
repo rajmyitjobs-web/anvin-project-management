@@ -1,5 +1,5 @@
-My Project Management v80
-Application version: 80.0.0
-Installed base: v79.0.0
-Prepared: 5 December 2026 (Qatar)
-Hide AMC contract periods grid from Project Master.
+My Project Management v81
+Application version: 81.0.0
+Installed base: v80.0.0
+Prepared: 6 December 2026 (Qatar)
+Newest-first record lists with alphabetical sorting.

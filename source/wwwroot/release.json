@@ -1,9 +1,9 @@
 {
-  "version": "80.0.0",
-  "label": "v80",
-  "previous_application": "v79.0.0",
+  "version": "81.0.0",
+  "label": "v81",
+  "previous_application": "v80.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/20-Project-Configuration-v59.sql (project metadata only; password policy needs no schema migration)",
-  "date": "2026-12-05",
-  "features": "Hide the separate AMC contract periods grid from Project Master; retain project AMC editing"
+  "date": "2026-12-06",
+  "features": "Newest-first record lists with per-page alphabetical sorting and retained creation timestamps"
 }

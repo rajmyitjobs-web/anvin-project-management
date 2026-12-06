@@ -1,3 +1,7 @@
+## v81 — 6 December 2026
+
+Record listings default to newest creation first and offer alphabetical A–Z/Z–A per page. Project sorting occurs before pagination; edits preserve creation dates. Store server-controlled creation dates in existing record/catalog JSON, including nested allocations/companies. Historical rows without dates retain relative order. Preserve permissions, data array order, calendar/phase/matrix/report structures. No SQL schema migration.
+
 ## v80 — 5 December 2026
 
 Hide the separate AMC contract periods grid on Project Master. Retain Edit project, AMC contract editing, stored dates/history and schedules. Presentation-only change; no SQL migration.

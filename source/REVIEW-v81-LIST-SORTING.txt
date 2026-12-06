@@ -1,0 +1,9 @@
+My Project Management v81 review update from v80
+
+Record listings have Sort records: Newest first (default), Alphabetical A-Z and Z-A. Choice is per page for the current login and resets on sign-out. Project sorting happens before pagination and changing sort returns to page one. Filtering and action permissions remain unchanged. Lists/cards and dynamically loaded record tables are covered.
+
+Creation timestamps are added to new records, employee profiles, catalogs and nested items using existing JSON. Edits/rebuilt catalog entries retain their original timestamp. Existing historical records without a reliable creation date retain their relative order; no date is invented. Alphabetical sorting uses the record label/name/title. Change requests load by creation date rather than last update.
+
+Calendar layouts, AMC cycle summaries, project monitoring aggregates, implementation phase/total hierarchy, permission matrices and Excel preview row order retain their structure. Sorting is presentation only and does not reorder stored arrays or affect totals. No SQL schema migration.
+
+Back up app/database, stop IIS pool, overlay publish/ contents, preserve appsettings*.json, web.config, Keys and App_Data, restart and refresh. Review only, not deployed.
