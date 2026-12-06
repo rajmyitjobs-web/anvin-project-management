@@ -1,0 +1,7 @@
+My Project Management v85 review update from v84
+
+PSR uses the Implementation days stored in Project Master (existing clientMandays). Report/print/Excel show the saved days, equivalent hours, actual client-deducted days through To, remaining days and budget consumed percentage. Four hours = 0.5 day; eight hours = one day. Current activity completion remains separate. Blank/invalid old budgets show Not set; zero budgets do not divide by zero. No actuals, plans or budgets are rewritten.
+
+Standard Back: desktop top bar and mobile toolbar return to the previous application page/project and restore filters/pagination. Direct entry with no history returns to the dashboard/home; Back is disabled on home when no previous page exists. Forms have Back alongside Close, using the existing unsaved-details confirmation. Unsaved inline forms also ask before discarding. History is session-only, contains presentation state only, is capped at 50 pages and clears on logout/account change. Deleted/inaccessible project destinations are skipped; late detail responses cannot restore navigation after logout.
+
+Local update: back up application/database, stop IIS pool, overlay publish/ contents, preserve appsettings*.json, web.config, Keys and App_Data, restart and refresh. No SQL migration. Review only; not deployed.

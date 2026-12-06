@@ -1,3 +1,11 @@
+## v86 — 6 December 2026
+
+AMC Schedule filters allocated/proposed employees with substring-search selection. Cancel an entire saved visit before any activity/actual/billing update; remove linked allocations/weekly/calendar events, preserve unrelated records, contract requirements and audit before-images. Recheck scope, planning/allocation/reschedule permissions, revision, contract and reason on the server. Includes v85 PSR/Back work; cumulative review from v84, not deployed. No SQL migration.
+
+## v85 — 6 December 2026
+
+PSR explicitly shows Project Master implementation days, budget hours, used/remaining days and consumption percentage in report/print/export. Preserve cumulative client-deducted actuals and separate current activity completion. Add desktop/mobile Back buttons with page/project/filter history, home fallback, modal close/discard guards and logout cleanup. Never snapshot records or authorization. No SQL migration.
+
 ## v84 — 6 December 2026
 
 Implementation days is required only for New Implementation in Project Master and Project Master Excel imports. Warranty optional; AMC/Office retain stored values while the field is hidden. Show conditional asterisk and top validation. Preserve unrelated legacy transactions when the old budget is unset; require it when creating/converting/editing implementation master details. Cumulative review update from v82; supersedes v83. No SQL migration.

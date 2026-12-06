@@ -1,6 +1,5 @@
-My Project Management v84
-Application version: 84.0.0
-Installed base: v82.0.0
-Supersedes: v83 review update
+My Project Management v86
+Application version: 86.0.0
+Installed base: v84.0.0
 Prepared: 6 December 2026 (Qatar)
-Implementation days mandatory for New Implementation only.
+AMC employee filter and protected pending schedule deletion; includes v85 PSR and Back navigation.
