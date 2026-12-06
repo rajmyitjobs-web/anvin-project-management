@@ -1,3 +1,7 @@
+## v82 — 6 December 2026
+
+Add Project Coordinator (PCOORD), based on Project lead, for all-project data entry/planning/allocation and reporting. Allow project/customer/activity/module maintenance, weekly/AMC plans, meeting entry, actual entry/corrections and CR initiation/oversight. Deny default user administration, deletion, billing decisions, PM/CTO reviews and all-employee timesheets. Idempotent seeding preserves existing custom roles, owner permission edits/deactivation and retired keys; avoid code collisions. No SQL migration.
+
 ## v81 — 6 December 2026
 
 Record listings default to newest creation first and offer alphabetical A–Z/Z–A per page. Project sorting occurs before pagination; edits preserve creation dates. Store server-controlled creation dates in existing record/catalog JSON, including nested allocations/companies. Historical rows without dates retain relative order. Preserve permissions, data array order, calendar/phase/matrix/report structures. No SQL schema migration.

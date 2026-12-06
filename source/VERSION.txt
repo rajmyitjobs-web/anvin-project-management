@@ -1,5 +1,5 @@
-My Project Management v81
-Application version: 81.0.0
-Installed base: v80.0.0
+My Project Management v82
+Application version: 82.0.0
+Installed base: v81.0.0
 Prepared: 6 December 2026 (Qatar)
-Newest-first record lists with alphabetical sorting.
+Project Coordinator role for project data entry and reporting.
