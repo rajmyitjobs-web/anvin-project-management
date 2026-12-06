@@ -1,0 +1,7 @@
+My Project Management v84 review update from v82 (supersedes v83 review)
+
+Includes v83 Implementation days entry in Project Master. Required only for New Implementation, with conditional red * and top/field validation. Warranty remains optional; AMC/Office hide it without changing stored values. Project Master Excel Client Mandays is also required for implementation rows, optional for other types; missing values appear in preview for correction. New values follow existing v83 range/precision validation.
+
+One day = 8 hours; 4 hours = 0.5 day / one half-day session. Reuse the existing clientMandays budget and PSR field. No activities, actuals or schedules are regenerated. Existing legacy projects with an unset budget remain readable and unrelated activity/plan transactions remain supported; enter days when editing their project master details.
+
+Local update from v82 or v83 review: back up app/database, stop IIS pool, overlay publish/ contents, preserve appsettings*.json, web.config, Keys and App_Data, restart/refresh. No SQL migration. Review only; not deployed.

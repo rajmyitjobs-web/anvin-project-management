@@ -1,0 +1,7 @@
+My Project Management v83 review update from v82
+
+Project Master > New project / Edit project now includes Implementation days for New Implementation and Warranty. Optional, accepts 0 to 100000 with up to two decimal places. Existing implementation budgets prefill the field. Clear the field to leave the budget unset. AMC/Office hide and disable the field without changing their stored budget.
+
+Reuses the existing clientMandays property: one day = eight hours. Existing implementation budget panels, PSR reports and the Project Master Excel Client Mandays column use the same value. Entered days are a planned/contracted budget, not calendar duration or recorded actuals. Activity plans, schedules and actual hours are not regenerated. Existing permissions govern editing. No SQL migration.
+
+Local update: back up app/database, stop IIS pool, overlay publish/ contents, preserve appsettings*.json, web.config, Keys and App_Data, restart and refresh. Review only; not deployed.
