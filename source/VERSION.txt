@@ -1,5 +1,6 @@
-My Project Management v83
-Application version: 83.0.0
+My Project Management v84
+Application version: 84.0.0
 Installed base: v82.0.0
+Supersedes: v83 review update
 Prepared: 6 December 2026 (Qatar)
-Implementation days entry in Project Master.
+Implementation days mandatory for New Implementation only.
