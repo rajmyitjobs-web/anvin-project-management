@@ -1,0 +1,11 @@
+My Project Management v82 review update from v81
+
+New role: Project Coordinator; default code PCOORD; base scope Project lead. Role is available after the update without a separate SQL migration. Existing roles with the same name/label are retained rather than duplicated. Existing owner permission changes and role deactivation are not overwritten.
+
+Default access: all projects for project/customer/activity/module data entry, project/company plans, module ownership, daily tasks/allocations and actual corrections, meetings, weekly/AMC schedules and compliance, project reports/exports, and CR initiation/read-only oversight. Acting-user audit remains the coordinator; this does not impersonate the Project Manager.
+
+No default user/role administration, project/task/meeting deletion, client billing decisions, PM/CTO approvals, executive approval dashboard or all-employee timesheet access. Own timesheet view/export remains available. Existing explicit leave-delegation workflow is unchanged.
+
+Assign: sign in as workspace owner; User Master > Edit user > Role > Project Coordinator > Save. Existing users sign out/in. For a new employee, create the profile and company login through User Master. Review/change defaults in Role Permissions if required; Project Manager and CTO stages remain unchanged.
+
+Local update: back up app/database, stop IIS pool, overlay publish/ contents, preserve appsettings*.json, web.config, Keys and App_Data, restart/refresh. No SQL schema migration. Review only; not deployed.

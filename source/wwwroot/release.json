@@ -1,9 +1,9 @@
 {
-  "version": "81.0.0",
-  "label": "v81",
-  "previous_application": "v80.0.0",
+  "version": "82.0.0",
+  "label": "v82",
+  "previous_application": "v81.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/20-Project-Configuration-v59.sql (project metadata only; password policy needs no schema migration)",
   "date": "2026-12-06",
-  "features": "Newest-first record lists with per-page alphabetical sorting and retained creation timestamps"
+  "features": "Project Coordinator operational role for project data entry and reporting, with separate approval and administration rights"
 }
