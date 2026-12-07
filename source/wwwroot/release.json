@@ -1,9 +1,9 @@
 {
-  "version": "88.0.0",
-  "label": "v88",
-  "previous_application": "v87.0.0",
+  "version": "89.0.0",
+  "label": "v89",
+  "previous_application": "v88.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/20-Project-Configuration-v59.sql (project metadata only; password policy needs no schema migration)",
   "date": "2026-12-07",
-  "features": "Simplified daily allocation layout, filters, pagination and protected deletion with warning/reason/audit; AMC cancellation applies to the whole visit"
+  "features": "AMC Schedule 15/20/50/All pagination, top/bottom controls and sticky allocation actions"
 }

@@ -1,3 +1,7 @@
+## v89 — 7 December 2026
+
+Add 15/20/50/All pagination to filtered AMC Schedule visits with top and bottom controls. Keep actions visible during horizontal scrolling and return paging to the grid. Filter/page-size changes reset to page one, report shrink clamps the page, refresh retains page, Back restores presentation state. Compact monitoring preview stays capped at 12. No schedule mutations or database changes. Review only, not deployed.
+
 ## v88 — 7 December 2026
 
 Simplify Daily allocations to a compact responsive five-column list with date-first filters, newest/project/employee sorting before pagination, 15/20/50/All rows and expandable secondary sections. Preserve shared create/edit/actual/report flows. Add authenticated scoped allocation cancellation with mandatory reason and confirmation, actual/status/billing guards, revision checks, retained baseline/audit and calendar cleanup. AMC cancellation reuses the existing all-attendee operation and warning. No migration; review only, not deployed.

@@ -1,5 +1,5 @@
-My Project Management v88
-Application version: 88.0.0
-Installed base: v87.0.0
+My Project Management v89
+Application version: 89.0.0
+Installed base: v88.0.0
 Prepared: 7 December 2026 (Qatar)
-Simplified Daily Allocation workspace and protected cancellation with warning/reason/audit.
+AMC Schedule pagination and visible allocation actions.

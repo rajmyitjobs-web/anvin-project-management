@@ -1,0 +1,7 @@
+My Project Management v89 review from v88
+
+AMC Schedule displays 15 filtered visits per page by default. Rows per page offers 15, 20, 50 or All. Previous/Next and row/page counts appear above and below the grid. Actions remain visible on the right when scrolling sideways. Changing page returns to the grid, without regenerating proposals or saving allocations.
+
+Project/date/employee/page-size changes return to page one. A refreshed smaller result clamps to an existing page. The selected page is retained while reviewing/saving and in application Back history. The monitoring preview retains its existing 12-row limit. All shows the loaded result (existing 500-visit server limit still applies; narrow filters when the truncation warning appears).
+
+No database migration, permission or allocation/actual behavior change. Review only; not deployed.
