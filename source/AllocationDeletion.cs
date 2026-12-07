@@ -13,7 +13,7 @@ public static class AllocationDeletion {
    AmcSchedule.Delete(s,policy,new JsonObject{["expectedRevision"]=s.Revision,["projectId"]=pid,["contractId"]=visit[1],["cycleStart"]=visit[2],["visitIndex"]=int.Parse(visit[3]),["reason"]=reason});return;
   }
   J.Require(!AmcSchedule.Updated(task!,row!),"Activity, actual or billing updates are recorded. This allocation cannot be deleted",400);
-  var before=J.Clone(task!);task!["allocations"]=new JsonArray(J.A(task,"allocations").Where(a=>J.S(a,"id")!=aid).Select(a=>(JsonNode)a.DeepClone()).ToArray());
+  var before=J.Clone(task!);AllocationLifecycle.Record(task!,row!,policy.Actor,DateTimeOffset.UtcNow.ToString("O"),reason);task!["allocations"]=new JsonArray(J.A(task,"allocations").Where(a=>J.S(a,"id")!=aid).Select(a=>(JsonNode)a.DeepClone()).ToArray());
   // Keep the project-plan baseline. A zero-effort completion-only task cannot exist without allocations.
   if(!J.A(task,"allocations").Any()&&J.N(task,"plannedSessions")==0&&J.B(row,"completionOnly"))s.Records.Remove("task:"+tid);
   string id=Guid.NewGuid().ToString();s.Records["activity:"+id]=new JsonObject{["id"]=id,["who"]=policy.Actor,["project"]=pid,["at"]=DateTimeOffset.UtcNow.ToString("O"),["action"]="allocation-delete",["text"]="deleted pending daily allocation: "+J.S(task,"title")+" — "+reason,["reason"]=reason,["allocationId"]=aid,["beforeTask"]=before};Workforce.SyncCalendar(s);
