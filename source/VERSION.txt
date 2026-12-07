@@ -1,5 +1,5 @@
-My Project Management v89
-Application version: 89.0.0
+My Project Management v90
+Application version: 90.0.0
 Installed base: v88.0.0
 Prepared: 7 December 2026 (Qatar)
-AMC Schedule pagination and visible allocation actions.
+Deleted allocation synchronization across employee tasks/dashboard/calendar; includes v89 AMC pagination.

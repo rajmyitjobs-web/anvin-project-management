@@ -1,0 +1,11 @@
+My Project Management v90 review from v88
+
+Root cause: deletion removed the daily allocation and calendar event, but retained the project-plan activity and its primary assignee. My Tasks and the dashboard could recreate a pending work entry from that parent activity.
+
+Cancellation now records immutable per-allocation metadata on retained activities. Deleted employees no longer inherit pending tasks/dashboard rows or activity update access from that assignment. Active employees/remaining allocations are retained. Explicit new allocations restore employee work. A stale allocation link never opens another employee allocation. Normal unallocated project plans retain their existing behavior.
+
+Existing v88 daily-deletion and v86 AMC-deletion audit before-images recover already deleted allocation metadata on loading the shared snapshot. Recovery is idempotent and reads do not write the database; metadata is persisted with subsequent saves. Only rows proven missing by a cancellation audit are recovered. Cancellation audit actions are reserved to server APIs; history cannot be removed or old allocation IDs resurrected through normal saves. Project-plan baseline, actuals, timesheets and audit records are preserved.
+
+Calendar events continue to derive only from current allocations. The deleting user refreshes immediately after success; other open sessions receive shared changes through the existing 10-second refresh when no unsaved changes/form are open. An old open form is rejected safely if it tries to submit cancelled work.
+
+Includes v89 AMC Schedule pagination and sticky actions. Supersedes the v89 review update. No SQL migration or hosting/CI changes. Review only; Azure is still v88.

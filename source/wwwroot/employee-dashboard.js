@@ -7,7 +7,7 @@ function employeeDashboardRows(){
  return data.tasks.filter(canViewTask).flatMap(t=>{
  const allocations=(t.allocations||[]).filter(a=>manager||a.assignee===actorId());
  const rows=allocations.map(a=>({t,a,employee:a.assignee,status:a.status||'Planned',date:a.date}));
- if((manager||t.assignee===actorId())&&!allocations.some(a=>a.assignee===t.assignee))rows.push({t,a:null,employee:t.assignee,status:t.status,date:t.plannedFinish||t.due});
+ if(taskBaselineAssigned(t,t.assignee)&&(manager||t.assignee===actorId())&&!allocations.some(a=>a.assignee===t.assignee))rows.push({t,a:null,employee:t.assignee,status:t.status,date:t.plannedFinish||t.due});
  return rows;
  }).filter(r=>(employee==='all'||r.employee===employee)&&(employeeDashboardState.project==='all'||r.t.project===employeeDashboardState.project)&&`${r.a?.subject||r.t.title} ${r.t.module} ${project(r.t.project)?.name} ${companyOf(r.t)?.name} ${person(r.employee).name}`.toLowerCase().includes(employeeDashboardState.query.toLowerCase()));
 }

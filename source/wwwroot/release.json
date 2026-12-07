@@ -1,9 +1,9 @@
 {
-  "version": "89.0.0",
-  "label": "v89",
+  "version": "90.0.0",
+  "label": "v90",
   "previous_application": "v88.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/20-Project-Configuration-v59.sql (project metadata only; password policy needs no schema migration)",
   "date": "2026-12-07",
-  "features": "AMC Schedule 15/20/50/All pagination, top/bottom controls and sticky allocation actions"
+  "features": "Deleted allocations no longer reappear as employee tasks/dashboard work; audit-based legacy recovery and protected cancellation history; includes v89 AMC pagination"
 }
