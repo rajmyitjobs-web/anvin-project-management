@@ -55,7 +55,7 @@ function stamp(at){return new Date(at).toLocaleString('en-GB',{timeZone:'Asia/Qa
 function due(t){return t.status!=='Completed'&&t.due<today();}
 function activity(who,text,p){data.activity.unshift({id:crypto.randomUUID(),who,text,project:p,at:new Date().toISOString()});save();}
 function toast(s){if(typeof validationToast==='function')validationToast(s);$('#toast').textContent=s;$('#toast').classList.add('show');clearTimeout(window.toaster);window.toaster=setTimeout(()=>$('#toast').classList.remove('show'),3200);}
-function navigate(page,p=null){if(page==='employee-dashboard'&&typeof resetEmployeeDashboard==='function')resetEmployeeDashboard();if(page==='tasks'){resetTaskDateFilters();if(state.taskFilter!=='all')taskDateState.mode='all';}state.page=page;state.project=p;state.query='';state.tab='all';render();window.scrollTo({top:0,behavior:'smooth'});}
+function navigate(page,p=null){if(page==='weekly-plan')page='daily';if(page==='employee-dashboard'&&typeof resetEmployeeDashboard==='function')resetEmployeeDashboard();if(page==='tasks'){resetTaskDateFilters();if(state.taskFilter!=='all')taskDateState.mode='all';}state.page=page;state.project=p;state.query='';state.tab='all';render();window.scrollTo({top:0,behavior:'smooth'});}
 function options(list,selected){return (list===members?members.filter(m=>m.active!==false||m.id===selected):list).map(x=>typeof x==='string'?`<option ${x===selected?'selected':''} value="${esc(x)}">${esc(x)}</option>`:`<option ${x.id===selected?'selected':''} value="${x.id}">${esc(x.name)}</option>`).join('');}
 const taskDateState={mode:'asof',from:'',to:''};
 function resetTaskDateFilters(){Object.assign(taskDateState,{mode:'asof',from:'',to:''});}

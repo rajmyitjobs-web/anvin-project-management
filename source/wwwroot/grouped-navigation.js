@@ -2,7 +2,7 @@
 const menuGroups=[
  {id:'dashboards',name:'Dashboards',pages:['overview','employee-dashboard'],open:true},
  {id:'masters',name:'Masters & Setup',pages:['customer-master','module-master','activity-types','activity-master']},
- {id:'planning',name:'Projects & Planning',pages:['projects','planning','weekly-plan','meetings'],open:true},
+ {id:'planning',name:'Projects & Planning',pages:['projects','planning','meetings'],open:true},
  {id:'work',name:'Daily Work',pages:['daily','tasks','employee-timesheets'],open:true},
  {id:'reports',name:'Reports & Performance',pages:['project-reports','psr','performance','amc-monitor']},
  {id:'admin',name:'Administration',pages:['team','user-master','role-master','permissions','connection','activity']},

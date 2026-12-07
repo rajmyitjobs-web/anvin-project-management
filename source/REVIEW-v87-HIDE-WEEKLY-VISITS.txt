@@ -1,0 +1,6 @@
+My Project Management v87 review update from v86
+Prepared 7 December 2026 (Qatar)
+
+Hide Weekly Site Visit Plan menu/page and AMC Open weekly visits shortcut. Hide mobile Visits tab/page. Old desktop routes fall back to Daily allocations, mobile legacy routes to Daily activity; Back skips hidden destinations. The weekly worksheet/import is no longer reachable through application navigation.
+
+Preserve existing allocations, AMC visits, calendar records, actuals, timesheets and permissions. AMC Schedule and Daily allocations remain available. Internal shared weekly helpers and server APIs remain intact for compatibility. No SQL migration or hosting/CI changes. Not deployed.
