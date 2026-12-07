@@ -1,3 +1,7 @@
+## v87 — 7 December 2026
+
+Hide Weekly Site Visit Plan navigation and AMC Open weekly visits shortcut, including mobile Visits tab/page. Old desktop routes fall back to Daily allocations; mobile routes fall back to Daily activity. Back history skips hidden pages. Existing saved allocations, calendar events, AMC Schedule, permissions and server APIs remain intact. No database migration. Review only, not deployed.
+
 ## v86 — 6 December 2026
 
 AMC Schedule filters allocated/proposed employees with substring-search selection. Cancel an entire saved visit before any activity/actual/billing update; remove linked allocations/weekly/calendar events, preserve unrelated records, contract requirements and audit before-images. Recheck scope, planning/allocation/reschedule permissions, revision, contract and reason on the server. Includes v85 PSR/Back work; cumulative review from v84, not deployed. No SQL migration.
