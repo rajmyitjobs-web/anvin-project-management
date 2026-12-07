@@ -1,9 +1,9 @@
 {
-  "version": "87.0.0",
-  "label": "v87",
-  "previous_application": "v86.0.0",
+  "version": "88.0.0",
+  "label": "v88",
+  "previous_application": "v87.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/20-Project-Configuration-v59.sql (project metadata only; password policy needs no schema migration)",
   "date": "2026-12-07",
-  "features": "Hide Weekly Site Visit Plan, Open weekly visits shortcuts and mobile Visits page; preserve existing allocations and AMC Schedule"
+  "features": "Simplified daily allocation layout, filters, pagination and protected deletion with warning/reason/audit; AMC cancellation applies to the whole visit"
 }

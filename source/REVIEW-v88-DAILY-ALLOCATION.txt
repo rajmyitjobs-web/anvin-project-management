@@ -1,0 +1,9 @@
+My Project Management v88 review from v87
+
+Daily allocations: select a work date, project, employee and status. Company/module are under More filters. Newest allocations appear first; switch to Project A-Z or Employee A-Z. Default 15 rows, with 20/50/All choices. Details shows instructions, time and outcome. Update actual, Edit and Delete remain next to each row. Other pending work and selected-project budget are collapsed below the main list. Mobile lists also offer permitted deletion.
+
+Delete requires allocation and rescheduling permissions in project scope. A warning, required reason and confirmation appear before submission. Actual/status/billing/session updates block deletion on both client and server. The API rechecks identity, project scope and shared revision. Calendar entries are synchronized and full before-image/reason retained in audit. Normal project-plan activity baseline remains; an empty zero-effort follow-up is removed. Other allocations remain unchanged.
+
+For linked AMC work, cancellation affects the whole contract visit and every attendee, requires AMC/weekly planning access, and leaves the requirement due for reallocation. This uses the existing protected AMC cancellation rather than deleting one attendee independently.
+
+No SQL migration or hosting/CI changes. Review only; not deployed.

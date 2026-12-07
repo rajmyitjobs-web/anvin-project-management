@@ -1,5 +1,5 @@
-My Project Management v87
-Application version: 87.0.0
-Installed base: v86.0.0
+My Project Management v88
+Application version: 88.0.0
+Installed base: v87.0.0
 Prepared: 7 December 2026 (Qatar)
-Hide weekly site visit plan and weekly visits entry points; preserve schedules and AMC/Daily work.
+Simplified Daily Allocation workspace and protected cancellation with warning/reason/audit.

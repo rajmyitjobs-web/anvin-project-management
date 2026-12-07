@@ -1,3 +1,7 @@
+## v88 — 7 December 2026
+
+Simplify Daily allocations to a compact responsive five-column list with date-first filters, newest/project/employee sorting before pagination, 15/20/50/All rows and expandable secondary sections. Preserve shared create/edit/actual/report flows. Add authenticated scoped allocation cancellation with mandatory reason and confirmation, actual/status/billing guards, revision checks, retained baseline/audit and calendar cleanup. AMC cancellation reuses the existing all-attendee operation and warning. No migration; review only, not deployed.
+
 ## v87 — 7 December 2026
 
 Hide Weekly Site Visit Plan navigation and AMC Open weekly visits shortcut, including mobile Visits tab/page. Old desktop routes fall back to Daily allocations; mobile routes fall back to Daily activity. Back history skips hidden pages. Existing saved allocations, calendar events, AMC Schedule, permissions and server APIs remain intact. No database migration. Review only, not deployed.
