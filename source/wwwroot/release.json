@@ -1,9 +1,9 @@
 {
-  "version": "92.0.0",
-  "label": "v92",
-  "previous_application": "v91.0.0",
+  "version": "93.0.0",
+  "label": "v93",
+  "previous_application": "v92.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/20-Project-Configuration-v59.sql (project metadata only; password policy needs no schema migration)",
   "date": "2026-12-08",
-  "features": "Role permission matrix with frozen permission column, frozen role header row, readable group captions and keyboard-accessible scrolling"
+  "features": "Tasks: searchable Allocated to filter and scheduled/actual hours in grid/cards, scoped to visible employee allocations and work dates"
 }
