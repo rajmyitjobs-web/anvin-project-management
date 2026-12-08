@@ -1,0 +1,5 @@
+My Project Management v92 review from v91
+
+Role Permissions: the permission/form names stay fixed on the left when scrolling horizontally, and role names/code/key headers stay fixed at the top when scrolling vertically inside the matrix. The corner header remains visible above both layers. Group captions stay readable horizontally. The scroll area is keyboard-focusable and uses smaller frozen columns on narrow screens. Save permissions remains outside the scrolling matrix.
+
+No role mapping, checkbox/input names, permission logic, save behavior, SQL schema, hosting or CI changes. Review only; not deployed.

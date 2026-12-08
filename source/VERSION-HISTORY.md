@@ -1,3 +1,7 @@
+## v92 — 8 December 2026
+
+Freeze permission names on the left and role headers at the top inside one bounded two-axis matrix scroll area. Keep corner header above both layers, opaque backgrounds, readable group captions, narrow-screen column sizes and keyboard focus. Preserve all role/permission controls, names, keys, mappings and save behavior. No database changes. Review only, not deployed.
+
 ## v91 — 8 December 2026
 
 Enhance project module/team setup using existing modules and moduleTeams mappings. Consolidate create-form module selection into selected rows; Add modules reveals available catalog modules. Required single module lead, searchable additional-member checkboxes, selected tags/removal, retained inactive assignments and live summary. Show module lead/team avatar/status previews in detail. Mobile editor uses cards. Preserve company overrides, transaction mappings and server ownership/configuration validation. No SQL migration. Review only, not deployed.
