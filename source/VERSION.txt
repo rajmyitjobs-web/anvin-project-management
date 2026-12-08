@@ -1,5 +1,5 @@
-My Project Management v93
-Application version: 93.0.0
-Installed base: v92.0.0
+My Project Management v94
+Application version: 94.0.0
+Installed base: v93.0.0
 Prepared: 8 December 2026 (Qatar)
-Task allocated-employee filter and scheduled/actual hour columns.
+Role-specific concurrency guard prevents unrelated workspace activity blocking permission saves.
