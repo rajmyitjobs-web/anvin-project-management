@@ -1,0 +1,9 @@
+My Project Management v94 review from v93
+
+Root cause: the permission-only API compared the entire workspace revision. Other employees saving tasks, actuals or projects could therefore block a matrix save even if role settings were unchanged.
+
+The API now returns a canonical settings-only fingerprint over role keys/codes/labels/base scopes/active states and effective permission bits. Snapshots include the same value. The displayed permission form captures it, and the owner-only save validates that role settings have not changed, inside the existing transaction lock. Unrelated workspace revisions no longer fail a save. Actual role/permission changes still return a conflict; selections remain visible and there is no blind retry. The settings-only reload explicitly replaces only permission edits, preserving other pending work. Legacy clients without the fingerprint retain their revision check.
+
+Owner authorization, CSRF, flag/type validation, reserved all-timesheet rules and permission audit are preserved. No database schema migration, hosting or CI changes. Review only; not deployed.
+
+Until deployed: use Reload permission settings only, reapply your checkbox changes and Save. That workaround may still conflict if other work changes again; v94 removes that unrelated conflict.

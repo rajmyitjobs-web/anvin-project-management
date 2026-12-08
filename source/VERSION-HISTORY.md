@@ -1,3 +1,7 @@
+## v94 — 8 December 2026
+
+Fix permission saves failing after unrelated workspace changes. Publish a canonical role/permission fingerprint through snapshot/settings reads and bind it to the displayed matrix. The owner-only transactional save validates that scope instead of the global revision for updated clients; legacy revision requests stay strict. Real permission/catalog changes conflict safely with edits retained; no blind retry or overwriting newer settings. Reload stays settings-only. Preserve audit, CSRF, reserved timesheet bounds and unrelated pending work. No SQL migration. Review only, not deployed.
+
 ## v93 — 8 December 2026
 
 Add searchable Allocated to filter to task operations and scheduled/actual hour columns/cards. Scope employee choices, task matching, displayed employees, dates and totals to authorized allocations. Scheduled hours use allocation date, actuals use recorded work date; legacy sessions count only without daily rows to avoid double counting. No scheduled row shows —. Date reset retains selected employee; sign-in/logout reset clears it, Back retains it. Preserve cancelled-work suppression and project-detail table structure. No database changes. Review only, not deployed.
