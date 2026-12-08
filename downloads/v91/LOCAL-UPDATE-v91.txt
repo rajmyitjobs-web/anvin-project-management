@@ -1,0 +1,21 @@
+My Project Management v91 — 8 December 2026 (Qatar)
+
+Downloads
+- Windows-x64-Update-v91.zip: complete Windows x64 application payload for an EXISTING local installation; requires the .NET 10 ASP.NET Core Hosting Bundle/runtime. This is not a delta and does not require installing each intermediate app version.
+- Source-v91.zip: source code, tests, templates, documentation and existing SQL scripts at release commit f3c77363279ca647929c0a8cd006422eb190a6cf.
+- SQL-Scripts-v91.zip: existing SQL scripts for reference/older installation upgrades. No new migration for v90 to v91. No script is executed automatically.
+
+Existing local/IIS update
+1. Back up the application folder and database.
+2. Stop the application's IIS pool to release locked files.
+3. Extract Windows-x64-Update-v91.zip to a temporary folder. Copy CONTENTS of publish/ over the existing published application folder.
+4. Keep your existing appsettings*.json, web.config, Keys and App_Data. The package deliberately excludes these local settings/data; do not delete or overwrite them. Configuration-Templates/ is reference only, outside publish/.
+5. Restart the application pool and hard-refresh the browser. Confirm Version 91 or /api/health version 91.0.0.
+
+Database
+A v90 database needs no change for v91. For older installations, review the upgrade script matching the installed database version with a backup first. Full-Setup scripts are for a new database, not an existing installation. Do not run every historical script in sequence indiscriminately.
+
+v91 changes
+Required single module lead, searchable additional-member checkboxes with removable tags, Add modules, module lead/team/status previews, responsive module editor. Existing modules/moduleTeams mappings, inactive historical assignments, company overrides, tasks and transaction checks are preserved.
+
+Verify downloads against SHA256SUMS.txt. Packages contain no live connection strings, credentials, production data or data-protection keys.
