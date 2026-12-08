@@ -1,0 +1,13 @@
+/* One two-axis scroll area keeps native table headers and checkboxes aligned. */
+.permission-matrix-scroll{max-height:min(70vh,760px);overflow:auto;position:relative;isolation:isolate;overscroll-behavior:contain;scrollbar-gutter:stable;border-top:1px solid var(--line,#d9e1ed)}
+.permission-matrix-scroll:focus-visible{outline:2px solid #4f46c7;outline-offset:2px}
+.permission-matrix-scroll .permissiontable{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%}
+.permission-matrix-scroll .permissiontable thead th{position:sticky;top:0;z-index:3;background:var(--bg,#f5f7fa);min-width:160px;max-width:230px;white-space:normal;overflow-wrap:anywhere;border-bottom:1px solid var(--line,#d9e1ed);box-shadow:0 2px 3px #0000000d}
+.permission-matrix-scroll .permissiontable thead th:first-child{left:0;z-index:5}
+.permission-matrix-scroll .permissiontable [data-permission-name],.permission-matrix-scroll .permissiontable thead th:first-child{position:sticky;left:0;width:300px;min-width:300px;max-width:300px;white-space:normal;overflow-wrap:anywhere;box-shadow:3px 0 4px #00000010}
+.permission-matrix-scroll .permissiontable [data-permission-name]{z-index:2;background:var(--surface,#fff)}
+.permission-matrix-scroll .permissiontable tbody tr:nth-child(odd) [data-permission-name]{background:var(--bg,#f5f7fa)}
+.permission-matrix-scroll .permission-group-heading th{position:relative;z-index:1}
+.permission-matrix-scroll .permission-group-caption{position:sticky;left:16px;display:inline-block}
+.permission-matrix-scroll .permissiontable input:focus-visible{outline:2px solid #4f46c7;outline-offset:3px}
+@media(max-width:600px){.permission-matrix-scroll{max-height:65vh}.permission-matrix-scroll .permissiontable [data-permission-name],.permission-matrix-scroll .permissiontable thead th:first-child{width:170px;min-width:170px;max-width:170px}.permission-matrix-scroll .permissiontable thead th:not(:first-child){min-width:140px}}

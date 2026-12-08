@@ -1,5 +1,5 @@
-My Project Management v91
-Application version: 91.0.0
-Installed base: v90.0.0
+My Project Management v92
+Application version: 92.0.0
+Installed base: v91.0.0
 Prepared: 8 December 2026 (Qatar)
-Enhanced project module lead and additional team assignment editor.
+Frozen permission names and role headers in the role permission matrix.

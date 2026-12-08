@@ -1,9 +1,9 @@
 {
-  "version": "91.0.0",
-  "label": "v91",
-  "previous_application": "v90.0.0",
+  "version": "92.0.0",
+  "label": "v92",
+  "previous_application": "v91.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/20-Project-Configuration-v59.sql (project metadata only; password policy needs no schema migration)",
   "date": "2026-12-08",
-  "features": "Enhanced project modules/team editor: module lead, searchable additional employees, removable tags, Add modules, team previews and responsive cards"
+  "features": "Role permission matrix with frozen permission column, frozen role header row, readable group captions and keyboard-accessible scrolling"
 }
