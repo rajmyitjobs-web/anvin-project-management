@@ -1,0 +1,8 @@
+My Project Management v91 review from v90
+Prepared 8 December 2026 (Qatar)
+
+Project Master create/edit: the module/team section displays selected modules together. Add modules reveals available modules from Module Master; choose a module, then set its required module lead. One lead is stored per module. The additional team selector supports employee-name substring search and checkboxes, with selected employees shown as removable tags. The lead is listed separately rather than repeated in the additional-member tags. Existing primary/team mappings are retained, including existing inactive assignments; new inactive assignments remain prohibited.
+
+The project module list shows the module, lead, additional team avatars (+count), full team names on hover/accessibility text, and active/inactive module status. The module-only editor uses the same searchable team picker. On small screens the project module editor stacks into cards.
+
+Reuse existing modules/moduleTeams fields and moduleOwner/moduleTeam form names. Existing server-side ownership, project configuration and transaction checks remain in force. Existing company overrides and tasks are not reassigned automatically. No SQL migration, hosting or CI changes. Review only; not deployed.

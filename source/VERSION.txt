@@ -1,5 +1,5 @@
-My Project Management v90
-Application version: 90.0.0
-Installed base: v88.0.0
-Prepared: 7 December 2026 (Qatar)
-Deleted allocation synchronization across employee tasks/dashboard/calendar; includes v89 AMC pagination.
+My Project Management v91
+Application version: 91.0.0
+Installed base: v90.0.0
+Prepared: 8 December 2026 (Qatar)
+Enhanced project module lead and additional team assignment editor.
