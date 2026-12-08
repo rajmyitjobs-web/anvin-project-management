@@ -1,0 +1,9 @@
+My Project Management v93 review from v92
+
+Tasks / Delivery operations: Allocated to is a searchable employee selector. Only employees with visible assignments appear. The selected employee filters matching tasks, displayed assignees, dates and hour totals. All allocated employees restores the authorized set.
+
+List grid adds Scheduled hours and Actual hours; cards show the same values. Scheduled hours sum saved daily allocations, using allocation dates. Actual hours sum employee actuals using actual work dates. Date range/as-of filters apply independently to each. Shared tasks show only the selected employee's effort, including multiple scheduled dates where applicable. No daily allocations show — under scheduled hours. Legacy session hours are used only if no daily allocation rows exist, avoiding duplicate actual totals. Project plan effort/baseline is not presented as a confirmed schedule.
+
+Preserve existing cancelled-assignment suppression, own-user access, project/status/module filters and project-detail grid columns. Pending-as-of-today button retains the selected employee. Sign-in/logout resets the filter; Back restores it through existing presentation state.
+
+No SQL migration, permission, hosting or CI changes. Review only; not deployed.

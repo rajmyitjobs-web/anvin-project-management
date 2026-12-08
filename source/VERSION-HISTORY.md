@@ -1,3 +1,7 @@
+## v93 — 8 December 2026
+
+Add searchable Allocated to filter to task operations and scheduled/actual hour columns/cards. Scope employee choices, task matching, displayed employees, dates and totals to authorized allocations. Scheduled hours use allocation date, actuals use recorded work date; legacy sessions count only without daily rows to avoid double counting. No scheduled row shows —. Date reset retains selected employee; sign-in/logout reset clears it, Back retains it. Preserve cancelled-work suppression and project-detail table structure. No database changes. Review only, not deployed.
+
 ## v92 — 8 December 2026
 
 Freeze permission names on the left and role headers at the top inside one bounded two-axis matrix scroll area. Keep corner header above both layers, opaque backgrounds, readable group captions, narrow-screen column sizes and keyboard focus. Preserve all role/permission controls, names, keys, mappings and save behavior. No database changes. Review only, not deployed.

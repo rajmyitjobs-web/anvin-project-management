@@ -1,5 +1,5 @@
-My Project Management v92
-Application version: 92.0.0
-Installed base: v91.0.0
+My Project Management v93
+Application version: 93.0.0
+Installed base: v92.0.0
 Prepared: 8 December 2026 (Qatar)
-Frozen permission names and role headers in the role permission matrix.
+Task allocated-employee filter and scheduled/actual hour columns.
