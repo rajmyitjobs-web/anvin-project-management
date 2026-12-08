@@ -1,9 +1,9 @@
 {
-  "version": "90.0.0",
-  "label": "v90",
-  "previous_application": "v88.0.0",
+  "version": "91.0.0",
+  "label": "v91",
+  "previous_application": "v90.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/20-Project-Configuration-v59.sql (project metadata only; password policy needs no schema migration)",
-  "date": "2026-12-07",
-  "features": "Deleted allocations no longer reappear as employee tasks/dashboard work; audit-based legacy recovery and protected cancellation history; includes v89 AMC pagination"
+  "date": "2026-12-08",
+  "features": "Enhanced project modules/team editor: module lead, searchable additional employees, removable tags, Add modules, team previews and responsive cards"
 }

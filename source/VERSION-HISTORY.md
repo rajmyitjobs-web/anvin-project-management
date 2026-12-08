@@ -1,3 +1,7 @@
+## v91 — 8 December 2026
+
+Enhance project module/team setup using existing modules and moduleTeams mappings. Consolidate create-form module selection into selected rows; Add modules reveals available catalog modules. Required single module lead, searchable additional-member checkboxes, selected tags/removal, retained inactive assignments and live summary. Show module lead/team avatar/status previews in detail. Mobile editor uses cards. Preserve company overrides, transaction mappings and server ownership/configuration validation. No SQL migration. Review only, not deployed.
+
 ## v90 — 7 December 2026
 
 Retained project-plan activities no longer regenerate cancelled employee work through primary-assignee fallback. Record immutable allocation cancellation metadata, enforce it in server contribution/scope/update validation and client work lists/dashboard, reject stale allocation IDs, retain active peers and permit explicit new allocations. Recover proven v88/v86 deletions from existing immutable audit before-images; reserve cancellation audit actions to server APIs. No inferred cancellation of ordinary empty plans, no removal of baseline/actuals. Shared calendar remains derived from live allocations. Includes v89 pagination; cumulative review from deployed v88, not deployed. No SQL migration.
