@@ -1,5 +1,5 @@
-My Project Management v95
-Application version: 95.0.0
-Installed base: v94.0.0
-Prepared: 8 December 2026 (Qatar)
-AMC cancellation status/remarks and additional direct onsite/offsite work reporting.
+My Project Management v96
+Application version: 96.0.0
+Installed base: v95.0.0
+Prepared: 9 December 2026 (Qatar)
+AMC Plan vs Actual additional-work grid/cards and inclusive total actual hours.

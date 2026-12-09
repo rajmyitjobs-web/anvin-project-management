@@ -1,0 +1,10 @@
+My Project Management v96 review from v95
+Prepared 9 December 2026 (Qatar)
+
+The AMC Plan vs Actual screen shown in the request was not updated by v95. It now shows Additional onsite visits, Additional onsite hours, Additional offsite hours and Total actual hours in the cycle grid and Excel export. Top cards include additional visits, additional onsite/offsite hours and AMC required / total actual hours.
+
+Total actual hours = all recorded onsite session hours (one maximum per shared session/work date) + recorded offsite employee hours. This includes both scheduled and direct daily entries, including additional work, exactly once. Direct additional onsite is a descriptive subset of recorded onsite, not something added to it a second time. Example: 11.50 recorded onsite hours containing 3.50 additional onsite, plus 3.50 offsite hours, gives 15.00 total.
+
+Use existing saved daily actuals; no extra entry is required. Current-contract actual work dates through today apply. Linked/direct work, zero/future/outside dates and shared-team deduplication follow the existing scope. Contract-credit onsite hours, qualifying visits, remaining contract requirements and status remain separate, so offsite hours do not satisfy onsite visit obligations. Actual records, timesheets and deduction decisions are unchanged. Monitoring and its Excel export show the same total actual measure. Older snapshots fall back to credited onsite plus additional offsite until refreshed.
+
+No SQL migration, hosting or CI changes. Review only; not deployed.
