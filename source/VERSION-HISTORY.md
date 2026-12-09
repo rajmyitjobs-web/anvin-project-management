@@ -1,3 +1,7 @@
+## v97 — 9 December 2026
+
+Allow the exact planned-finish due alias on older AMC schedule tasks during authorized outcome updates. Persist and synchronize due on new/rescheduled AMC tasks. Keep planned dates, assignments and other planning fields protected; retain existing allocation/actual validations. Regression covers assigned consultant saves and denial of changed due/planned dates. No SQL migration.
+
 ## v96 — 9 December 2026
 
 Complete the additional-work display on AMC Plan vs Actual: separate additional onsite visits, onsite hours, offsite hours and total actual hours in the cycle grid/export, with top cards for additional work. Compute all recorded onsite session hours plus offsite employee hours through actual dates/current contract once, including both scheduled and direct entries; do not add descriptive additional onsite a second time. Monitoring/Excel expose the same totals. Retain contract-credit/qualifying-visit/gap rules, actuals, timesheets and deductions. No SQL migration. Review only, not deployed.
