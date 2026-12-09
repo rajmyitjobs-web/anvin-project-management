@@ -10,6 +10,17 @@ public static class AmcScheduleTests {
  s.Records["meeting:busy"]=new JsonObject{["id"]="busy-meeting",["assignee"]="lead",["date"]=date,["time"]="09:00",["duration"]=60};Check(J.S(J.A(AmcSchedule.Report(s,policy,query),"slots").First(),"start")!="09:00","Meeting conflict shifts proposal");s.Records.Remove("meeting:busy");
  var body=new JsonObject{["expectedRevision"]=7,["projectId"]="p",["contractId"]="contract",["cycleStart"]=date,["visitIndex"]=0,["date"]=date,["start"]="09:00",["end"]="11:00",["staff"]=new JsonArray(new JsonObject{["id"]="lead"}),["activityId"]="amc-a",["notes"]="Client visit"};AmcSchedule.Save(s,policy,body);var task=s.Records.Single(x=>x.Key.StartsWith("task:")).Value;var allocation=J.A(task,"allocations").Single();string allocationId=J.S(allocation,"id");Check(J.S(allocation,"weeklyWeek")!=""&&s.Records.ContainsKey("meeting:cal-"+allocationId)&&!J.B(s.Records["meeting:cal-"+allocationId],"hoursOnly"),"Push creates timed daily allocation and linked weekly/calendar event");Check(J.A(Amc.Summary(s,project,J.Day(date),J.Today),"periods").First()["scheduledVisits"]!.GetValue<int>()==1,"Selected in-charge qualifies schedule without entire optional roster");
 
+ // Consultant outcome saves include the browser's derived due alias on older AMC tasks.
+ Check(J.S(task,"due")==J.S(task,"plannedFinish"),"New AMC tasks persist their due alias");
+ var legacy=s.Copy();var legacyTask=legacy.Records["task:"+J.S(task,"id")];legacyTask.Remove("due");
+ legacy.Settings["rolePermissions"]=new JsonObject{["ERP consultant"]=new JsonObject{["updateTasks"]=true}};
+ var consultant=new Policy(legacy,new AppUser(Guid.NewGuid(),legacy.Id,"lead@test.invalid","",false,"lead",false,false,0,null,""));
+ JsonObject Outcome(JsonObject value)=>new(){["records"]=new JsonArray(new JsonObject{["kind"]="task",["id"]=J.S(value,"id"),["payload"]=value})};
+ var outcome=J.Clone(legacyTask);outcome["due"]=J.S(outcome,"plannedFinish");outcome["followupNote"]="Consultant progress note";
+ var badDue=J.Clone(outcome);badDue["due"]=Amc.Date(J.Today.AddDays(8));Deny(()=>consultant.Apply(Outcome(badDue)),403);
+ var badPlan=J.Clone(outcome);badPlan["plannedFinish"]=Amc.Date(J.Today.AddDays(8));Deny(()=>consultant.Apply(Outcome(badPlan)),403);
+ consultant.Apply(Outcome(outcome));Check(J.S(legacy.Records["task:"+J.S(task,"id")],"followupNote")=="Consultant progress note","Assigned consultant saves outcomes without planner permissions on legacy AMC task");
+
  // Pending visit cancellation is atomic for every attendee and leaves the requirement due.
  var deletion=J.Clone(body);deletion["reason"]="Client cancelled pending visit";
  var pending=s.Copy();var pendingPolicy=new Policy(pending,Owner(pending));

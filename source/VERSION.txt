@@ -1,5 +1,5 @@
-My Project Management v96
-Application version: 96.0.0
-Installed base: v95.0.0
+My Project Management v97
+Application version: 97.0.0
+Installed base: v96.0.0
 Prepared: 9 December 2026 (Qatar)
-AMC Plan vs Actual additional-work grid/cards and inclusive total actual hours.
+Consultant AMC actual-update authorization compatibility fix. No SQL migration.

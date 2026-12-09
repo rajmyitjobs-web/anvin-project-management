@@ -1,9 +1,9 @@
 {
-  "version": "96.0.0",
-  "label": "v96",
-  "previous_application": "v95.0.0",
+  "version": "97.0.0",
+  "label": "v97",
+  "previous_application": "v96.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/20-Project-Configuration-v59.sql (project metadata only; password policy needs no schema migration)",
   "date": "2026-12-09",
-  "features": "AMC Plan vs Actual additional onsite visits/hours and offsite hours; inclusive actual totals without double counting in cards, grids and Excel"
+  "features": "Fix consultant AMC actual updates rejected by the browser-derived due-date alias; preserve planning restrictions and existing schedules"
 }
