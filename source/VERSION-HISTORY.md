@@ -1,3 +1,7 @@
+## v96 — 9 December 2026
+
+Complete the additional-work display on AMC Plan vs Actual: separate additional onsite visits, onsite hours, offsite hours and total actual hours in the cycle grid/export, with top cards for additional work. Compute all recorded onsite session hours plus offsite employee hours through actual dates/current contract once, including both scheduled and direct entries; do not add descriptive additional onsite a second time. Monitoring/Excel expose the same totals. Retain contract-credit/qualifying-visit/gap rules, actuals, timesheets and deductions. No SQL migration. Review only, not deployed.
+
 ## v95 — 8 December 2026
 
 AMC Schedule Cancel schedule requires remarks and retains Cancelled status, date/time/staff and actor/time from immutable cancellation audit. Offer cancellation in Reschedule; preserve whole-visit cleanup/protected actuals and require explicit reallocation/reason. Historical cancellations are recognized. Additional direct actual work appears at project/cycle level and Excel: onsite visits/session hours (deduplicated team sessions using longest attendee), offsite employee hours only. Exclude linked contract slots, zero/future/out-of-contract records from additional figures. Preserve existing contract-credit and timesheet/deduction calculations; additional onsite is descriptive, not additive to existing credited hours. No SQL migration. Review only, not deployed.
