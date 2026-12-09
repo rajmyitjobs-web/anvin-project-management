@@ -1,9 +1,9 @@
 {
-  "version": "98.0.0",
-  "label": "v98",
-  "previous_application": "v97.0.0",
+  "version": "99.0.0",
+  "label": "v99",
+  "previous_application": "v98.0.0",
   "required_database_patch": "v35",
-  "optional_database_migration": "database/20-Project-Configuration-v59.sql (project metadata only; password policy needs no schema migration)",
+  "optional_database_migration": "database/25-Project-Plan-Allocation-v99.sql (optional read-only reporting view; no schema/data migration required)",
   "date": "2026-12-09",
-  "features": "Show two-digit years on AMC contract, cycle and scheduling dates"
+  "features": "Reviewed project-plan allocations; editable employee/date/time; unallocated plans leave staff available; detailed confirmed-work conflicts and preserved legacy proposals"
 }

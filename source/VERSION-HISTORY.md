@@ -1,3 +1,7 @@
+## v99 — 9 December 2026
+
+Separate project-plan baselines from confirmed daily allocation. Imports/manual plans/templates remain unallocated until employee/date/start time are reviewed using Allocate work. Preserve baseline effort, actuals, billing and changed schedules; retain untouched generated legacy rows as protected proposals. Shared transactional schedule checks reject overlapping confirmed work across AMC/direct/project-plan allocations with employee, project, work, date and Qatar time details. Pending plans do not appear as employee tasks or calendar bookings. Optional read-only SQL reporting view; no mandatory schema migration. Prepared, not deployed.
+
 ## v98 — 9 December 2026
 
 Display AMC dates with a two-digit year on both range endpoints across monitoring, Plan vs Actual, contract periods, schedule grids and review/reschedule/cancellation dialogs. Input values, stored dates and calculations are unchanged. No SQL migration.

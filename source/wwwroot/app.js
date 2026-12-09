@@ -29,7 +29,7 @@ const defaultPermissions={
 data.rolePermissions=data.rolePermissions||JSON.parse(JSON.stringify(defaultPermissions));roleNames.forEach(role=>{data.rolePermissions[role]=data.rolePermissions[role]||{...defaultPermissions[role]};for(const key of ['deleteTasks','deleteProjects','deleteMeetings'])if(data.rolePermissions[role][key]===undefined)data.rolePermissions[role][key]=defaultPermissions[role][key];});save();
 function currentRole(){return state.role==='manager'?'Workspace owner':person(state.consultant).role;}
 function roleAllows(key){return state.role==='manager'||(person(state.consultant).active!==false&&data.rolePermissions[currentRole()]?.[key]===true);}
-function taskBaselineAssigned(t,employee){return t.assignee===employee&&!(t.allocationCancellations||[]).some(c=>c.assignee===employee);}
+function taskBaselineAssigned(t,employee){return t.planAllocationMode!=='review'&&t.assignee===employee&&!(t.allocationCancellations||[]).some(c=>c.assignee===employee);}
 function taskContributes(t,employee){return taskBaselineAssigned(t,employee)||(t.allocations||[]).some(a=>a.assignee===employee);}
 function taskDisplayAssignees(t){if(state.page==='tasks'){let rows=taskVisibleAllocations(t);if(rows.length)return [...new Set(rows.map(a=>a.assignee))];}return taskBaselineAssigned(t,t.assignee)?[t.assignee]:[...new Set((t.allocations||[]).map(a=>a.assignee))];}
 function taskHasCurrentWork(t){return (t.allocations||[]).length>0||taskBaselineAssigned(t,t.assignee);}
