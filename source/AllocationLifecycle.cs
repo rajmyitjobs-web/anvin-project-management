@@ -2,7 +2,7 @@ using System.Text.Json.Nodes;
 namespace MyProjectManagement;
 // Retain project-plan baselines without reviving cancelled employee work.
 public static class AllocationLifecycle {
- public static bool BaselineAssigned(JsonObject task,string employee)=>J.S(task,"assignee")==employee&&!J.A(task,"allocationCancellations").Any(c=>J.S(c,"assignee")==employee);
+ public static bool BaselineAssigned(JsonObject task,string employee)=>!ProjectPlanLifecycle.Reviewed(task)&&J.S(task,"assignee")==employee&&!J.A(task,"allocationCancellations").Any(c=>J.S(c,"assignee")==employee);
  public static bool Contributes(JsonObject task,string employee)=>BaselineAssigned(task,employee)||J.A(task,"allocations").Any(a=>J.S(a,"assignee")==employee);
  public static void Record(JsonObject task,JsonObject row,string by,string at,string reason){string id=J.S(row,"id");if(J.A(task,"allocationCancellations").Any(c=>J.S(c,"allocationId")==id))return;(task["allocationCancellations"]??=new JsonArray()).AsArray().Add(new JsonObject{["allocationId"]=id,["assignee"]=J.S(row,"assignee"),["date"]=J.S(row,"date"),["by"]=by,["at"]=at,["reason"]=reason});}
  public static void Validate(JsonObject task,JsonObject? old){J.Require(JsonNode.DeepEquals(task["allocationCancellations"],old?["allocationCancellations"]),"Allocation cancellation history is protected; refresh shared records",409);var removed=J.A(old,"allocationCancellations").Select(c=>J.S(c,"allocationId")).ToHashSet();J.Require(!J.A(task,"allocations").Any(a=>removed.Contains(J.S(a,"id"))),"This allocation was cancelled. Refresh and create a new allocation if work is required",409);}

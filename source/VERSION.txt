@@ -1,5 +1,5 @@
-My Project Management v98
-Application version: 98.0.0
-Installed base: v97.0.0
+My Project Management v99
+Application version: 99.0.0
+Installed base: v98.0.0
 Prepared: 9 December 2026 (Qatar)
-AMC display dates include two-digit years. No SQL migration.
+Reviewed project-plan allocation and detailed scheduling conflicts. No mandatory SQL migration.

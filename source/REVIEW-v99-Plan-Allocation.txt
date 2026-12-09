@@ -1,0 +1,28 @@
+v99 — reviewed project-plan allocations
+
+Path: Projects > open project > Project plan > Allocate work.
+Choose/change employee, activity date, hours and start time (Qatar), then Save allocation.
+Project baseline dates and consumption stay unchanged. Employees receive only confirmed daily work.
+Daily allocation also accepts an optional start time; finish follows hours. An untimed allocation reserves the day because precise availability is unknown.
+Conflicts identify employee, project, activity, date and time; inaccessible projects are redacted. Server confirmation rechecks the shared workspace transaction. Adjacent timed work is allowed; overlapping work is rejected regardless of which project/type allocated first.
+
+Master/database:
+Existing WorkspaceRecords JSON stores planAllocationMode, protected pendingPlanAllocations and planAllocationUpgrade. No new table or mandatory SQL migration.
+Optional database/25-Project-Plan-Allocation-v99.sql creates a read-only reporting view and changes no records.
+Known untouched generated import allocations are moved to retained proposals; their full row data/IDs remain in the task. This is deterministic on reads and persists on the next transactional save. Actuals, billing, changed/manual rows and existing plan mappings remain intact. Legacy session outcomes retain visibility. No guessing for changed allocation rows.
+
+Transaction flow:
+New project-plan imports/manual plans/templates retain baseline effort without automatically reserving staff. Allocate work uses the existing daily activity form, supports employee/date/time review, and preserves baseline consumption. Both AMC and ordinary daily/project-plan allocation saves use the same confirmed-work conflict checks. Unrelated actual updates do not fail on historical overlaps.
+
+Monitoring/testing:
+Unallocated baselines are excluded from employee task/dashboard fallback and derived calendars. Timed allocations (including hours-based rows) render timed calendar events.
+Regression coverage: both allocation orders, adjacent times, detailed conflict, employee visibility, unchanged baseline, legacy proposal retention, recorded work preservation, idempotence, protected proposal metadata and historical baselines versus backdated transaction controls.
+Release build passed (0 warnings/errors). Full server suite, security integration and full browser suite passed. Targeted reviewed-allocation and form-validation browser regressions passed after the final field-highlighting change.
+Hosting settings and CI/CD are unchanged. This release is prepared for review, not deployed.
+
+Impacted files/dependencies:
+Server: Policy.cs, AllocationLifecycle.cs, ProjectPlanLifecycle.cs (new), ScheduleConflicts.cs (new), AmcSchedule.cs, ImplementationPlanImports.cs, SpreadsheetImports.cs, WeeklySpreadsheetImports.cs, WorkDatePolicy.cs, Workforce.cs.
+UI: app.js, planner.js, implementation-plan.js, project-plan-allocation.js (new), simple-hours.js, spreadsheet-import.js, weekly-spreadsheet-import.js, work-date-policy.js, workforce-planning.js, form-validation.js.
+Delivery metadata/assets: Program.cs health version, VERSION.txt, VERSION-HISTORY.md, release.json, index.html, mobile.html, cloud.js, mobile-app.js, mobile-sw.js, amc-monitoring.js release label.
+Tests: ProjectPlanAllocationTests.cs (new), ImplementationDateTests.cs, PlanningCompanyTests.cs, server test runner; project-plan-allocation.cjs (new), implementation-dates.cjs, allocation-company-mode.cjs, browser test runner.
+Existing dependencies only: ASP.NET/.NET, SQL Server JSON, JSDOM. No package additions, hosting or pipeline changes. Optional view was not applied to a live database.
