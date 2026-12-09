@@ -1,0 +1,4 @@
+d0ae9e0239802d74e2939fde923e7ab2e31990304d5a22af18759ae4ba830883  LOCAL-UPDATE-v99.txt
+50b9aa2a29e8a2efd2a40f641d4ebebc217413ec1c47606d2fa6c4f4b740c79a  MyProjectManagement-SQL-Scripts-v99.zip
+c2f3f88bed3c68f7d751e33e345dd388259e9f113338ce1b85e423a1a1e3ac7d  MyProjectManagement-Source-v99.zip
+7d2bcf124fb876e4ed44dcb6118d33d6e25f65e4324d5cdfa58babbbd8bd2ba3  MyProjectManagement-Windows-x64-Update-v99.zip

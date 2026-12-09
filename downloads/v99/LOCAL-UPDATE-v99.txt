@@ -1,0 +1,24 @@
+My Project Management v99 — 9 December 2026 (Qatar)
+Source release commit: 9eb70f126b12698ef4e46815f99e7b3f74075a44
+
+Packages
+Windows-x64-Update-v99.zip: complete framework-dependent Windows x64 payload for an EXISTING local/IIS installation. Requires the .NET 10 ASP.NET Core Hosting Bundle/runtime. No need to install intermediate app versions.
+Source-v99.zip: release source code, tests, templates and documentation.
+SQL-Scripts-v99.zip: SQL reference scripts. No mandatory migration from v98. Optional 25-Project-Plan-Allocation-v99.sql adds a read-only reporting view only. No scripts run automatically.
+
+Update an existing local installation
+1. Back up the application folder and database.
+2. Stop the IIS application pool.
+3. Extract the update ZIP to a temporary folder; copy CONTENTS of publish/ over the existing application folder.
+4. Preserve existing appsettings*.json, web.config, Keys and App_Data. They are deliberately excluded from publish/. Configuration-Templates is reference only; do not copy it over live settings.
+5. Restart the application pool, refresh the browser and confirm Version 99 or /api/health version 99.0.0.
+
+Database and records
+No mandatory schema migration. Existing WorkspaceRecords JSON is reused. New project plans remain unallocated. Untouched, provably generated legacy import schedules are retained as protected proposals; changes persist on the next transactional save. Reported actuals, billing, manual/changed schedules and baseline effort remain intact.
+Do not run Full-Setup scripts against an existing database. Historical scripts are included for reference; do not run them all indiscriminately.
+
+Feature path
+Projects > open project > Project plan > Allocate work.
+Review employee, date, hours and start time (Qatar), then Save allocation. Confirmed work reserves time. Unallocated plans do not reserve time or appear as employee tasks/calendar bookings. Conflict messages identify the existing work/project/date/time. Untimed daily work conservatively reserves the day; enter a precise start time for a precise slot.
+
+Verify ZIPs with SHA256SUMS.txt. No live credentials, connection strings, production data or data-protection keys are included.
