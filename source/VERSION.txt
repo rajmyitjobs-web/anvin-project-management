@@ -1,5 +1,5 @@
-My Project Management v94
-Application version: 94.0.0
-Installed base: v93.0.0
+My Project Management v95
+Application version: 95.0.0
+Installed base: v94.0.0
 Prepared: 8 December 2026 (Qatar)
-Role-specific concurrency guard prevents unrelated workspace activity blocking permission saves.
+AMC cancellation status/remarks and additional direct onsite/offsite work reporting.

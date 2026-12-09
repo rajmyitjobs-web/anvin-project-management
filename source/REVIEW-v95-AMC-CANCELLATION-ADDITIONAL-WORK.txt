@@ -1,0 +1,11 @@
+My Project Management v95 review from v94
+
+AMC Schedule: Cancel schedule is available in the grid and Reschedule dialog for an unreported saved visit. Enter mandatory cancellation remarks. All employees in that saved visit are cancelled together; their daily allocations/calendar events are removed. The grid retains Cancelled status, remarks, former date/time/employees and cancelling actor/time. Historical delete-schedule audits are recognized. Recorded activity/actual/billing is protected.
+
+Cancelled slots are not silently regenerated as proposals. Review & reallocate requires an explicit reallocation flag, rescheduling rights and a new reason. New allocation history references the cancellation audit. The contract requirement remains due; cancellation is not fulfillment. The old delete API remains compatible; the UI uses the cancel alias. Existing employee-work suppression, project baseline and full audit are preserved.
+
+AMC monitoring and its Excel export add project/cycle additional-work figures from saved direct daily AMC actuals without an amcVisitId, inside the current contract and actual work dates through today. Onsite: additional visit sessions and hours, one visit per team session/work date, using the longest attendee's actual hours; short visits also count. Offsite: sum actual employee hours only, never visits. No actuals means no additional work. Linked contract schedule rows, other contracts, outside dates and future actuals are excluded.
+
+Existing contract-credit rules remain unchanged for legacy direct onsite entries, so additional onsite figures can be a subset of credited onsite hours and must not be added again. Employee timesheets and client deduction choices remain unchanged.
+
+No SQL migration, hosting or CI changes. Review only; not deployed.

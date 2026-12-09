@@ -1,9 +1,9 @@
 {
-  "version": "94.0.0",
-  "label": "v94",
-  "previous_application": "v93.0.0",
+  "version": "95.0.0",
+  "label": "v95",
+  "previous_application": "v94.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/20-Project-Configuration-v59.sql (project metadata only; password policy needs no schema migration)",
   "date": "2026-12-08",
-  "features": "Role permission saves use a settings-only version: unrelated task/project updates do not conflict, actual role/permission changes remain protected"
+  "features": "AMC cancelled schedule status/remarks with explicit reallocation; additional direct onsite visits/session hours and offsite employee hours in monitoring/Excel"
 }

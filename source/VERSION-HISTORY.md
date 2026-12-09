@@ -1,3 +1,7 @@
+## v95 — 8 December 2026
+
+AMC Schedule Cancel schedule requires remarks and retains Cancelled status, date/time/staff and actor/time from immutable cancellation audit. Offer cancellation in Reschedule; preserve whole-visit cleanup/protected actuals and require explicit reallocation/reason. Historical cancellations are recognized. Additional direct actual work appears at project/cycle level and Excel: onsite visits/session hours (deduplicated team sessions using longest attendee), offsite employee hours only. Exclude linked contract slots, zero/future/out-of-contract records from additional figures. Preserve existing contract-credit and timesheet/deduction calculations; additional onsite is descriptive, not additive to existing credited hours. No SQL migration. Review only, not deployed.
+
 ## v94 — 8 December 2026
 
 Fix permission saves failing after unrelated workspace changes. Publish a canonical role/permission fingerprint through snapshot/settings reads and bind it to the displayed matrix. The owner-only transactional save validates that scope instead of the global revision for updated clients; legacy revision requests stay strict. Real permission/catalog changes conflict safely with edits retained; no blind retry or overwriting newer settings. Reload stays settings-only. Preserve audit, CSRF, reserved timesheet bounds and unrelated pending work. No SQL migration. Review only, not deployed.
