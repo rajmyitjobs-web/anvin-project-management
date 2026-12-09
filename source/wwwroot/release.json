@@ -1,9 +1,9 @@
 {
-  "version": "97.0.0",
-  "label": "v97",
-  "previous_application": "v96.0.0",
+  "version": "98.0.0",
+  "label": "v98",
+  "previous_application": "v97.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/20-Project-Configuration-v59.sql (project metadata only; password policy needs no schema migration)",
   "date": "2026-12-09",
-  "features": "Fix consultant AMC actual updates rejected by the browser-derived due-date alias; preserve planning restrictions and existing schedules"
+  "features": "Show two-digit years on AMC contract, cycle and scheduling dates"
 }

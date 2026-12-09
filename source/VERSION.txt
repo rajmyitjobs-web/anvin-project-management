@@ -1,5 +1,5 @@
-My Project Management v97
-Application version: 97.0.0
-Installed base: v96.0.0
+My Project Management v98
+Application version: 98.0.0
+Installed base: v97.0.0
 Prepared: 9 December 2026 (Qatar)
-Consultant AMC actual-update authorization compatibility fix. No SQL migration.
+AMC display dates include two-digit years. No SQL migration.

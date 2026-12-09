@@ -1,3 +1,7 @@
+## v98 — 9 December 2026
+
+Display AMC dates with a two-digit year on both range endpoints across monitoring, Plan vs Actual, contract periods, schedule grids and review/reschedule/cancellation dialogs. Input values, stored dates and calculations are unchanged. No SQL migration.
+
 ## v97 — 9 December 2026
 
 Allow the exact planned-finish due alias on older AMC schedule tasks during authorized outcome updates. Persist and synchronize due on new/rescheduled AMC tasks. Keep planned dates, assignments and other planning fields protected; retain existing allocation/actual validations. Regression covers assigned consultant saves and denial of changed due/planned dates. No SQL migration.
