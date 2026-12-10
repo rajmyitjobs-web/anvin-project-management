@@ -15,7 +15,7 @@ public static class ScheduleConflicts {
    int minute=AmcSchedule.Minute(J.S(m,"time"));if(minute<0)continue;var other=md.ToDateTime(TimeOnly.MinValue).AddMinutes(minute);if(other<finish&&other.AddMinutes((double)J.N(m,"duration"))>begin)return new(m,m,true);
   }return null;
  }
- public static string Message(Snapshot s,Policy policy,Hit hit){var a=hit.Row;string pid=J.S(hit.Task,"project");var project=s.Records.GetValueOrDefault("project:"+pid);bool readable=policy.Read(hit.Meeting?"meeting":"task",hit.Task);string employee=J.S(s.Members.GetValueOrDefault(J.S(a,"assignee")),"name");string projectName=readable?string.Join(" · ",new[]{J.S(project,"code"),J.S(project,"name")}.Where(x=>x!="")):"Another project";string work=readable?(J.S(a,"subject")!=""?J.S(a,"subject"):J.S(hit.Task,"title")):"Allocated work";string date=J.S(a,"date"),start=J.S(a,hit.Meeting?"time":"plannedStartTime"),end=J.S(a,"plannedEndTime");string timing="Untimed work — reserves this day";
+ public static string Message(Snapshot s,Policy policy,Hit hit){var a=hit.Row;string pid=J.S(hit.Task,"project");var project=s.Records.GetValueOrDefault("project:"+pid);bool readable=policy.Read(hit.Meeting?"meeting":"task",hit.Task)||policy.Can("assignTasks",pid)&&policy.ProjectScope(pid);string employee=J.S(s.Members.GetValueOrDefault(J.S(a,"assignee")),"name");string projectName=readable?string.Join(" · ",new[]{J.S(project,"code"),J.S(project,"name")}.Where(x=>x!="")):"Another project";string work=readable?(J.S(a,"subject")!=""?J.S(a,"subject"):J.S(hit.Task,"title")):"Allocated work";string date=J.S(a,"date"),start=J.S(a,hit.Meeting?"time":"plannedStartTime"),end=J.S(a,"plannedEndTime");string timing="Untimed work — reserves this day";
   if(hit.Meeting&&AmcSchedule.Minute(start)>=0&&!J.B(a,"hoursOnly")&&!J.B(a,"allDay")){var dt=J.Day(date).ToDateTime(TimeOnly.MinValue).AddMinutes(AmcSchedule.Minute(start));timing=$"{start} – {dt.AddMinutes((double)J.N(a,"duration")):HH:mm}";}
   else if(!hit.Meeting&&AmcSchedule.Minute(start)>=0&&AmcSchedule.Minute(end)>AmcSchedule.Minute(start))timing=$"{start} – {end}";
   return $"Employee is already scheduled: {employee} | {projectName} | {work} | {date} | {timing} (Qatar). Choose another date, time or employee.";
@@ -24,6 +24,6 @@ public static class ScheduleConflicts {
   string key="task:"+J.S(task,"id")+":"+J.S(a,"id");if(before.TryGetValue(key,out var old)&&new[]{"assignee","date","plannedHours","plannedStartTime","plannedEndTime","plannedBreakMinutes"}.All(k=>JsonNode.DeepEquals(old[k],a[k])))continue;
   if(J.B(a,"completionOnly")||Amc.Hours(a,false)<=0)continue;
   int start=AmcSchedule.Minute(J.S(a,"plannedStartTime")),end=AmcSchedule.Minute(J.S(a,"plannedEndTime"));if(start<0||end<=start){start=0;end=1440;}
-  var hit=First(s,J.S(a,"assignee"),J.S(a,"date"),start,end,[J.S(a,"id")]);if(hit is not null)throw new ApiError(409,Message(s,policy,hit));
+  var hit=First(s,J.S(a,"assignee"),J.S(a,"date"),start,end,new HashSet<string>((policy.CalendarBatchExclusions??[]).Append(J.S(a,"id"))));if(hit is not null)throw new ApiError(409,Message(s,policy,hit));
  }}
 }

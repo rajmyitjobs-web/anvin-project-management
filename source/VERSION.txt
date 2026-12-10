@@ -1,5 +1,5 @@
-My Project Management v99
-Application version: 99.0.0
-Installed base: v98.0.0
-Prepared: 9 December 2026 (Qatar)
-Reviewed project-plan allocation and detailed scheduling conflicts. No mandatory SQL migration.
+My Project Management v100
+Application version: 100.0.0
+Installed base: v99.0.0
+Prepared: 10 December 2026 (Qatar)
+Employee calendar, client confirmation, reviewed daily push and image export. No mandatory SQL migration.

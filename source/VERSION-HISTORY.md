@@ -1,3 +1,7 @@
+## v100 — 10 December 2026
+
+Integrate Employee calendar across desktop/mobile. Client confirmation defaults white with manual yellow/green status, separate from allocation. Review all employees for a date and push missing/changed work through existing daily/AMC validators with stable links and allocation IDs; skip unchanged bookings. Support reasoned postponement, protected actuals/cancellations, stale-draft detection/adopt and transactional final-state overlap checks. Share a dated PNG of saved daily bookings for all accessible staff. Reuse existing project JSON/tables and permissions; optional read-only SQL view, no mandatory migration, no outbound messages or hosting/pipeline changes. Prepared, not deployed.
+
 ## v99 — 9 December 2026
 
 Separate project-plan baselines from confirmed daily allocation. Imports/manual plans/templates remain unallocated until employee/date/start time are reviewed using Allocate work. Preserve baseline effort, actuals, billing and changed schedules; retain untouched generated legacy rows as protected proposals. Shared transactional schedule checks reject overlapping confirmed work across AMC/direct/project-plan allocations with employee, project, work, date and Qatar time details. Pending plans do not appear as employee tasks or calendar bookings. Optional read-only SQL reporting view; no mandatory schema migration. Prepared, not deployed.

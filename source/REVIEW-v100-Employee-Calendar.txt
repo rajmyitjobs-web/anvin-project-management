@@ -1,0 +1,38 @@
+v100 — Employee calendar and client confirmation
+Prepared: 10 December 2026 (Qatar). Development/review release; not deployed.
+
+Paths
+Desktop: Projects & Planning > Employee calendar.
+Mobile: Account > Employee calendar.
+
+Workflow
+1. Employee calendar shows project-plan proposals, AMC suggestions and existing daily allocations. Default work colour is white. Date labels include YY. Employee/date headers stay visible while scrolling. Employee pagination defaults to 15, with 20/50/All.
+2. Right-click or use the activity's ellipsis menu: White = planned; Yellow = sent to client; Green = client confirmed. Marking a colour only records status/history; it does not contact the client or push a task.
+3. Plan daily activity from a cell. Employee/date are prefilled. Review project/company (only for tracked projects), module, activity, staff, time, work mode, hours classification and instructions. Dates/times/staff changes invalidate client confirmation unless explicitly reconfirmed.
+4. Evening review & push uses the selected date and every accessible employee/project, regardless of calendar filters/pagination. Green entries are preselected; pending entries need explicit selection. Shared visits select/push together.
+5. Push creates missing daily work, updates linked pending work and skips unchanged bookings. Existing allocation IDs are reused; project baselines/AMC contract requirements remain intact. Overlaps are checked inside the database transaction, including batch final-state checks. Stale workspace revisions retain the form and require refresh. Background snapshot changes cannot silently give an open stale form a fresh revision; refresh waits until the form is closed.
+6. Postpone with a required reason. Pending linked work moves immediately using the same allocation IDs; no old-date ghost booking is left. Recorded work/actuals/billing and completion-only work use their existing forms and are protected from calendar rescheduling. Actuals recorded on an earlier day of a project activity do not lock a different unreported future row. Existing AMC cycle, hours and staff-pool restrictions remain enforced. Keep the attendee count once pushed; replace employees or add separate additional work as in existing AMC scheduling.
+7. Daily team image is a PNG of actual saved daily bookings for the selected date, including every accessible employee, even those with no visible allocation. It ignores calendar employee/project filters and pagination. Pending calendar edits are not represented as already-pushed work. Saved bookings remain visible separately while a person/date/time change awaits push, including on the old employee/date, and sharing uses the saved booking. The manager reviews/downloads and shares manually to the team's WhatsApp group. No automatic outbound messages/integration changes.
+
+Permissions
+Reuse existing project access and Allocate/reassign tasks for planning/status/push. Existing Reschedule daily allocations permission is required for updates/postponement. AMC pushes reuse the existing AMC Schedule permissions and validators. View-all users can view permitted bookings; other employees receive their own confirmed bookings. Draft history/storage is not exposed to employees. Export reports controls image export.
+
+Master and database
+No tables, hosting settings, CI/CD or dependencies changed. Existing dbo.WorkspaceRecords project JSON stores protected employeeCalendarPlans with stable source IDs, links and append-only transition history. Task allocations and derived calendar meetings remain the transaction source of truth. Owner backup snapshots include the metadata; owner restore into an empty workspace is validated. Generic project saves preserve this field and cannot edit it.
+Optional database/26-Employee-Calendar-v100.sql creates a read-only reporting view. No mandatory schema/data migration and no scripts run automatically. Existing company mappings, task baselines, AMC contracts, timesheets, billing and actuals are preserved.
+
+Transaction flow and concurrency
+/api/employee-calendar/report is authenticated, scoped and read-only. /api/employee-calendar/change performs revision, role/project, staff/company/activity/date/time validation under the existing workspace transaction. Plan IDs and allocation links prevent duplicate pushes. Missing cancelled links are not revived; explicit AMC reallocation is recognized as a new booking. Changes made in Daily allocations are reflected when the calendar draft is unchanged. If both changed, an explicit Reload from daily allocation action resolves the stale draft; the push cannot silently overwrite newer work.
+
+Impacted files
+EmployeeCalendar.cs (new); Policy.cs (project-field guard, scoped snapshots, trusted batch exclusions); ScheduleConflicts.cs and AmcSchedule.cs (internal batch checks, default behavior unchanged); Program.cs (routes/version).
+employee-calendar.js/css (new); desktop/mobile entry points; mobile-app.js; back-navigation.js; release metadata/cache versions.
+Tests: EmployeeCalendarTests.cs (new), employee-calendar.cjs (new), mobile calendar coverage and test runners.
+Existing dependencies only: ASP.NET/.NET, Microsoft.Data.SqlClient, SQL Server JSON, existing UI/dropdown/form-validation helpers, native browser canvas, JSDOM.
+
+Validation
+Build, full server/security and browser checks run during preparation. Tests cover client colours without allocation; create/update/unchanged push; shared source deduplication; final-state batch conflicts; postponement with stable IDs; actual protection; cancelled links; independent changes/adopt; own/all scope; company enabled/disabled and backdated settings; protected storage/owner backup; required fields and form retention; all-employee image and mobile entry.
+Optional SQL view is supplied for review and was not applied to a live database. Production deployment requires the user's instruction.
+
+Final checks
+Release build passed with 0 errors and two pre-existing nullability warnings in SecurityTests/Program.cs. Full server regression suite passed, including enabled/disabled company and backdated settings, retained historical company IDs, fractional project effort, AMC cancellation/reallocation, pending future rows after earlier actuals and atomic batch slot changes. Security integration and full browser suite passed; calendar/mobile regressions include sharing the old saved booking while a draft reassignment is pending and discarding image callbacks after logout. No live database migration or production deployment performed.

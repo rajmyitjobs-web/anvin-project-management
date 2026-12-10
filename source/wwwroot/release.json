@@ -1,9 +1,9 @@
 {
-  "version": "99.0.0",
-  "label": "v99",
-  "previous_application": "v98.0.0",
+  "version": "100.0.0",
+  "label": "v100",
+  "previous_application": "v99.0.0",
   "required_database_patch": "v35",
-  "optional_database_migration": "database/25-Project-Plan-Allocation-v99.sql (optional read-only reporting view; no schema/data migration required)",
-  "date": "2026-12-09",
-  "features": "Reviewed project-plan allocations; editable employee/date/time; unallocated plans leave staff available; detailed confirmed-work conflicts and preserved legacy proposals"
+  "optional_database_migration": "database/26-Employee-Calendar-v100.sql (optional read-only reporting view; no mandatory migration)",
+  "date": "2026-12-10",
+  "features": "Employee calendar with white/yellow/green client status, postponement, linked evening allocation push, protected actuals and all-employee daily PNG export"
 }
