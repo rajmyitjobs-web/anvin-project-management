@@ -1,3 +1,7 @@
+## v101 — 13 December 2026
+
+Add Expand page / Restore view to Employee calendar without reloading or changing filters or transactions. Escape restores the page when no dialog is open; navigation and logout clean up expansion. No database migration.
+
 ## v100 — 10 December 2026
 
 Integrate Employee calendar across desktop/mobile. Client confirmation defaults white with manual yellow/green status, separate from allocation. Review all employees for a date and push missing/changed work through existing daily/AMC validators with stable links and allocation IDs; skip unchanged bookings. Support reasoned postponement, protected actuals/cancellations, stale-draft detection/adopt and transactional final-state overlap checks. Share a dated PNG of saved daily bookings for all accessible staff. Reuse existing project JSON/tables and permissions; optional read-only SQL view, no mandatory migration, no outbound messages or hosting/pipeline changes. Prepared, not deployed.

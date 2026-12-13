@@ -1,5 +1,5 @@
-My Project Management v100
-Application version: 100.0.0
-Installed base: v99.0.0
-Prepared: 10 December 2026 (Qatar)
-Employee calendar, client confirmation, reviewed daily push and image export. No mandatory SQL migration.
+My Project Management v101
+Application version: 101.0.0
+Installed base: v100.0.0
+Prepared: 13 December 2026 (Qatar)
+Employee calendar page expansion. No database migration.
