@@ -47,3 +47,10 @@
 @media(max-width:600px){.employee-calendar{padding:10px}.employee-calendar .ec-tools .field{min-width:130px}.employee-calendar .ec-matrix td,.employee-calendar .ec-matrix th{width:185px;min-width:185px}.employee-calendar .ec-matrix th:first-child{width:125px;min-width:125px}}
 
 .employee-calendar .ec-matrix thead small{display:block;margin-top:3px;font-weight:400;color:#52647c}
+
+/* Expand only the calendar page; native dialogs remain in the browser top layer. */
+body.ec-page-expanded{overflow:hidden}
+#employeeCalendarPage.ec-expanded{position:fixed;inset:0;z-index:1000;overflow:auto;background:var(--paper,#f6f7f2);padding:20px;overscroll-behavior:contain}
+#employeeCalendarPage.ec-expanded .ec-grid{max-height:75vh}
+body.ec-page-expanded #toast{z-index:1100}
+@media(max-width:600px){#employeeCalendarPage.ec-expanded{padding:10px}}
