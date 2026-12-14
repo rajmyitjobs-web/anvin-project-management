@@ -1,5 +1,5 @@
-My Project Management v103
-Application version: 103.0.0
-Installed base: v102.0.0
+My Project Management v104
+Application version: 104.0.0
+Installed base: v103.0.0
 Prepared: 14 December 2026 (Qatar)
-On call module-only projects without a baseline schedule. No database migration.
+Employee calendar requested staff order, excluding CEO/CTO listings. No database migration.

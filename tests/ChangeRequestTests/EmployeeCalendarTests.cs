@@ -22,6 +22,14 @@ public static class EmployeeCalendarTests {
   var amc=J.Clone(project);amc["id"]="a";amc["code"]="AMC-P";amc["stageType"]="amc";amc["amc"]=new JsonObject{["id"]="contract",["start"]=Day(10),["end"]=Day(60),["cycle"]="monthly",["visits"]=1,["hours"]=2,["staff"]=new JsonArray("one","two"),["activityId"]="amc-act",["preferredStart"]="09:00"};s.Records["project:a"]=amc;
   var input=new JsonObject{["projectId"]="p",["baselineDate"]=Day(1),["workWeek"]="all",["headers"]=new JsonArray(ImplementationPlanImports.DateColumns.Where(c=>c!="Company").Select(c=>(JsonNode?)JsonValue.Create(c)).ToArray()),["rows"]=new JsonArray(new JsonArray("Training","WORK","Us",.5,1,Day(1),Day(1),"one; two"))};ImplementationPlanImports.Apply(s,new Policy(s,Owner(s)),input);return s;
  }
+ static void EmployeeOrdering(){
+  var s=Setup();string[] names=["Rajesh Kumar","Manoj","Kareem Tarur","Faheem Javid","Ayoob Basheer","Akshay Krishna","Shessy","Joshuva Pradeep","Athira","Eric Mathew","Hasif","Mazher"];
+  foreach(var name in names.Reverse())s.Members["order-"+name]=new JsonObject{["id"]="order-"+name,["name"]=name,["role"]="ERP consultant",["active"]=true};
+  var roles=MasterData.Roles(s.Settings);roles.Add(new JsonObject{["name"]="Technology head",["label"]="Chief Technology Officer",["code"]="CTO",["baseRole"]="ERP consultant",["active"]=true});s.Settings["roleMaster"]=roles;
+  s.Members["cto"]=new JsonObject{["id"]="cto",["name"]="CTO person",["role"]="Technology head",["active"]=true};s.Members["ceo"]=new JsonObject{["id"]="ceo",["name"]="CEO person",["role"]="CEO",["active"]=true};
+  string before=System.Text.Json.JsonSerializer.Serialize(s.Records);var employees=J.A(EmployeeCalendar.Report(s,new Policy(s,Owner(s)),Query()),"employees").ToList();
+  Check(employees.Take(names.Length).Select(e=>J.S(e,"name")).SequenceEqual(names),"Calendar uses requested employee order and keeps full names");Check(!employees.Any(e=>new[]{"cto","ceo"}.Contains(J.S(e,"id"))),"CEO and CTO excluded using role keys and metadata");Check(employees.Skip(names.Length).Select(e=>J.S(e,"name")).SequenceEqual(new[]{"one","other","two"}),"Unlisted employees follow alphabetically");Check(System.Text.Json.JsonSerializer.Serialize(s.Records)==before,"Ordering does not mutate plans or bookings");
+ }
  static void Enhancements(){
   var s=Setup();var e=Entry(s,"project");var del=Identity(e,"delete");string before=J.S(s.Records["project:p"],"id");
   Deny(()=>Mutate(s,del));del["reason"]="Client cancelled";Mutate(s,del);
@@ -39,7 +47,7 @@ public static class EmployeeCalendarTests {
   var own=Worker(s,"one");del=Identity(moved,"delete");del["expectedRevision"]=s.Revision;del["reason"]="Unauthorized";Deny(()=>EmployeeCalendar.Change(s,own,del));Check(Allocations(s)==2,"Employee cannot delete manager allocations");
  }
  public static void Run(){
-  Enhancements();
+  EmployeeOrdering();Enhancements();
   var s=Setup();var e=Entry(s,"project");Check(J.S(e,"clientStatus")=="white"&&Allocations(s)==0,"Project suggestions start white and unallocated");
   foreach(string color in new[]{"yellow","green"}){var status=Identity(e,"status");status["clientStatus"]=color;Mutate(s,status);Check(Allocations(s)==0,"Client confirmation alone does not create employee work");}
   e=Entry(s,"project");var save=Save(e);save["end"]="11:00";Mutate(s,save);e=Entry(s,"project");var first=Mutate(s,Push(e));Check(J.N(first,"created")==1&&Allocations(s)==2,"Push creates one shared source with one allocation per employee");string[] ids=J.A(e=Entry(s,"project"),"links").Select(l=>J.S(l,"allocationId")).ToArray();Check(J.N(Mutate(s,Push(e)),"unchanged")==1&&Allocations(s)==2,"Repeated push is idempotent");

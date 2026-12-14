@@ -1,9 +1,9 @@
 {
-  "version": "103.0.0",
-  "label": "v103",
-  "previous_application": "v102.0.0",
+  "version": "104.0.0",
+  "label": "v104",
+  "previous_application": "v103.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/26-Employee-Calendar-v100.sql (optional read-only reporting view; no mandatory migration)",
   "date": "2026-12-14",
-  "features": "On call project stage with modules and teams, no mandatory dates or generated baseline/AMC schedules; compatible imports, filters and direct-work reporting"
+  "features": "Requested Employee calendar staff order across grid, filters, review, allocation choices and team image; CEO/CTO excluded from employee lists while existing bookings remain intact"
 }
