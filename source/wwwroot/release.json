@@ -1,9 +1,9 @@
 {
-  "version": "105.0.0",
-  "label": "v105",
-  "previous_application": "v104.0.0",
+  "version": "106.0.0",
+  "label": "v106",
+  "previous_application": "v105.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/26-Employee-Calendar-v100.sql (optional read-only reporting view; no mandatory migration)",
   "date": "2026-12-14",
-  "features": "Flexible General planning activity requires instructions; calendars show instructions, and employee actual updates require a concrete performed activity with per-allocation reporting and preserved planned mappings"
+  "features": "Annual/Sick Leave with previewed atomic rescheduling, absent-employee-only shared cancellation, working-day availability and protected actuals; date-only calendar moves retain activity without reason or activity revalidation"
 }
