@@ -1,5 +1,5 @@
-My Project Management v102
-Application version: 102.0.0
-Installed base: v101.0.0
+My Project Management v103
+Application version: 103.0.0
+Installed base: v102.0.0
 Prepared: 14 December 2026 (Qatar)
-Calendar project changes, pending deletion, project names and reviewed drag-and-drop. No database migration.
+On call module-only projects without a baseline schedule. No database migration.

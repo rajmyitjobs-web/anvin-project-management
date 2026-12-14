@@ -1,0 +1,7 @@
+v103: On call project stage
+
+Projects > Create project / Edit project > Project stage / activity type > On call. Configure customer, project manager/in-charge, modules and teams. Kickoff/go-live dates, implementation days and AMC visit contracts are not required. Saving creates only project/module configuration and its normal audit, without employee allocations or recurring visits.
+
+Project detail shows modules/teams and direct work entered when needed. Baseline project-plan creation, templates and upload are not applicable. Existing project/plan/contract and actual history is retained when a project changes stage. Activity Master supports On call activities for subsequent direct daily work.
+
+Project master import accepts On call or oncall and leaves start/end blank, rather than defaulting dates. Filters, monitoring and mobile recognize the new stage. Existing legacy catalogs expose the built-in without rewriting custom types or reactivating inactive entries. No migration or production data rewrite required. Prepared, not deployed.
