@@ -1,3 +1,7 @@
+## v103 — 14 December 2026
+
+Add On call to project stages for existing and new workspaces without changing custom/deactivated types. Configure customer, modules and teams without project dates, implementation budget or AMC contract fields. Creation/import generates no activities or calendar visits. Reuse direct-work views with module details, optional later daily activity and no baseline plan/import; keep historical work and configuration intact. Include stage in filters/import references and classify monitoring/mobile as direct work. Blank project dates display as absent. No database migration. Prepared, not deployed.
+
 ## v102 — 14 December 2026
 
 Enable project changes in calendar review with destination-dependent company/module/activity choices and required reason. Pending bookings are replaced atomically through existing validators; failed changes preserve original work. Add reasoned deletion through existing daily/AMC cancellation workflows, suppress removed proposals without deleting baselines or contracts. Show project names on calendar cards. Drag to another employee/date to review and save a reasoned move; shared attendee selection, actuals, client reconfirmation and overlap checks remain enforced. No database migration. Prepared, not deployed.

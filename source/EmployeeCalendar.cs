@@ -55,7 +55,7 @@ public static class EmployeeCalendar {
    if(J.S(rows[0].Row,"amcVisitId") is {Length:>0} visit){var v=visit.Split('/');if(v.Length==4){e["contractId"]=v[1];e["cycleStart"]=v[2];e["visitIndex"]=int.TryParse(v[3],out var index)?index:0;}}
    e["baseSignature"]=Signature(rows);entries[J.S(e,"id")]=Decorate(s,p,e);
   }
-  foreach(var t in Tasks(s).Where(t=>Edit(p,J.S(t,"project"))&&(selected==""||J.S(t,"project")==selected)&&ProjectPlanLifecycle.Reviewed(t)&&J.S(t,"status")!="Completed"&&ActivityTypes.Id(t)!="amc")){
+  foreach(var t in Tasks(s).Where(t=>Edit(p,J.S(t,"project"))&&(selected==""||J.S(t,"project")==selected)&&ProjectPlanLifecycle.Reviewed(t)&&J.S(t,"status")!="Completed"&&ActivityTypes.Id(t)!="amc"&&!ActivityTypes.OnCall(s.Settings,ActivityTypes.Id(t)))){
    var project=p.Project(J.S(t,"project"));var baseline=J.A(project,"implementationPlanRows").FirstOrDefault(r=>J.S(r,"taskId")==J.S(t,"id"));
    var slots=PlanSlots(t,baseline);
    foreach(var slot in slots.Where(x=>DateOnly.TryParseExact(x.Date,"yyyy-MM-dd",out var day)&&day>=from&&day<=to)){
