@@ -1,12 +1,20 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
 using Microsoft.Data.SqlClient;
 namespace MyProjectManagement;
 
 // Calendar drafts live inside existing project JSON. Only Push creates employee work.
 public static class EmployeeCalendar {
  public const string Field="employeeCalendarPlans";
+ static readonly string[][] EmployeeOrder=[["rajesh"],["manoj"],["kareem"],["faheem"],["ayoob"],["akshay"],["shessy"],["joshuva","joshua"],["athira"],["eric"],["hasif"],["mazher"]];
+ static int EmployeeRank(JsonObject member){var words=Regex.Matches(J.S(member,"name").ToLowerInvariant(),"[a-z]+").Select(m=>m.Value).ToHashSet();int rank=Array.FindIndex(EmployeeOrder,aliases=>aliases.Any(words.Contains));return rank<0?EmployeeOrder.Length:rank;}
+ static bool Executive(JsonObject settings,JsonObject member){
+  bool Match(string text)=>new[]{"CTO","CEO","CHIEFTECHNOLOGYOFFICER","CHIEFEXECUTIVEOFFICER"}.Contains(Regex.Replace(text.ToUpperInvariant(),"[^A-Z0-9]",""));
+  string key=J.S(member,"role");var role=MasterData.Roles(settings).OfType<JsonObject>().FirstOrDefault(r=>J.S(r,"name")==key);
+  return Match(key)||new[]{"name","label","code"}.Any(field=>Match(J.S(role,field)));
+ }
  static string Id(string source)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(source))).ToLowerInvariant();
  static IEnumerable<JsonObject> Tasks(Snapshot s)=>s.Records.Where(x=>x.Key.StartsWith("task:")).Select(x=>x.Value);
  static bool Edit(Policy p,string pid)=>p.Active&&p.Project(pid) is not null&&p.ProjectScope(pid)&&p.Can("assignTasks",pid);
@@ -73,7 +81,7 @@ public static class EmployeeCalendar {
    }
   }
   var result=entries.Values.Where(e=>!J.B(e,"deleted")&&(DateOnly.TryParseExact(J.S(e,"date"),"yyyy-MM-dd",out var d)&&d>=from&&d<=to||J.A(e,"bookings").Any(a=>DateOnly.TryParseExact(J.S(a,"date"),"yyyy-MM-dd",out var bd)&&bd>=from&&bd<=to))&&(employee==""||People(e).Contains(employee)||J.A(e,"bookings").Any(b=>J.S(b,"employee")==employee))).OrderBy(e=>J.S(e,"date")).ThenBy(e=>J.S(e,"start")).ToList();J.Require(result.Count<=3000,"Too many calendar items. Narrow the date/project filters",400);
-  foreach(var entry in result){entry.Remove("history");entry.Remove("baseSignature");}var employees=s.Members.Values.Where(m=>(manager||p.Flag("viewAllProjects")?J.B(m,"active",true)||result.Any(e=>People(e).Contains(J.S(m,"id"))||J.A(e,"bookings").Any(b=>J.S(b,"employee")==J.S(m,"id"))):J.S(m,"id")==p.Actor)).OrderBy(m=>J.S(m,"name"),StringComparer.OrdinalIgnoreCase).Select(m=>(JsonNode)new JsonObject{["id"]=J.S(m,"id"),["name"]=J.S(m,"name")}).ToArray();
+  foreach(var entry in result){entry.Remove("history");entry.Remove("baseSignature");}var employees=s.Members.Values.Where(m=>!Executive(s.Settings,m)&&(manager||p.Flag("viewAllProjects")?J.B(m,"active",true)||result.Any(e=>People(e).Contains(J.S(m,"id"))||J.A(e,"bookings").Any(b=>J.S(b,"employee")==J.S(m,"id"))):J.S(m,"id")==p.Actor)).OrderBy(EmployeeRank).ThenBy(m=>J.S(m,"name"),StringComparer.OrdinalIgnoreCase).ThenBy(m=>J.S(m,"id"),StringComparer.Ordinal).Select(m=>(JsonNode)new JsonObject{["id"]=J.S(m,"id"),["name"]=J.S(m,"name")}).ToArray();
   return new(){["revision"]=s.Revision,["entries"]=new JsonArray(result.Select(e=>(JsonNode)e).ToArray()),["employees"]=new JsonArray(employees),["canManage"]=manager,["canExport"]=p.Flag("exportReports"),["truncatedAmc"]=truncatedAmc};
  }
  static JsonObject Resolve(Snapshot s,Policy p,JsonObject body){

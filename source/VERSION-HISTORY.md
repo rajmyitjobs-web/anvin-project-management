@@ -1,3 +1,7 @@
+## v104 — 14 December 2026
+
+Use requested Employee calendar order: Rajesh, Manoj, Kareem, Faheem, Ayoob, Akshay, Shessy, Joshuva, Athira, Eric, Hasif, Mazher; preserve full names and recognize Joshua spelling. Other employees follow alphabetically. Exclude CTO/CEO by role key, label or code in the calendar employee list, filter, review, allocation choices and daily image. Preserve existing bookings/attendees, actuals, authorization and all-employee conflict validation. No migration. Prepared, not deployed.
+
 ## v103 — 14 December 2026
 
 Add On call to project stages for existing and new workspaces without changing custom/deactivated types. Configure customer, modules and teams without project dates, implementation budget or AMC contract fields. Creation/import generates no activities or calendar visits. Reuse direct-work views with module details, optional later daily activity and no baseline plan/import; keep historical work and configuration intact. Include stage in filters/import references and classify monitoring/mobile as direct work. Blank project dates display as absent. No database migration. Prepared, not deployed.
