@@ -1,5 +1,5 @@
-My Project Management v104
-Application version: 104.0.0
-Installed base: v103.0.0
+My Project Management v105
+Application version: 105.0.0
+Installed base: v104.0.0
 Prepared: 14 December 2026 (Qatar)
-Employee calendar requested staff order, excluding CEO/CTO listings. No database migration.
+General activity instructions and performed-activity actuals. No database migration.

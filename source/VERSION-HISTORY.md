@@ -1,3 +1,7 @@
+## v105 — 14 December 2026
+
+Treat the existing exact General activity (not the General module) as flexible planning across project types. Require instructions for new/changed General plans and allocations, render instructions as calendar activity text, and require an active non-General activity of the saved type when reporting/correcting actuals. Store performed activity on each employee allocation and append to its actual history; preserve task/plan identity, shared attendees and other employees’ work. Timesheets and work reports use performed activity names. Retain unchanged legacy actuals. Apply server-side guards, UI required fields and import validation. No schema migration. Prepared, not deployed.
+
 ## v104 — 14 December 2026
 
 Use requested Employee calendar order: Rajesh, Manoj, Kareem, Faheem, Ayoob, Akshay, Shessy, Joshuva, Athira, Eric, Hasif, Mazher; preserve full names and recognize Joshua spelling. Other employees follow alphabetically. Exclude CTO/CEO by role key, label or code in the calendar employee list, filter, review, allocation choices and daily image. Preserve existing bookings/attendees, actuals, authorization and all-employee conflict validation. No migration. Prepared, not deployed.
