@@ -1,0 +1,9 @@
+v102 calendar editing review
+
+Employee calendar > activity > Review / move activity: Project is editable. A project change requires a reason and an active activity matching the destination stage. Existing pending allocations are cancelled with audit and replaced atomically; invalid targets, actuals, permissions or conflicts leave original records intact. Original project baselines and AMC contract requirements remain.
+
+Activity menu or review footer > Delete activity: warning and reason required. Shared pending bookings are removed for every attendee via existing daily / whole AMC visit cancellation. Deleted proposals stay hidden on refresh; audit remains protected. Recorded work cannot be removed.
+
+Cards show project names. Drag a card onto another employee/date to open a prefilled review form, preserving other attendees and time. Enter a reason and save. Allocated work updates immediately; unallocated plans stay proposals until push. Client confirmation resets unless explicitly reconfirmed. Review / move activity remains available for touch devices.
+
+No new schema or migration; desktop/mobile asset cache updated. Not deployed.
