@@ -1,0 +1,9 @@
+v105 General activity
+
+Existing General activity masters are detected by exact General name or code, case-insensitively, in every project type. General module selection alone never triggers this behavior.
+
+Planning: instructions are required for General in daily allocation, calendar review and planning forms. New/changed allocations and imports are checked on the server as well. Calendar titles, cards and shared daily image show the instructions instead of General.
+
+Actual update: the allocated employee/authorized correction user must select Actual activity performed from active non-General masters of the saved activity type. Store actualActivityId and actualActivityName per allocation, and include them in new actual-history entries. Keep task ID, planned General master, baseline, other attendees and their actuals unchanged. Client hours, AMC credit and timesheet totals retain existing calculations. Timesheet display/Excel and work reports identify the performed activity.
+
+Ordinary activities retain their workflow. Unchanged legacy General actuals remain readable; a new actual update/correction requires the performed activity. No database migration; uses existing JSON records. Prepared, not deployed.
