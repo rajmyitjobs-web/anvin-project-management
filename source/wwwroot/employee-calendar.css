@@ -54,3 +54,5 @@ body.ec-page-expanded{overflow:hidden}
 #employeeCalendarPage.ec-expanded .ec-grid{max-height:75vh}
 body.ec-page-expanded #toast{z-index:1100}
 @media(max-width:600px){#employeeCalendarPage.ec-expanded{padding:10px}}
+
+.employee-calendar [draggable="true"]{cursor:grab}.employee-calendar [draggable="true"]:active{cursor:grabbing}

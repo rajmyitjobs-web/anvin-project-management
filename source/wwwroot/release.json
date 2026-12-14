@@ -1,9 +1,9 @@
 {
-  "version": "101.0.0",
-  "label": "v101",
-  "previous_application": "v100.0.0",
+  "version": "102.0.0",
+  "label": "v102",
+  "previous_application": "v101.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/26-Employee-Calendar-v100.sql (optional read-only reporting view; no mandatory migration)",
-  "date": "2026-12-13",
-  "features": "Employee calendar Expand page / Restore view with preserved filters, Escape restoration and navigation cleanup"
+  "date": "2026-12-14",
+  "features": "Editable calendar project, audited pending activity deletion, project-name cards and reviewed drag-and-drop date/employee moves"
 }

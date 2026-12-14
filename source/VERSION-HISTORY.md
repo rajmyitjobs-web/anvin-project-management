@@ -1,3 +1,7 @@
+## v102 — 14 December 2026
+
+Enable project changes in calendar review with destination-dependent company/module/activity choices and required reason. Pending bookings are replaced atomically through existing validators; failed changes preserve original work. Add reasoned deletion through existing daily/AMC cancellation workflows, suppress removed proposals without deleting baselines or contracts. Show project names on calendar cards. Drag to another employee/date to review and save a reasoned move; shared attendee selection, actuals, client reconfirmation and overlap checks remain enforced. No database migration. Prepared, not deployed.
+
 ## v101 — 13 December 2026
 
 Add Expand page / Restore view to Employee calendar without reloading or changing filters or transactions. Escape restores the page when no dialog is open; navigation and logout clean up expansion. No database migration.
