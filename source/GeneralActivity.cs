@@ -13,7 +13,7 @@ public static class GeneralActivity {
  }
  public static void Allocation(Snapshot state,JsonObject task,JsonObject row,JsonObject? old){
   bool general=Is(state.Settings,J.S(task,"activityId"),J.S(task,"title"));
-  bool planChanged=old is null||new[]{"instructions","assignee","date","plannedHours","plannedStartTime","plannedEndTime"}.Any(k=>!JsonNode.DeepEquals(row[k],old[k]));
+  bool planChanged=old is null||new[]{"instructions"}.Any(k=>!JsonNode.DeepEquals(row[k],old[k]));
   if(general&&planChanged)J.Require(Instructions(task,row)!="","Instructions are required for General activity",400);
   string id=J.S(row,"actualActivityId");bool identityChanged=!JsonNode.DeepEquals(row["actualActivityId"],old?["actualActivityId"])||!JsonNode.DeepEquals(row["actualActivityName"],old?["actualActivityName"]);
   if(!general){J.Require(!identityChanged,"Performed activity selection applies only to General activity",400);return;}

@@ -1,0 +1,13 @@
+v106 Employee leave and date moves
+
+Employee calendar > Mark leave (or + Mark leave in a day cell). Select employee, Annual Leave or Sick Leave, date range and optional remarks. Preview shows employee, project/activity, cancellation vs move, old/new dates and timing. Confirmation rechecks revision, permissions and availability and commits all changes together. Existing allocation + rescheduling permissions are required; meetings retain their scheduling permission.
+
+Shared visits: cancel only the employee on leave. Keep colleagues on the original day with the same allocation IDs, hours, instructions and actuals. AMC attendance requirements are reduced for this visit only; the contract and future visits remain unchanged. Unallocated shared proposals retain colleagues and remain unallocated. Cancellation audits prevent ghost tasks for the absent employee.
+
+Single-employee work: retain the same activity, employee, time, hours and instructions; move to the first available working day after the leave range. Skip Friday/Saturday, other leave and confirmed busy time. Include manual/overnight meetings and unallocated proposals. Unallocated proposals remain unallocated until pushed. Recorded employee work or an AMC cycle boundary blocks the complete transaction for manual review.
+
+Leave appears as an all-day protected calendar record using the existing meeting JSON, creates no timesheet hours, and blocks new work/actuals on the leave day. The grid/review/team PNG shows only the leave type for that employee/date. Remove leave from its card to correct it; schedules already moved/cancelled are not automatically restored.
+
+Moving dates: drag a card to another date in the same employee row to save directly, or use activity actions > change date to enter only the new date. No activity selection or reason is required. Preserve existing activity identity, including inactive saved masters, and all staff/time/instruction fields. Existing permission, overlap, leave, actual/billing and AMC-cycle safeguards remain. Comprehensive activity/project edits keep their existing validation.
+
+No database schema change or new tables. No automatic client/group messages. Prepared, not deployed.

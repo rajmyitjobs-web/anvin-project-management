@@ -1,5 +1,5 @@
-My Project Management v105
-Application version: 105.0.0
-Installed base: v104.0.0
+My Project Management v106
+Application version: 106.0.0
+Installed base: v105.0.0
 Prepared: 14 December 2026 (Qatar)
-General activity instructions and performed-activity actuals. No database migration.
+Employee leave, own-only shared cancellation and direct date moves. No database migration.
