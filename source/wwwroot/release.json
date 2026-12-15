@@ -1,9 +1,9 @@
 {
-  "version": "106.0.0",
-  "label": "v106",
-  "previous_application": "v105.0.0",
+  "version": "107.0.0",
+  "label": "v107",
+  "previous_application": "v106.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/26-Employee-Calendar-v100.sql (optional read-only reporting view; no mandatory migration)",
-  "date": "2026-12-14",
-  "features": "Annual/Sick Leave with previewed atomic rescheduling, absent-employee-only shared cancellation, working-day availability and protected actuals; date-only calendar moves retain activity without reason or activity revalidation"
+  "date": "2026-12-15",
+  "features": "AMC secondary leave cover, adjacent-cycle make-up scheduling and explicit audited visit/hour credits without changing physical actuals"
 }

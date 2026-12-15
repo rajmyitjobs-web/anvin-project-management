@@ -1,3 +1,7 @@
+## v107 — 15 December 2026
+
+AMC leave review can assign available secondary project staff or move single-person visits into an adjacent contract cycle. Shared visits withdraw only the absent employee. Managers can assign completed onsite visit/hour credits to the original, previous or next cycle with a reason, capacity checks and audit history. Physical actuals, additional work and employee timesheets retain their original work dates. No database migration.
+
 ## v106 — 14 December 2026
 
 Add Annual Leave / Sick Leave in Employee calendar with date ranges, read-only preview and atomic revision-checked confirmation. Leave cells/review/team images display only leave type. Shared visits remove only the absent employee, preserving colleagues’ allocation IDs, times and actuals; use per-visit AMC roster adjustment while keeping contract/future requirements. Move single-person work and meetings after the leave range, skipping Friday/Saturday, other leave and confirmed conflicts. Keep moved allocation IDs, planned data and actual history. Guard actuals, AMC cycle boundaries, scope and protected leave records; remove leave without automatically restoring schedules. Date-only drag and a Move date form preserve activity/staff/times/instructions without activity revalidation or a mandatory reason. No schema migration. Prepared, not deployed.

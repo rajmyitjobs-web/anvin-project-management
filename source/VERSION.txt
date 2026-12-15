@@ -1,5 +1,5 @@
-My Project Management v106
-Application version: 106.0.0
-Installed base: v105.0.0
-Prepared: 14 December 2026 (Qatar)
-Employee leave, own-only shared cancellation and direct date moves. No database migration.
+My Project Management v107
+Application version: 107.0.0
+Installed base: v106.0.0
+Prepared: 15 December 2026 (Qatar)
+AMC secondary leave cover and adjacent-cycle make-up credits. No database migration.
