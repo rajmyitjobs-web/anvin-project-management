@@ -1,5 +1,5 @@
-My Project Management v107
-Application version: 107.0.0
-Installed base: v106.0.0
+My Project Management v108
+Application version: 108.0.0
+Installed base: v107.0.0
 Prepared: 15 December 2026 (Qatar)
-AMC secondary leave cover and adjacent-cycle make-up credits. No database migration.
+Automatic AMC rollover during long annual leave within the same contract. No database migration.

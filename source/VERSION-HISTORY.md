@@ -1,3 +1,7 @@
+## v108 — 15 December 2026
+
+Fix annual-leave AMC automatic adjustment when leave spans multiple cycles. Leave-driven moves and secondary cover can use later available dates within the same contract, retaining original obligations and stable allocation IDs. Manager preview remains required; recorded work, contract end, availability and normal adjacent-cycle credit controls remain protected. No database migration.
+
 ## v107 — 15 December 2026
 
 AMC leave review can assign available secondary project staff or move single-person visits into an adjacent contract cycle. Shared visits withdraw only the absent employee. Managers can assign completed onsite visit/hour credits to the original, previous or next cycle with a reason, capacity checks and audit history. Physical actuals, additional work and employee timesheets retain their original work dates. No database migration.
