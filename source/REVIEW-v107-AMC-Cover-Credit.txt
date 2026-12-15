@@ -1,0 +1,18 @@
+v107 AMC leave cover and cycle credit
+Employee calendar > Mark leave > AMC secondary cover > Preview.
+Default: available active project AMC staff cover single-person visits, keeping allocation IDs.
+A preferred secondary can be selected. Shared visits only withdraw the absent employee.
+No secondary: single-person visit moves after leave, skipping Friday/Saturday, leave and occupied days.
+Approved make-up dates can be in the original or adjacent cycle, within the same contract.
+Recorded work remains protected; preview and commit are revision checked and atomic.
+
+AMC Schedule > Review/reschedule > Client-approved make-up visit permits an adjacent cycle.
+Project plan > choose AMC project > Adjust AMC cycle credits:
+select completed onsite work, choose previous/current/next cycle, enter visits/hours and client reason.
+Hours/visits cannot exceed recorded session capacity; shared session hours count once.
+Transferred credit is removed from source cycle; eligible residual credit stays there.
+Remove all credit lines and save to restore default credit.
+Offsite actuals and physical attendance stay on actual dates, with no timesheet changes.
+Actual reductions/removal require credits to be reset first.
+Permissions: project planning plus AMC compliance and project scope.
+No database migration. Deployment uses the GitHub Azure pilot workflow.
