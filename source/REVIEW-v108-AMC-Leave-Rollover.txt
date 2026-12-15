@@ -1,0 +1,11 @@
+v108 AMC long annual-leave rollover
+Reproduction: weekly AMC visit, annual leave spanning four weeks, no available secondary.
+v107 rejected the automatic post-leave date because it was beyond the next cycle.
+v108 moves to the next available working day within the same AMC contract.
+Secondary cover searches the full leave range within the contract instead of stopping after the next cycle.
+Original visit IDs/cycle obligations remain; completed make-up credit returns to original cycle.
+Physical actuals and timesheets retain actual dates. Fridays/Saturdays, leave and bookings are skipped.
+The expanded allowance is server-controlled for leave operations, not a client body switch.
+Normal manual date moves and cycle-credit adjustments retain their adjacent-cycle rules.
+Contract end and recorded actual protections remain. If no date remains before contract end, the preview explains that secondary cover or contract review is needed.
+No database migration. Deployment uses the GitHub Azure pilot workflow.
