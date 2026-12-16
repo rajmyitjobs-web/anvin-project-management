@@ -1,3 +1,7 @@
+## v116 — 16 December 2026
+
+Quick work requires start/finish times and derives hours, so travel and repeated activities on the same project/day reserve only their selected slot. Completed work retains actual start/finish times. Real overlaps remain blocked. Add Daily Work > Quick work for me for Lead/Consultant discovery and show the mobile entry with existing access feedback. No role permissions are granted automatically. No database migration.
+
 ## v115 — 16 December 2026
 
 Calendar and evening review use the same calendar-window snapshot and filters. Review filters that snapshot to its chosen day instead of regenerating AMC proposals for a one-day window. AMC requirements without a valid proposed date/time remain on AMC Schedule rather than becoming fallback due-date calendar cards. No database migration.
