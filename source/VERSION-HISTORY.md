@@ -1,3 +1,7 @@
+## v112 — 16 December 2026
+
+Restore Quick work for me in the desktop Daily allocations layout and add a My dashboard shortcut. Existing self-work, update-status and active-profile permission checks apply; assigning work to other people is not required. No database migration.
+
 ## v111 — 16 December 2026
 
 Employee calendar defaults to today in Qatar time. Evening review applies the review date, project, employee and name search, with enabled filter controls and visible-selection push. Daily team image retains the full-team view. No database migration.
