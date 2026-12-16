@@ -1,9 +1,9 @@
 {
-  "version": "109.0.0",
-  "label": "v109",
-  "previous_application": "v108.0.0",
+  "version": "110.0.0",
+  "label": "v110",
+  "previous_application": "v109.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/26-Employee-Calendar-v100.sql (optional read-only reporting view; no mandatory migration)",
   "date": "2026-12-16",
-  "features": "Calendar employee availability and immediate replacement synchronization across tasks, daily allocations and schedules"
+  "features": "Calendar activity cards display instructions with line breaks, including saved daily bookings"
 }

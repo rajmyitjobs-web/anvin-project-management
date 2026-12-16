@@ -1,3 +1,7 @@
+## v110 — 16 December 2026
+
+Calendar activity cards show instructions directly, preserving line breaks and wrapping long text. General activities already displaying their instructions avoid duplicate text. Saved daily booking cards receive their own saved instructions. No database migration.
+
 ## v109 — 16 December 2026
 
 Calendar review shows availability for active employees at the chosen date/time, including booking and leave conflicts. Saving an employee replacement immediately updates existing linked tasks, allocations, AMC visit roster and calendar bookings with stable IDs. AMC replacements can use available active staff beyond contract defaults; shared colleagues retain their IDs, contract defaults stay intact and actuals remain protected. Draft plans still require explicit daily-work push. No database migration.
