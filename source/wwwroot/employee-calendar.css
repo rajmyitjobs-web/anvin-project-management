@@ -66,3 +66,5 @@ body.ec-page-expanded #toast{z-index:1100}
 #employeeCalendarForm [data-availability="busy"]{border-color:#c65b53}
 #employeeCalendarForm [data-availability="busy"] .ec-availability{color:#a32520}
 #ecAvailabilityStatus{margin:8px 0;line-height:1.5}
+
+.ec-instructions{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;margin:6px 0;font-size:12px}
