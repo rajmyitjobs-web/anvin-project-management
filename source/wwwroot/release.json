@@ -1,9 +1,9 @@
 {
-  "version": "113.0.0",
-  "label": "v113",
-  "previous_application": "v112.0.0",
+  "version": "114.0.0",
+  "label": "v114",
+  "previous_application": "v113.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/26-Employee-Calendar-v100.sql (optional read-only reporting view; no mandatory migration)",
   "date": "2026-12-16",
-  "features": "Keep desktop Quick work visible and explain missing self-work/status permissions or employee profile"
+  "features": "AMC allocation-status filter: All, Allocated, Not allocated and Cancelled, combined with date/project/employee filters"
 }

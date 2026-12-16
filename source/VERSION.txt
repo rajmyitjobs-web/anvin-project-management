@@ -1,5 +1,5 @@
-My Project Management v113
-Application version: 113.0.0
-Installed base: v112.0.0
+My Project Management v114
+Application version: 114.0.0
+Installed base: v113.0.0
 Prepared: 16 December 2026 (Qatar)
-Visible Quick work entry with explicit access feedback. No database migration.
+AMC allocation-status filters. No database migration.
