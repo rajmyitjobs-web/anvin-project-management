@@ -1,0 +1,13 @@
+v109 Calendar employee replacement
+Employee calendar > open pending activity > Allocated employees.
+Availability loads for the selected date and start/finish times.
+Unavailable employees show booking/leave conflicts and cannot be newly selected.
+Uncheck the old employee, check an available replacement, then Save calendar plan.
+Linked work updates immediately with the same allocation IDs; no separate push is needed for an existing allocation replacement.
+Unchanged shared colleagues retain their IDs. New drafts still use the established explicit push workflow.
+Active employees beyond the default AMC contract roster can cover this visit; only the visit roster changes.
+AMC Schedule keeps saved replacement employees selectable for later review.
+Saved inactive activity selection is retained when replacing employees.
+Lookup failure retains edits, blocks save, and offers Refresh availability.
+Save rechecks revision, employee availability and permissions; recorded actuals/billing remain protected.
+No database migration. Deployment uses the GitHub Azure pilot workflow.

@@ -1,5 +1,5 @@
-My Project Management v108
-Application version: 108.0.0
-Installed base: v107.0.0
-Prepared: 15 December 2026 (Qatar)
-Automatic AMC rollover during long annual leave within the same contract. No database migration.
+My Project Management v109
+Application version: 109.0.0
+Installed base: v108.0.0
+Prepared: 16 December 2026 (Qatar)
+Calendar availability and immediate linked employee replacement. No database migration.
