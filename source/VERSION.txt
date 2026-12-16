@@ -1,5 +1,5 @@
-My Project Management v115
-Application version: 115.0.0
-Installed base: v114.0.0
+My Project Management v116
+Application version: 116.0.0
+Installed base: v115.0.0
 Prepared: 16 December 2026 (Qatar)
-Consistent calendar/review activity counts. No database migration.
+Timed Quick work sessions and direct self-work menu. No database migration.

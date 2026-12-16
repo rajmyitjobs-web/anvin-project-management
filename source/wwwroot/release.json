@@ -1,9 +1,9 @@
 {
-  "version": "115.0.0",
-  "label": "v115",
-  "previous_application": "v114.0.0",
+  "version": "116.0.0",
+  "label": "v116",
+  "previous_application": "v115.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/26-Employee-Calendar-v100.sql (optional read-only reporting view; no mandatory migration)",
   "date": "2026-12-16",
-  "features": "Calendar and review share the same date-window proposal data; AMC requirements without a timed proposal stay out of calendar cards"
+  "features": "Timed Quick work supports separate travel/repeated-activity sessions; direct Daily Work menu entry and consistent mobile discovery"
 }
