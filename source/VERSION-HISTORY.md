@@ -1,3 +1,7 @@
+## v113 — 16 December 2026
+
+Keep Quick work for me visible on desktop dashboards and Daily allocations. Authorized users open the existing self-work form; accounts missing self-work permission, status-update permission or an active employee profile receive specific access guidance instead of a silently hidden button. No permissions are granted automatically. No database migration.
+
 ## v112 — 16 December 2026
 
 Restore Quick work for me in the desktop Daily allocations layout and add a My dashboard shortcut. Existing self-work, update-status and active-profile permission checks apply; assigning work to other people is not required. No database migration.

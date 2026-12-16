@@ -1,5 +1,5 @@
-My Project Management v112
-Application version: 112.0.0
-Installed base: v111.0.0
+My Project Management v113
+Application version: 113.0.0
+Installed base: v112.0.0
 Prepared: 16 December 2026 (Qatar)
-Quick work self-allocation entry restored on desktop daily allocations and dashboard. No database migration.
+Visible Quick work entry with explicit access feedback. No database migration.
