@@ -1,3 +1,7 @@
+## v115 — 16 December 2026
+
+Calendar and evening review use the same calendar-window snapshot and filters. Review filters that snapshot to its chosen day instead of regenerating AMC proposals for a one-day window. AMC requirements without a valid proposed date/time remain on AMC Schedule rather than becoming fallback due-date calendar cards. No database migration.
+
 ## v114 — 16 December 2026
 
 AMC Schedule adds Allocation status: All, Allocated, Not allocated and Cancelled. Status combines with project/date/employee filters, applies before the server row limit and client pagination, resets pagination and is preserved by Back navigation. Not allocated shows proposals; cancelled visits remain separate. No database migration.

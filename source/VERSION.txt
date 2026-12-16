@@ -1,5 +1,5 @@
-My Project Management v114
-Application version: 114.0.0
-Installed base: v113.0.0
+My Project Management v115
+Application version: 115.0.0
+Installed base: v114.0.0
 Prepared: 16 December 2026 (Qatar)
-AMC allocation-status filters. No database migration.
+Consistent calendar/review activity counts. No database migration.
