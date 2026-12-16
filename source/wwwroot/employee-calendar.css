@@ -58,3 +58,11 @@ body.ec-page-expanded #toast{z-index:1100}
 .employee-calendar [draggable="true"]{cursor:grab}.employee-calendar [draggable="true"]:active{cursor:grabbing}
 
 .employee-calendar .ec-leave-cell{background:#f4e8fa}.employee-calendar .ec-leave{display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding:16px;color:#642b77}.employee-calendar .ec-leave strong{font-size:16px}.employee-calendar .ec-leave-add{display:block;margin-top:8px}
+
+/* Availability remains readable in employee selection on desktop and mobile. */
+#employeeCalendarForm [data-ec-staff-name]{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 8px;align-items:start;max-width:360px;white-space:normal}
+#employeeCalendarForm [data-ec-staff-name] input{grid-column:1;grid-row:1 / span 2;margin-top:3px}
+#employeeCalendarForm .ec-availability{grid-column:2;display:block;font-size:11px;line-height:1.4;overflow-wrap:anywhere}
+#employeeCalendarForm [data-availability="busy"]{border-color:#c65b53}
+#employeeCalendarForm [data-availability="busy"] .ec-availability{color:#a32520}
+#ecAvailabilityStatus{margin:8px 0;line-height:1.5}

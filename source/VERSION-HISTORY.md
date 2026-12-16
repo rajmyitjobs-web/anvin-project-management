@@ -1,3 +1,7 @@
+## v109 — 16 December 2026
+
+Calendar review shows availability for active employees at the chosen date/time, including booking and leave conflicts. Saving an employee replacement immediately updates existing linked tasks, allocations, AMC visit roster and calendar bookings with stable IDs. AMC replacements can use available active staff beyond contract defaults; shared colleagues retain their IDs, contract defaults stay intact and actuals remain protected. Draft plans still require explicit daily-work push. No database migration.
+
 ## v108 — 15 December 2026
 
 Fix annual-leave AMC automatic adjustment when leave spans multiple cycles. Leave-driven moves and secondary cover can use later available dates within the same contract, retaining original obligations and stable allocation IDs. Manager preview remains required; recorded work, contract end, availability and normal adjacent-cycle credit controls remain protected. No database migration.
