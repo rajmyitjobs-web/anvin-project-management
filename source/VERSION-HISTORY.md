@@ -1,3 +1,7 @@
+## v114 — 16 December 2026
+
+AMC Schedule adds Allocation status: All, Allocated, Not allocated and Cancelled. Status combines with project/date/employee filters, applies before the server row limit and client pagination, resets pagination and is preserved by Back navigation. Not allocated shows proposals; cancelled visits remain separate. No database migration.
+
 ## v113 — 16 December 2026
 
 Keep Quick work for me visible on desktop dashboards and Daily allocations. Authorized users open the existing self-work form; accounts missing self-work permission, status-update permission or an active employee profile receive specific access guidance instead of a silently hidden button. No permissions are granted automatically. No database migration.
