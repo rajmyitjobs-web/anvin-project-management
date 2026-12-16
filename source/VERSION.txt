@@ -1,5 +1,5 @@
-My Project Management v110
-Application version: 110.0.0
-Installed base: v109.0.0
+My Project Management v111
+Application version: 111.0.0
+Installed base: v110.0.0
 Prepared: 16 December 2026 (Qatar)
-Instructions shown in calendar activity cards. No database migration.
+Calendar starts today; evening review filters enabled. No database migration.

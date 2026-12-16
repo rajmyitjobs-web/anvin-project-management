@@ -1,9 +1,9 @@
 {
-  "version": "110.0.0",
-  "label": "v110",
-  "previous_application": "v109.0.0",
+  "version": "111.0.0",
+  "label": "v111",
+  "previous_application": "v110.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/26-Employee-Calendar-v100.sql (optional read-only reporting view; no mandatory migration)",
   "date": "2026-12-16",
-  "features": "Calendar activity cards display instructions with line breaks, including saved daily bookings"
+  "features": "Calendar defaults to today; evening review supports project, employee, review-date and employee-name filters"
 }
