@@ -1,3 +1,7 @@
+## v111 — 16 December 2026
+
+Employee calendar defaults to today in Qatar time. Evening review applies the review date, project, employee and name search, with enabled filter controls and visible-selection push. Daily team image retains the full-team view. No database migration.
+
 ## v110 — 16 December 2026
 
 Calendar activity cards show instructions directly, preserving line breaks and wrapping long text. General activities already displaying their instructions avoid duplicate text. Saved daily booking cards receive their own saved instructions. No database migration.
