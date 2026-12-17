@@ -1,3 +1,7 @@
+## v120 — 17 December 2026
+
+Add Masters & Setup > Industry master with unique codes/names, status and customer reference counts. Customer master includes an optional searchable industry selector and industry column. Inactive industries retain existing customer links and cannot be newly assigned; industries are deactivated rather than deleted. Customer import templates include an optional Industry column and active industry reference sheet, while existing templates remain valid. Maintenance uses Customer master permission, server-side catalog/assignment validation and existing revision-checked saves. Catalogs live in existing workspace settings; tags use stable industry IDs in customer JSON. Older customer/settings saves preserve omitted tags/catalogs. No mandatory backfill or database migration.
+
 ## v119 — 17 December 2026
 
 Daily timesheets shows Activity code and Activity name in separate grid columns, matching the existing Excel export. Recorded hours, activity mapping and export data remain unchanged. No database migration.
