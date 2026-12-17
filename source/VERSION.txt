@@ -1,5 +1,5 @@
-My Project Management v124
-Application version: 124.0.0
-Installed base: v123.0.0
+My Project Management v125
+Application version: 125.0.0
+Installed base: v124.0.0
 Prepared: 17 December 2026 (Qatar)
-Project-first allocated work with visible instructions and activity. No database migration.
+Project-first My tasks list/cards with visible instructions and activity. No database migration.
