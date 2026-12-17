@@ -1,3 +1,7 @@
+## v119 — 17 December 2026
+
+Daily timesheets shows Activity code and Activity name in separate grid columns, matching the existing Excel export. Recorded hours, activity mapping and export data remain unchanged. No database migration.
+
 ## v118 — 17 December 2026
 
 Workspace owners can link their own active employee profile from Quick work access, preserving administrator privileges. Existing explicit account links are respected; an exact unique company-email match can also resolve the owner profile. Duplicate, missing and inactive matches fail closed. Client/server identity now agrees for Quick work, actual updates and timesheets. Linking is authenticated, owner-only, revision checked, transactional and audited; it stores an owner-specific link in existing workspace settings, allowing a separate employee login to coexist. Project Manager employee logins retain normal self-work permissions. No database migration or automatic permission grants.

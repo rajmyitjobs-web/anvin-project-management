@@ -1,5 +1,5 @@
-My Project Management v118
-Application version: 118.0.0
-Installed base: v117.0.0
+My Project Management v119
+Application version: 119.0.0
+Installed base: v118.0.0
 Prepared: 17 December 2026 (Qatar)
-Owner employee linking for personal assigned work and Quick work. No database migration.
+Separate activity code and activity name in the Daily timesheets grid. No database migration.
