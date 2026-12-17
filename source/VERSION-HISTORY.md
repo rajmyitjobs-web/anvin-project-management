@@ -1,3 +1,7 @@
+## v125 — 17 December 2026
+
+My tasks list and cards show project name first, instructions second and activity third, matching allocated work. Instructions use visible allocations within employee/date filters, deduplicate repeated text, retain line breaks and escape HTML. Task-level instructions provide the legacy fallback. Project detail tables retain their existing layout. No data or database changes.
+
 ## v124 — 17 December 2026
 
 Allocated work rows show project name first, instructions second and activity third. Instructions are visible without expanding Details and preserve line breaks; company/module and dates remain below the activity. The same layout applies to other pending work and responsive screens. Allocation actions, filters, sorting and pagination remain unchanged. No data or database changes.
