@@ -1,9 +1,9 @@
 {
-  "version": "120.0.0",
-  "label": "v120",
-  "previous_application": "v119.0.0",
+  "version": "121.0.0",
+  "label": "v121",
+  "previous_application": "v120.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/26-Employee-Calendar-v100.sql (optional read-only reporting view; no mandatory migration)",
   "date": "2026-12-17",
-  "features": "Industry master with customer industry tags, searchable selection and optional industry mapping in customer imports"
+  "features": "Project industry loads read-only from Customer master on create/edit, customer changes and imports"
 }
