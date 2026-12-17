@@ -1,5 +1,5 @@
-My Project Management v117
-Application version: 117.0.0
-Installed base: v116.0.0
+My Project Management v118
+Application version: 118.0.0
+Installed base: v117.0.0
 Prepared: 17 December 2026 (Qatar)
-H.MM hours.minutes display, input and report exports. Existing decimal-hour records retained. No database migration.
+Owner employee linking for personal assigned work and Quick work. No database migration.
