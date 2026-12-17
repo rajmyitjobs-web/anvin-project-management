@@ -1,9 +1,9 @@
 {
-  "version": "117.0.0",
-  "label": "v117",
-  "previous_application": "v116.0.0",
+  "version": "118.0.0",
+  "label": "v118",
+  "previous_application": "v117.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/26-Employee-Calendar-v100.sql (optional read-only reporting view; no mandatory migration)",
   "date": "2026-12-17",
-  "features": "H.MM hours.minutes inputs, grids, dashboards and report exports; legacy decimal-hour compatibility and whole-minute totals"
+  "features": "Project Manager and workspace-owner employee identity for Quick work and personal actuals; owner-only profile linking"
 }

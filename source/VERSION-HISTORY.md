@@ -1,3 +1,7 @@
+## v118 — 17 December 2026
+
+Workspace owners can link their own active employee profile from Quick work access, preserving administrator privileges. Existing explicit account links are respected; an exact unique company-email match can also resolve the owner profile. Duplicate, missing and inactive matches fail closed. Client/server identity now agrees for Quick work, actual updates and timesheets. Linking is authenticated, owner-only, revision checked, transactional and audited; it stores an owner-specific link in existing workspace settings, allowing a separate employee login to coexist. Project Manager employee logins retain normal self-work permissions. No database migration or automatic permission grants.
+
 ## v117 — 17 December 2026
 
 Show durations as H.MM (hours.minutes): 0.30 = 30 minutes, 1.30 = 90 minutes. Daily allocation, actual updates, follow-up and AMC contract/credit inputs parse minutes strictly; time-derived fields, desktop/mobile calendars, grids, dashboards, PSR, reports and timesheet exports use the same formatter. ERP Excel hour cells are text with H.MM headings so trailing minutes are retained. Totals use recorded whole minutes, including legacy 0.33-hour entries. Existing stored/API decimal hours remain compatible and are converted when read; no destructive rewrite or database migration. Day/session budgets and legacy upload-template schemas keep their units.
