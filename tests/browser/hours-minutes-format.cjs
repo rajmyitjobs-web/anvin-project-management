@@ -18,5 +18,7 @@ assert.equal(run("formatHours(actualHours({actualHours:0.5}))"),'0.30');
 assert.equal(run("formatHours(plannedHours({plannedHours:1.5}))"),'1.30');
 run(`let durationBox=document.createElement('div');durationBox.innerHTML=hoursInput('duration',.5);document.body.append(durationBox);`);let input=$('[name="duration"]');assert.equal(input.value,'0.30');input.value='0.60';assert(!input.checkValidity());input.value='1.30';assert(input.checkValidity());
 let xml=Buffer.from(run("excelWorkbook([{name:'ERP',rows:[['Hours'],[1.5],[.5]]}])")).toString('utf8');assert(xml.includes('Hours (H.MM)'));assert(xml.includes('1.30'));assert(xml.includes('0.30'));assert(xml.includes('t="inlineStr"'));
+run(`let durationModel={p:{code:'TEST',name:'Duration',companyWiseProjectTrackingRequired:false},planned:1.5,actual:.5,client:.5,internal:0,nonbillable:0,unclassified:0,tasks:[],rows:[]};`);
+assert.equal(run("monitoringSheets(durationModel)[0].rows[4][0]"),'1.30');assert.equal(run("monitoringSheets(durationModel)[0].rows[4][1]"),'0.30');
 console.log('PASS H.MM: old decimals preserved, strict minutes input, carry totals, 20-minute legacy rounding, timesheet reconciliation and Excel text preservation.');
 }catch(e){console.error(e);process.exitCode=1;}finally{dom.window.close();}},50);
