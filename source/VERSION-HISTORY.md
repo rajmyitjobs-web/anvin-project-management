@@ -1,3 +1,7 @@
+## v124 — 17 December 2026
+
+Allocated work rows show project name first, instructions second and activity third. Instructions are visible without expanding Details and preserve line breaks; company/module and dates remain below the activity. The same layout applies to other pending work and responsive screens. Allocation actions, filters, sorting and pagination remain unchanged. No data or database changes.
+
 ## v123 — 17 December 2026
 
 Calendar weekend headers and cells show red. New or moved calendar plans, AMC visits, daily allocations and meetings cannot reserve Fridays or second/fourth Saturdays. Weekend cells omit Plan activity and reject drops; date forms explain the rule. First/third/fifth Saturdays remain working days. Existing records, actual updates, leave marking and cancellation remain available. Baseline date ranges are preserved; actual allocation must use a working day. No database migration or automatic weekend backfill.
