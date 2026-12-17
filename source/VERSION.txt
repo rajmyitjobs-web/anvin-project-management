@@ -1,5 +1,5 @@
-My Project Management v120
-Application version: 120.0.0
-Installed base: v119.0.0
+My Project Management v121
+Application version: 121.0.0
+Installed base: v120.0.0
 Prepared: 17 December 2026 (Qatar)
-Industry master and customer industry tagging, with optional import mapping. No database migration.
+Project industry inherits the Customer master industry tag. No database migration.

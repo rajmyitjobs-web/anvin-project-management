@@ -1,0 +1,11 @@
+using MyProjectManagement;
+using System.Text.Json.Nodes;
+public static class ProjectIndustryTests {
+ static void Check(bool ok,string message){if(!ok)throw new Exception(message);}
+ public static void Run(){var s=EmployeeLeaveTests.Setup();s.Settings["industryMaster"]=new JsonArray(new JsonObject{["id"]="trading",["code"]="TRD",["name"]="Trading",["active"]=true},new JsonObject{["id"]="services",["code"]="SRV",["name"]="Services",["active"]=false});s.Settings["customers"]=new JsonArray(new JsonObject{["id"]="trade-customer",["code"]="TC",["name"]="Trade customer",["industryId"]="trading",["active"]=true},new JsonObject{["id"]="service-customer",["code"]="SC",["name"]="Service customer",["industryId"]="services",["active"]=true},new JsonObject{["id"]="untagged",["code"]="UC",["name"]="Untagged",["active"]=true});
+ var row=new JsonObject{["customerId"]="trade-customer",["industry"]="Manual override"};IndustryMaster.Project(s,row,null);Check(J.S(row,"industry")=="Trading"&&J.S(row,"industryId")=="trading","Project industry comes from customer tag, overriding manual input");var old=J.Clone(row);row["customerId"]="service-customer";IndustryMaster.Project(s,row,old);Check(J.S(row,"industry")=="Services"&&J.S(row,"industryId")=="services","Changing customer loads its industry, including retained inactive industry tags");old=J.Clone(row);row["customerId"]="untagged";IndustryMaster.Project(s,row,old);Check(J.S(row,"industry")==""&&J.S(row,"industryId")=="","Changing to untagged customer clears prior industry");
+ old=new JsonObject{["customerId"]="untagged",["industry"]="Historical industry"};row=J.Clone(old);row["industry"]="Override";IndustryMaster.Project(s,row,old);Check(J.S(row,"industry")=="Historical industry","Legacy industry preserved when same customer is untagged");row=new JsonObject{["customerId"]="untagged",["industry"]="Manual"};IndustryMaster.Project(s,row,null);Check(J.S(row,"industry")=="","New untagged projects have no independent industry");
+ s.Settings["industryMaster"]![0]!["name"]=new string('A',100);Check(IndustryMaster.CustomerName(s,"trade-customer").Length==100,"Full industry master names remain available without legacy 70-character truncation");
+ Console.WriteLine("PASS project industry: customer-derived name/ID, override prevention, changed/untagged customers, inactive tags and legacy preservation.");
+ }
+}

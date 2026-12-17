@@ -1,3 +1,7 @@
+## v121 — 17 December 2026
+
+Project Master industry loads from the selected Customer master industry tag and is read-only. Changing customers updates the field immediately; clearing or selecting an untagged customer clears the prior customer’s industry. Project details/search use the current customer industry. Server-side project saves and imports derive the industry name and ID from the customer, including retained inactive tags and 100-character names, so manual input cannot override the source. Existing legacy text is retained only for an existing project whose unchanged customer remains untagged. No background rewrite or database migration.
+
 ## v120 — 17 December 2026
 
 Add Masters & Setup > Industry master with unique codes/names, status and customer reference counts. Customer master includes an optional searchable industry selector and industry column. Inactive industries retain existing customer links and cannot be newly assigned; industries are deactivated rather than deleted. Customer import templates include an optional Industry column and active industry reference sheet, while existing templates remain valid. Maintenance uses Customer master permission, server-side catalog/assignment validation and existing revision-checked saves. Catalogs live in existing workspace settings; tags use stable industry IDs in customer JSON. Older customer/settings saves preserve omitted tags/catalogs. No mandatory backfill or database migration.
