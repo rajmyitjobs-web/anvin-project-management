@@ -6,6 +6,13 @@ namespace MyProjectManagement;
 public static class WorkingCalendar {
  public const string Field="publicHolidays";
  public static bool Weekend(DateOnly day)=>day.DayOfWeek==DayOfWeek.Friday||day.DayOfWeek==DayOfWeek.Saturday&&((day.Day-1)/7+1 is 2 or 4);
+ public static void ScheduleDate(string date){if(date!="")J.Require(!Weekend(J.Day(date)),date+" is a weekend. Scheduling is closed on Fridays and the second/fourth Saturdays. Choose a working day",400);}
+ public static void ScheduleSpan(string date,int start,int end){ScheduleDate(date);if(date!=""&&end>start)for(int offset=1;offset<=(end-1)/1440;offset++)ScheduleDate(Amc.Date(J.Day(date).AddDays(offset)));}
+ public static void Task(JsonObject row,JsonObject? old){
+  var previous=J.A(old,"allocations").ToDictionary(a=>J.S(a,"id"));
+  foreach(var a in J.A(row,"allocations")){previous.TryGetValue(J.S(a,"id"),out var prior);if(!J.B(a,"completionOnly")&&(prior is null||new[]{"date","assignee","plannedHours","plannedStartTime","plannedEndTime","plannedBreakMinutes"}.Any(k=>!JsonNode.DeepEquals(a[k],prior[k]))))ScheduleDate(J.S(a,"date"));if(J.S(a,"nextSessionDate")!=J.S(prior,"nextSessionDate"))ScheduleDate(J.S(a,"nextSessionDate"));}
+  if(J.S(row,"nextSessionDate")!=J.S(old,"nextSessionDate"))ScheduleDate(J.S(row,"nextSessionDate"));
+ }
  public static JsonObject? Holiday(JsonObject settings,DateOnly day)=>J.A(settings,Field).FirstOrDefault(h=>J.B(h,"active",true)&&J.S(h,"date")==Amc.Date(day));
  public static bool Working(JsonObject settings,DateOnly day)=>!Weekend(day)&&Holiday(settings,day) is null;
  public static bool CanManage(Policy p)=>p.Active&&p.Flag("viewAllProjects")&&p.Flag("assignTasks")&&p.Flag("rescheduleAllocations");
