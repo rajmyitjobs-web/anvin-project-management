@@ -1,9 +1,9 @@
 {
-  "version": "121.0.1",
-  "label": "v121.0.1",
-  "previous_application": "v121.0.0",
+  "version": "122.0.0",
+  "label": "v122",
+  "previous_application": "v121.0.1",
   "required_database_patch": "v35",
   "optional_database_migration": "database/26-Employee-Calendar-v100.sql (optional read-only reporting view; no mandatory migration)",
   "date": "2026-12-17",
-  "features": "Project industry loads read-only from Customer master on create/edit, customer changes and imports"
+  "features": "Company weekends on Fridays and second/fourth Saturdays; public holiday marking with previewed automatic pending-work moves"
 }

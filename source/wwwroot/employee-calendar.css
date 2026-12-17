@@ -68,3 +68,5 @@ body.ec-page-expanded #toast{z-index:1100}
 #ecAvailabilityStatus{margin:8px 0;line-height:1.5}
 
 .ec-instructions{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;margin:6px 0;font-size:12px}
+
+.ec-matrix th.ec-nonworking,.ec-matrix td.ec-nonworking{background:#f0f3f8}.ec-nonworking-label{display:block;color:#415270;font-size:11px;font-weight:600;margin:5px 0;white-space:normal}
