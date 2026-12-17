@@ -1,3 +1,11 @@
+## v122 — 17 December 2026
+
+Company weekends are every Friday and the second/fourth Saturdays of each month. First/third/fifth Saturdays are working days. Employee calendar headers/cells and team images identify weekends and public holidays. AMC suggestions and leave-driven date searches skip these days. New implementation templates default to Company calendar; existing custom working weeks and baselines remain unchanged.
+
+Add Working calendar under Masters & Setup and Public holidays from Employee calendar. Managers with all-project visibility, allocation and rescheduling rights can mark 1–31 holiday dates, review pending-work moves and confirm an atomic save. Shared visits move together to the next mutually available working day; tasks/calendar allocations retain their IDs, employees, activities, times and instructions. Other leave, public holidays and booked slots are skipped. Recorded/shared recorded work and historical meetings remain unchanged. AMC visits may move across cycles within their contract while preserving the original visit obligation; contract bounds remain enforced. Generic meeting/follow-up dates are synchronized. Deactivation does not restore old schedule dates.
+
+Holiday changes use existing settings JSON, authenticated CSRF-protected endpoints, revision checks, reviewed-plan fingerprints and audit records. No database migration or silent weekend backfill.
+
 ## v121.0.1 — 17 December 2026
 
 Set project industry field attributes through the DOM so existing field values are preserved exactly while making the field read-only. Add a regression check for legacy industry names containing the word required. No data or schema changes.
