@@ -1,9 +1,9 @@
 {
-  "version": "122.0.0",
-  "label": "v122",
-  "previous_application": "v121.0.1",
+  "version": "123.0.0",
+  "label": "v123",
+  "previous_application": "v122.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/26-Employee-Calendar-v100.sql (optional read-only reporting view; no mandatory migration)",
   "date": "2026-12-17",
-  "features": "Company weekends on Fridays and second/fourth Saturdays; public holiday marking with previewed automatic pending-work moves"
+  "features": "Red weekend calendar cells and server-enforced scheduling closure on Fridays and second/fourth Saturdays; existing work and actuals retained"
 }

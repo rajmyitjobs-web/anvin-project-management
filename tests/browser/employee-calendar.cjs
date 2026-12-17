@@ -26,8 +26,13 @@ assert.equal(w.document.querySelectorAll('.ec-matrix tbody tr').length,3);assert
 assert.equal($('.ec-item .ec-item-head b').textContent,run('p100.name'));
 assert($('.ec-item[draggable="true"]'));
 let noMutationCalls=run("calls100.filter(c=>c.path!=='employee-calendar/availability').length");
+let weekendDate=run('(()=>{let d=day100;while(!employeeCalendarDayInfo(d).weekend)d=amcDayAdd(d,1);return d;})()');
 w.document.querySelector('[data-ec-employee="'+run('members100[0].id')+'"] [draggable="true"]').dispatchEvent(new w.Event('dragstart',{bubbles:true,cancelable:true}));
-let dropDate=run('amcDayAdd(day100,1)'),dropEmployee=run('members100[2].id');
+w.document.querySelector('[data-ec-date="'+weekendDate+'"][data-ec-employee="'+run('members100[2].id')+'"]').dispatchEvent(new w.Event('drop',{bubbles:true,cancelable:true}));
+assert(!$('#modal').open);assert.equal(run("calls100.filter(c=>c.path!=='employee-calendar/availability').length"),noMutationCalls);
+
+w.document.querySelector('[data-ec-employee="'+run('members100[0].id')+'"] [draggable="true"]').dispatchEvent(new w.Event('dragstart',{bubbles:true,cancelable:true}));
+let dropDate=run('(()=>{let d=amcDayAdd(day100,1);while(employeeCalendarDayInfo(d).weekend)d=amcDayAdd(d,1);return d;})()'),dropEmployee=run('members100[2].id');
 w.document.querySelector('[data-ec-date="'+dropDate+'"][data-ec-employee="'+dropEmployee+'"]').dispatchEvent(new w.Event('drop',{bubbles:true,cancelable:true}));
 assert($('#employeeCalendarForm'));assert.equal($('#employeeCalendarForm').elements.date.value,dropDate);assert(!$('#employeeCalendarForm [name="reason"]').required);
 assert($('#employeeCalendarForm [name="employees"][value="'+dropEmployee+'"]').checked);

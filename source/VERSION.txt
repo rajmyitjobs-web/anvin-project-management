@@ -1,5 +1,5 @@
-My Project Management v122
-Application version: 122.0.0
-Installed base: v121.0.1
+My Project Management v123
+Application version: 123.0.0
+Installed base: v122.0.0
 Prepared: 17 December 2026 (Qatar)
-Company working calendar and public holiday scheduling. No database migration.
+Red weekends and blocked weekend scheduling. No database migration.

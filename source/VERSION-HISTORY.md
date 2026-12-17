@@ -1,3 +1,7 @@
+## v123 — 17 December 2026
+
+Calendar weekend headers and cells show red. New or moved calendar plans, AMC visits, daily allocations and meetings cannot reserve Fridays or second/fourth Saturdays. Weekend cells omit Plan activity and reject drops; date forms explain the rule. First/third/fifth Saturdays remain working days. Existing records, actual updates, leave marking and cancellation remain available. Baseline date ranges are preserved; actual allocation must use a working day. No database migration or automatic weekend backfill.
+
 ## v122 — 17 December 2026
 
 Company weekends are every Friday and the second/fourth Saturdays of each month. First/third/fifth Saturdays are working days. Employee calendar headers/cells and team images identify weekends and public holidays. AMC suggestions and leave-driven date searches skip these days. New implementation templates default to Company calendar; existing custom working weeks and baselines remain unchanged.

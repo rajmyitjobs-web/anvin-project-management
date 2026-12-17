@@ -5,7 +5,7 @@ public static class EmployeeCalendarTests {
  static ApiError Deny(Action a){try{a();}catch(ApiError e){return e;}throw new Exception("Expected calendar denial");}
  static AppUser Owner(Snapshot s)=>new(s.Owner,s.Id,"owner@test.invalid","",true,null,false,false,0,null,"");
  static AppUser Worker(Snapshot s,string id)=>new(Guid.NewGuid(),s.Id,id+"@test.invalid","",false,id,false,false,0,null,"");
- static string Day(int n)=>Amc.Date(J.Today.AddDays(n));
+ static string Day(int n){var day=J.Today;for(int i=0;i<Math.Abs(n);i++){do{day=day.AddDays(n<0?-1:1);}while(WorkingCalendar.Weekend(day));}return Amc.Date(day);}
  static JsonObject Query()=>new(){["from"]=Day(1),["to"]=Day(20)};
  static JsonObject Entry(Snapshot s,string source)=>J.A(EmployeeCalendar.Report(s,new Policy(s,Owner(s)),Query()),"entries").First(e=>J.S(e,"source")==source);
  static JsonObject Mutate(Snapshot s,JsonObject b){b["expectedRevision"]=s.Revision;b["from"]=Day(1);b["to"]=Day(20);return EmployeeCalendar.Change(s,Owner(s),b);}
