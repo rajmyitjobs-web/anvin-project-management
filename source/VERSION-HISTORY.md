@@ -1,3 +1,7 @@
+## v121.0.1 — 17 December 2026
+
+Set project industry field attributes through the DOM so existing field values are preserved exactly while making the field read-only. Add a regression check for legacy industry names containing the word required. No data or schema changes.
+
 ## v121 — 17 December 2026
 
 Project Master industry loads from the selected Customer master industry tag and is read-only. Changing customers updates the field immediately; clearing or selecting an untagged customer clears the prior customer’s industry. Project details/search use the current customer industry. Server-side project saves and imports derive the industry name and ID from the customer, including retained inactive tags and 100-character names, so manual input cannot override the source. Existing legacy text is retained only for an existing project whose unchanged customer remains untagged. No background rewrite or database migration.
