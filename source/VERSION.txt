@@ -1,5 +1,5 @@
-My Project Management v116
-Application version: 116.0.0
-Installed base: v115.0.0
-Prepared: 16 December 2026 (Qatar)
-Timed Quick work sessions and direct self-work menu. No database migration.
+My Project Management v117
+Application version: 117.0.0
+Installed base: v116.0.0
+Prepared: 17 December 2026 (Qatar)
+H.MM hours.minutes display, input and report exports. Existing decimal-hour records retained. No database migration.

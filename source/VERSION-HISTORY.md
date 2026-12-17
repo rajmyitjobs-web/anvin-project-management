@@ -1,3 +1,7 @@
+## v117 — 17 December 2026
+
+Show durations as H.MM (hours.minutes): 0.30 = 30 minutes, 1.30 = 90 minutes. Daily allocation, actual updates, follow-up and AMC contract/credit inputs parse minutes strictly; time-derived fields, desktop/mobile calendars, grids, dashboards, PSR, reports and timesheet exports use the same formatter. ERP Excel hour cells are text with H.MM headings so trailing minutes are retained. Totals use recorded whole minutes, including legacy 0.33-hour entries. Existing stored/API decimal hours remain compatible and are converted when read; no destructive rewrite or database migration. Day/session budgets and legacy upload-template schemas keep their units.
+
 ## v116 — 16 December 2026
 
 Quick work requires start/finish times and derives hours, so travel and repeated activities on the same project/day reserve only their selected slot. Completed work retains actual start/finish times. Real overlaps remain blocked. Add Daily Work > Quick work for me for Lead/Consultant discovery and show the mobile entry with existing access feedback. No role permissions are granted automatically. No database migration.
