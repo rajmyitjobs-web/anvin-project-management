@@ -1,3 +1,7 @@
+## v128 — 19 December 2026
+
+Enlarge login artwork to fill an 8:9 portrait frame with left-aligned cover positioning, removing the padded letterbox area around the uploaded design. The current illustration’s logos and caption remain in its left content area while the mostly empty right area is cropped by the display. Move the upload button into a separate footer below the image so it cannot cover the caption. Balance the page width/gap with the right-side sign-in card; retain the stacked mobile layout. Editor guidance explains portrait sizing and display cropping. No stored image changes, permissions changes or database migration.
+
 ## v127 — 19 December 2026
 
 Move Project Tracker and Delivery operations into the workspace block below the main sidebar logo area. Display the uploaded company logo above, using the current workspace’s shared logo. Preserve image proportions with a neutral background across themes; show a Company logo placeholder if none is uploaded. Tighten login-logo spacing and remove SQL Server from the Project Tracker sign-in label. Place the sign-in form on the right of a responsive layout, with a separate full team photo/login-picture area on the left (below the form on small screens). Rajesh can independently upload/replace/remove the picture through the same protected branding flow. Convert it to bounded JPEG, preserve the company logo and account binding, and display the full image without cropping. Existing login-logo upload and Rajesh-only permissions remain unchanged. No data or database changes.
