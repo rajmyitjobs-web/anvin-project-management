@@ -1,5 +1,5 @@
-Project Tracker v130
-Application version: 130.0.0
-Installed base: v129.0.0
+Project Tracker v131
+Application version: 131.0.0
+Installed base: v130.0.0
 Prepared: 19 December 2026 (Qatar)
-Unallocated plan warnings are advisory; confirmed allocations retain scheduling validation. No database migration.
+AMC visit-scoped concurrency for independent teams. No database migration.

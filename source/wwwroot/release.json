@@ -1,9 +1,9 @@
 {
-  "version": "130.0.0",
-  "label": "v130",
-  "previous_application": "v129.0.0",
+  "version": "131.0.0",
+  "label": "v131",
+  "previous_application": "v130.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/26-Employee-Calendar-v100.sql (optional read-only reporting view; no mandatory migration)",
   "date": "2026-12-19",
-  "features": "Unallocated project plans show advisory warnings when scheduling other activities; Save remains available and confirmed bookings retain overlap protection"
+  "features": "AMC visit-scoped concurrency permits independent project saves while protecting edited visits and rechecking current employee conflicts"
 }
