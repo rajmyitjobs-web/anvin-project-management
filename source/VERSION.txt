@@ -1,5 +1,5 @@
-Project Tracker v135
-Application version: 135.0.0
-Installed base: v134.0.0
+Project Tracker v135.0.1
+Application version: 135.0.1
+Installed base: v135.0.0
 Prepared: 19 December 2026 (Qatar)
 Central pushed-calendar synchronization. No database migration.

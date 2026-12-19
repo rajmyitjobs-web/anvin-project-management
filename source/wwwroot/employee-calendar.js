@@ -14,7 +14,7 @@ function employeeCalendarExpand(expanded){
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&employeeCalendarExpanded&&!document.querySelector('dialog[open]')){employeeCalendarExpand(false);e.preventDefault();}});
 function employeeCalendarKey(){let s=employeeCalendarState;return JSON.stringify(employeeCalendarRange());}
 function employeeCalendarManage(){return !!employeeCalendarState.report?.canManage||data.projects.some(p=>can('assignTasks',p.id));}
-function employeeCalendarStatus(e){return e.actualDateCorrected?e.actualStatus||'Actual work recorded':e.liveVersion?'Saved daily allocation':e.cancelled?'Cancelled':e.pushed&&e.allocationStatus&&e.allocationStatus!=='Planned'?e.allocationStatus:e.clientStatus==='green'?'Client confirmed':e.clientStatus==='yellow'?'Sent to client':'Planned';}
+function employeeCalendarStatus(e){return e.actualDateCorrected?e.actualStatus||'Actual work recorded':e.liveVersion&&!e.centralBooking?'Saved daily allocation':e.cancelled?'Cancelled':e.pushed&&e.allocationStatus&&e.allocationStatus!=='Planned'?e.allocationStatus:e.clientStatus==='green'?'Client confirmed':e.clientStatus==='yellow'?'Sent to client':'Planned';}
 function employeeCalendarPushState(e){return e.cancelled?'Cancelled — not allocated':e.externalConflict?'Changed outside calendar — reload daily record':e.pushed?(e.needsPush?'Changes awaiting push':'Pushed · already current'):'Not pushed';}
 function employeeCalendarRange(){let s=employeeCalendarState;return s.tab!=='share'?{from:s.from,to:s.to,projectId:s.project,employeeId:s.employee}:{from:s.date,to:s.date,projectId:'',employeeId:''};}
 async function employeeCalendarLoad(force=false){

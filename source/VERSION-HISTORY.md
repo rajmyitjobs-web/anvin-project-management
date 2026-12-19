@@ -1,3 +1,7 @@
+## v135.0.1 — 19 December 2026
+
+Show the current allocation status on split central-booking cards as well as single-booking cards.
+
 ## v135 — 19 December 2026
 
 All edits to pushed calendar entries immediately synchronize pending daily allocations through the existing locked, validated save operation. Public calendar reports use current linked allocations for both manager and employee, rather than differing legacy drafts. Independent changes to dates/times, instructions and activity status appear consistently; split bookings remain separate, partial cancellation keeps surviving colleagues, and authorized former employees can see cancelled bookings within their project scope. Unpushed plans remain unallocated; recorded work, cancellation history, access checks and actual-date corrections remain protected. No database migration.
