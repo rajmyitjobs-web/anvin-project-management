@@ -11,3 +11,6 @@ Initial authorization requires the unique existing Rajesh Viswanathan employee p
 For a server hosting several workspaces, set Branding__WorkspaceId to choose the login-page logo. With one workspace no extra setting is needed. A workspace-specific image URL is also supported.
 
 The sign-in identity fix prevents sample profiles such as Daniel George from appearing before authentication or after a failed session request. If an account is linked to an incorrect real employee profile, its login mapping still needs correction in account management.
+
+V127 LOGIN PICTURE
+The login form is on the right on desktop, with a separate picture area on the left. On small screens the picture moves below the form. Rajesh can choose Upload login picture, sign in, select a PNG/JPG/WebP up to 10 MB and save. Pictures are resized to JPEG up to 1 MB and displayed without cropping. Company logo and login picture are independent: changing/removing one keeps the other and the pinned login permission. The signed-in Company logo editor also has Company logo / Login picture tabs. No database migration.
