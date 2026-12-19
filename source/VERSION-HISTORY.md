@@ -1,3 +1,7 @@
+## v136 — 19 December 2026
+
+Unreviewed AMC contract visit proposals are shown only in AMC Schedule. They no longer appear in employee calendar, evening review or team images, and legacy unallocated AMC calendar drafts are hidden. Cached calendar pushes cannot allocate contract visit proposals: use AMC Schedule Review & allocate. Proposal reads create no work or time reservations. Explicit review rechecks current employee bookings, permitting other work first and rejecting confirmed overlaps in either direction. Existing allocated work, deliberate direct daily activities, cancellations and actuals remain intact. No database migration.
+
 ## v135.0.1 — 19 December 2026
 
 Show the current allocation status on split central-booking cards as well as single-booking cards.

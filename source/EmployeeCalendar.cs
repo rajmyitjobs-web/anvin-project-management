@@ -71,7 +71,7 @@ public static class EmployeeCalendar {
   string selected=J.S(body,"projectId"),employee=J.S(body,"employeeId");if(selected!="")J.Require(p.Project(selected) is not null&&p.ProjectScope(selected),"Project access denied");
   bool truncatedAmc=false;var entries=new Dictionary<string,JsonObject>();var covered=new HashSet<string>();bool manager=s.Records.Where(x=>x.Key.StartsWith("project:")).Any(x=>Edit(p,J.S(x.Value,"id")));
   foreach(var project in s.Records.Where(x=>x.Key.StartsWith("project:")&&(selected==""||J.S(x.Value,"id")==selected)).Select(x=>x.Value))foreach(var stored in J.A(project,Field)){
-   bool canEdit=Edit(p,J.S(project,"id"));var links=Linked(s,stored);
+   bool canEdit=Edit(p,J.S(project,"id"));var links=Linked(s,stored);if(J.S(stored,"source")=="amc"&&!J.A(stored,"links").Any())continue;
    bool ownCancellation=links.Count==0&&J.A(stored,"links").Any()&&People(stored).Contains(p.Actor)&&p.ProjectScope(J.S(project,"id"));if(!canEdit&&!ownCancellation&&!links.Any(x=>(p.Flag("viewAllProjects")||J.S(x.Row,"assignee")==p.Actor)&&p.Read("task",x.Task)))continue;
    var entry=Decorate(s,p,stored);if(!canEdit){entry["staff"]=ownCancellation?Staff([p.Actor]):Staff(links.Where(x=>J.S(x.Row,"assignee")==p.Actor).Select(x=>J.S(x.Row,"assignee")));var own=links.Where(x=>p.Flag("viewAllProjects")||J.S(x.Row,"assignee")==p.Actor).ToList();entry["links"]=Links(own);entry["bookings"]=new JsonArray(J.A(entry,"bookings").Where(x=>p.Flag("viewAllProjects")||J.S(x,"employee")==p.Actor).Select(x=>(JsonNode)x.DeepClone()).ToArray());if(own.Count>0)CopySchedule(entry,AllocationEntry(own[0].Task,own,J.S(entry,"sourceKey")));entry["needsPush"]=false;entry.Remove("history");entry.Remove("baseSignature");}
    entries[J.S(entry,"id")]=entry;foreach(var l in J.A(stored,"links"))covered.Add(J.S(l,"taskId")+":"+J.S(l,"allocationId"));
@@ -93,8 +93,8 @@ public static class EmployeeCalendar {
    }
   }
   if(p.Flag("viewAmcCompliance")&&manager){
-   var report=AmcSchedule.Report(s,p,new JsonObject{["from"]=Amc.Date(from),["to"]=Amc.Date(to),["projectId"]=selected!=""&&ActivityTypes.Id(p.Project(selected),"stageType")=="amc"?selected:""});
-   truncatedAmc=J.B(report,"truncated");foreach(var slot in J.A(report,"slots").Where(x=>(selected==""||J.S(x,"projectId")==selected)&&Edit(p,J.S(x,"projectId")))){
+   var report=AmcSchedule.Report(s,p,new JsonObject{["from"]=Amc.Date(from),["to"]=Amc.Date(to),["allocationStatus"]="cancelled",["projectId"]=selected!=""&&ActivityTypes.Id(p.Project(selected),"stageType")=="amc"?selected:""});
+   truncatedAmc=J.B(report,"truncated");foreach(var slot in J.A(report,"slots").Where(x=>(J.B(x,"saved")||J.B(x,"cancelled"))&&(selected==""||J.S(x,"projectId")==selected)&&Edit(p,J.S(x,"projectId")))){
     if(!J.B(slot,"saved")&&!J.B(slot,"cancelled")&&(J.S(slot,"date")==""||AmcSchedule.Minute(J.S(slot,"start"))<0||AmcSchedule.Minute(J.S(slot,"end"))<=AmcSchedule.Minute(J.S(slot,"start"))))continue;
     string source="amc:"+J.S(slot,"id"),id=Id(source);if(entries.ContainsKey(id))continue;var project=p.Project(J.S(slot,"projectId"));
     var e=new JsonObject{["id"]=id,["sourceKey"]=source,["source"]="amc",["projectId"]=J.S(slot,"projectId"),["companyId"]=PlanningCompany.Enabled(project)?"":J.S(J.A(project,"companies").FirstOrDefault(),"id"),["module"]="General",["activityId"]=J.S(project?["amc"],"activityId"),["activity"]="AMC visit",["contractId"]=J.S(slot,"contractId"),["cycleStart"]=J.S(slot,"cycleStart"),["visitIndex"]=J.N(slot,"visitIndex"),["date"]=J.S(slot,"date")==""?J.S(slot,"dueDate"):J.S(slot,"date"),["start"]=J.S(slot,"start")==""?"09:00":J.S(slot,"start"),["end"]=J.S(slot,"end"),["hours"]=J.N(slot,"hours"),["staff"]=slot["staff"]?.DeepClone()??new JsonArray(),["mode"]="Onsite",["charge"]="Client",["notes"]="",["clientStatus"]="white",["links"]=new JsonArray(),["cancelled"]=J.B(slot,"cancelled")};entries[id]=Decorate(s,p,e);
@@ -140,7 +140,7 @@ public static class EmployeeCalendar {
  }
  static string PushOne(Snapshot s,Policy p,JsonObject entry,string reason){
   J.Require(!J.B(entry,"cancelled"),"Cancelled allocations cannot be revived. Review and explicitly reallocate from the original schedule",409);
-  var links=Linked(s,entry);bool had=J.A(entry,"links").Any();if(had)J.Require(links.Count==J.A(entry,"links").Count(),"Allocation was cancelled or deleted. Refresh the calendar",409);
+  var links=Linked(s,entry);bool had=J.A(entry,"links").Any();J.Require(J.S(entry,"source")!="amc"||had,"Review and allocate this AMC visit in AMC Schedule before it appears in the calendar or daily work",409);if(had)J.Require(links.Count==J.A(entry,"links").Count(),"Allocation was cancelled or deleted. Refresh the calendar",409);
   if(Same(entry,links)){entry["baseSignature"]=Signature(links);entry["draftChanged"]=false;return "unchanged";}
   J.Require(!J.B(entry,"externalConflict"),"Daily allocation changed outside the calendar. Use Reload from daily allocation before applying calendar changes",409);
   if(had){J.Require(p.Can("rescheduleAllocations",J.S(entry,"projectId")),"Rescheduling permission required");J.Require(links.All(x=>!Recorded(x.Task,x.Row)),"Recorded activity, actuals or billing cannot be overwritten. Create separate follow-up work",400);}
