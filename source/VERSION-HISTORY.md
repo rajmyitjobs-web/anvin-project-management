@@ -1,3 +1,7 @@
+## v137 — 19 December 2026
+
+Add a dedicated Date column after Employee in the allocated-work grid, including Other pending work. Display day, month and two-digit year with an overdue label where applicable. Retain the detail date, refresh desktop/mobile assets and update the empty-state column span. No data or database migration.
+
 ## v136 — 19 December 2026
 
 Unreviewed AMC contract visit proposals are shown only in AMC Schedule. They no longer appear in employee calendar, evening review or team images, and legacy unallocated AMC calendar drafts are hidden. Cached calendar pushes cannot allocate contract visit proposals: use AMC Schedule Review & allocate. Proposal reads create no work or time reservations. Explicit review rechecks current employee bookings, permitting other work first and rejecting confirmed overlaps in either direction. Existing allocated work, deliberate direct daily activities, cancellations and actuals remain intact. No database migration.
