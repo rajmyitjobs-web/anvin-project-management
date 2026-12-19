@@ -1,3 +1,7 @@
+## v127 — 19 December 2026
+
+Move Project Tracker and Delivery operations into the workspace block below the main sidebar logo area. Display the uploaded company logo above, using the current workspace’s shared logo. Preserve image proportions with a neutral background across themes; show a Company logo placeholder if none is uploaded. Tighten login-logo spacing and remove SQL Server from the Project Tracker sign-in label. Place the sign-in form on the right of a responsive layout, with a separate full team photo/login-picture area on the left (below the form on small screens). Rajesh can independently upload/replace/remove the picture through the same protected branding flow. Convert it to bounded JPEG, preserve the company logo and account binding, and display the full image without cropping. Existing login-logo upload and Rajesh-only permissions remain unchanged. No data or database changes.
+
 ## v126 — 19 December 2026
 
 Rename the visible application to Project Tracker across desktop/mobile headers, sign-in, page titles, install labels, current report/message branding and offline fallback. Preserve existing account cookies, technical identifiers and calendar event UIDs.

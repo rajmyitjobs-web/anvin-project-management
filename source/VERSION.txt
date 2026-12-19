@@ -1,5 +1,5 @@
-Project Tracker v126
-Application version: 126.0.0
-Installed base: v125.0.0
+Project Tracker v127
+Application version: 127.0.0
+Installed base: v126.0.0
 Prepared: 19 December 2026 (Qatar)
-Project Tracker branding, Rajesh-only login logo management and authenticated employee identity. No database migration.
+Company sidebar logo, clean Project Tracker label and right-side sign-in with a separate Rajesh-managed team/login picture. No database migration.
