@@ -1,3 +1,7 @@
+## v131 — 19 December 2026
+
+AMC preview returns a visit version based on the current project setup, linked visit tasks and cancellation state. Save and cancellation compare this version against the latest locked workspace snapshot, allowing unrelated project changes without forcing refresh. Same-visit changes still require review, and permissions, employee availability, leave, weekends, activity rules and actual/billing protections are checked against current data. Older clients and internal operations retain revision-based checks. No database migration.
+
 ## v130 — 19 December 2026
 
 Show nonblocking advisories when a selected employee/date has an initial project-plan activity that has not been allocated. Daily allocations, Quick work, AMC visits and employee-calendar forms/date moves display the warning without disabling Save, requiring acknowledgment or waiting for the lookup. Failed advisory lookups do not block scheduling. Calendar availability remains available for unallocated plans and identifies the plan warning.
