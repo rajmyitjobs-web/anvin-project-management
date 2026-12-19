@@ -1,3 +1,7 @@
+## v134 — 19 December 2026
+
+Employee calendar cards, review rows, daily team images and linked calendar events follow the saved actual work date when it differs from the allocation date. Existing corrections are reflected on read without a data migration. Corrected cards retain links to the actual editor and cannot be repushed; repeated corrections remove prior-date cards, and shared colleagues retain their own dates. Original planned allocation dates and AMC contract credit remain intact. No database migration.
+
 ## v133 — 19 December 2026
 
 Display allocation dates with day, month and two-digit year in the daily workspace compact grid, including Other pending work, expanded Details and deletion review. Refresh desktop/mobile assets. No data changes or database migration.
