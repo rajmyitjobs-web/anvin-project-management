@@ -18,8 +18,8 @@ public static class AmcScheduleTests {
  var consultant=new Policy(legacy,new AppUser(Guid.NewGuid(),legacy.Id,"lead@test.invalid","",false,"lead",false,false,0,null,""));
  JsonObject Outcome(JsonObject value)=>new(){["records"]=new JsonArray(new JsonObject{["kind"]="task",["id"]=J.S(value,"id"),["payload"]=value})};
  var outcome=J.Clone(legacyTask);outcome["due"]=J.S(outcome,"plannedFinish");outcome["followupNote"]="Consultant progress note";
- var badDue=J.Clone(outcome);badDue["due"]=Amc.Date(J.Today.AddDays(8));Deny(()=>consultant.Apply(Outcome(badDue)),403);
- var badPlan=J.Clone(outcome);badPlan["plannedFinish"]=Amc.Date(J.Today.AddDays(8));Deny(()=>consultant.Apply(Outcome(badPlan)),403);
+ var badDue=J.Clone(outcome);badDue["due"]=Amc.Date(J.Day(J.S(outcome,"due")).AddDays(10));Deny(()=>consultant.Apply(Outcome(badDue)),403);
+ var badPlan=J.Clone(outcome);badPlan["plannedFinish"]=Amc.Date(J.Day(J.S(outcome,"plannedFinish")).AddDays(10));Deny(()=>consultant.Apply(Outcome(badPlan)),403);
  consultant.Apply(Outcome(outcome));Check(J.S(legacy.Records["task:"+J.S(task,"id")],"followupNote")=="Consultant progress note","Assigned consultant saves outcomes without planner permissions on legacy AMC task");
 
  // Pending visit cancellation is atomic for every attendee and leaves the requirement due.

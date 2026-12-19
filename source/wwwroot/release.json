@@ -1,9 +1,9 @@
 {
-  "version": "125.0.0",
-  "label": "v125",
-  "previous_application": "v124.0.0",
+  "version": "126.0.0",
+  "label": "v126",
+  "previous_application": "v125.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/26-Employee-Calendar-v100.sql (optional read-only reporting view; no mandatory migration)",
-  "date": "2026-12-17",
-  "features": "My tasks list and cards show project name, visible instructions and activity in that order; instructions respect employee/date filters"
+  "date": "2026-12-19",
+  "features": "Project Tracker branding; login-page company logo with Rajesh-only upload/replacement/removal; authenticated employee identity without demo fallback"
 }
