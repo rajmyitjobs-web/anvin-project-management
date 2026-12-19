@@ -1,9 +1,9 @@
 {
-  "version": "135.0.1",
-  "label": "v135.0.1",
-  "previous_application": "v135.0.0",
+  "version": "136.0.0",
+  "label": "v136",
+  "previous_application": "v135.0.1",
   "required_database_patch": "v35",
   "optional_database_migration": "database/26-Employee-Calendar-v100.sql (optional read-only reporting view; no mandatory migration)",
   "date": "2026-12-19",
-  "features": "One authoritative pushed calendar for manager and employee: immediate linked task synchronization, current allocation status and cancellation reconciliation"
+  "features": "Unreviewed AMC visit proposals stay in AMC Schedule; only explicit review and allocation creates calendar/daily work, with current overlap checks"
 }

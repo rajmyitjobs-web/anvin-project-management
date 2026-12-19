@@ -1,5 +1,5 @@
-Project Tracker v135.0.1
-Application version: 135.0.1
-Installed base: v135.0.0
+Project Tracker v136
+Application version: 136.0.0
+Installed base: v135.0.1
 Prepared: 19 December 2026 (Qatar)
-Central pushed-calendar synchronization. No database migration.
+AMC visits require review and allocation before calendar or daily work. No database migration.
