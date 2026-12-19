@@ -1,0 +1,16 @@
+using MyProjectManagement;
+using System.Text.Json.Nodes;
+public static class CalendarActualDateTests {
+ static void Check(bool ok,string message){if(!ok)throw new Exception(message);}
+ public static void Run(){foreach(bool amc in new[]{false,true}){
+  var s=EmployeeLeaveTests.Setup(true,amc);var owner=EmployeeLeaveTests.Owner(s);var policy=new Policy(s,owner);var query=new JsonObject{["from"]=Amc.Date(J.Today.AddDays(-2)),["to"]=Amc.Date(J.Today.AddDays(15)),["projectId"]="p"};
+  var task=s.Records.First(x=>x.Key.StartsWith("task:")).Value;var one=J.A(task,"allocations").First(a=>J.S(a,"assignee")=="one");var two=J.A(task,"allocations").First(a=>J.S(a,"assignee")=="two");string original=J.S(one,"date"),id=J.S(one,"id");
+  // Cover persisted calendar drafts as well as generated daily-allocation cards.
+  var first=J.A(EmployeeCalendar.Report(s,policy,query,displayActualDates:true),"entries").First(e=>J.A(e,"links").Any(l=>J.S(l,"allocationId")==id));s.Records["project:p"][EmployeeCalendar.Field]=new JsonArray(first.DeepClone());
+  one["actualWorkDate"]=Amc.Date(J.Today);one["actualHours"]=1m;one["actualSavedAt"]=DateTimeOffset.UtcNow.ToString("O");one["status"]="Completed";one["actualHistory"]=new JsonArray(new JsonObject{["workDate"]=Amc.Date(J.Today)});
+  var report=EmployeeCalendar.Report(s,policy,query,displayActualDates:true);var moved=J.A(report,"entries").Where(e=>J.A(e,"bookings").Any(b=>J.S(b,"allocationId")==id)).ToList();Check(moved.Count==1&&J.S(moved[0],"date")==Amc.Date(J.Today)&&!J.B(moved[0],"canPush")&&J.B(moved[0],"actualDateCorrected"),"Corrected work appears once on actual date and cannot be repushed");Check(!J.A(report,"entries").Any(e=>J.S(e,"date")==original&&e["staff"]!.AsArray().Any(x=>x!.ToString()=="one")),"Employee card removed from old date");Check(J.A(report,"entries").Any(e=>J.S(e,"date")==original&&e["staff"]!.AsArray().Any(x=>x!.ToString()=="two")),"Colleague retains original booking");Check(J.S(one,"date")==original&&J.S(two,"date")==original,"Planned allocation dates remain intact");
+  Workforce.SyncCalendar(s);Check(J.S(s.Records["meeting:cal-"+id],"date")==Amc.Date(J.Today),"Linked calendar event follows actual date");one["actualWorkDate"]=Amc.Date(J.Today.AddDays(-1));report=EmployeeCalendar.Report(s,policy,query,displayActualDates:true);Check(J.A(report,"entries").Count(e=>J.S(e,"date")==Amc.Date(J.Today.AddDays(-1))&&J.A(e,"bookings").Any(b=>J.S(b,"allocationId")==id))==1&&!J.A(report,"entries").Any(e=>J.S(e,"date")==Amc.Date(J.Today)&&J.A(e,"bookings").Any(b=>J.S(b,"allocationId")==id)),"Subsequent date correction removes prior actual-date card");
+  var range=J.Clone(query);range["from"]=Amc.Date(J.Today.AddDays(-1));range["to"]=Amc.Date(J.Today.AddDays(-1));Check(J.A(EmployeeCalendar.Report(s,policy,range,displayActualDates:true),"entries").Any(e=>J.A(e,"bookings").Any(b=>J.S(b,"allocationId")==id)),"Corrected date is included when original schedule is outside report range");
+ }
+ Console.WriteLine("PASS calendar actual dates: saved/generated daily and shared AMC cards move once, successive corrections, narrow-range inclusion, colleague isolation, original plan preserved and linked events synchronized.");}
+}

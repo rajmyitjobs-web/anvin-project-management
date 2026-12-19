@@ -1,5 +1,5 @@
-Project Tracker v133
-Application version: 133.0.0
-Installed base: v132.0.0
+Project Tracker v134
+Application version: 134.0.0
+Installed base: v133.0.0
 Prepared: 19 December 2026 (Qatar)
-Allocated-work dates include the two-digit year. No database migration.
+Calendar follows saved actual work date corrections. No database migration.
