@@ -1,3 +1,7 @@
+## v132 — 19 December 2026
+
+Shared activity actual/status saves now supply server-issued record versions. When another team has advanced the workspace revision, record-only commits compare every touched task, meeting and activity with the latest locked snapshot and apply the existing authorization and validation rules. Unrelated records remain untouched; a changed/deleted record or colliding creation still rejects the whole transaction. Old clients without versions and stale member/master/project changes retain conservative reload protection. Failed saves keep form values and the unsaved backup; logout clears versions. No database migration.
+
 ## v131 — 19 December 2026
 
 AMC preview returns a visit version based on the current project setup, linked visit tasks and cancellation state. Save and cancellation compare this version against the latest locked workspace snapshot, allowing unrelated project changes without forcing refresh. Same-visit changes still require review, and permissions, employee availability, leave, weekends, activity rules and actual/billing protections are checked against current data. Older clients and internal operations retain revision-based checks. No database migration.
