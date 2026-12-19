@@ -1,5 +1,5 @@
-Project Tracker v131
-Application version: 131.0.0
-Installed base: v130.0.0
+Project Tracker v132
+Application version: 132.0.0
+Installed base: v131.0.0
 Prepared: 19 December 2026 (Qatar)
-AMC visit-scoped concurrency for independent teams. No database migration.
+Record-scoped concurrency for shared actuals saves. No database migration.
