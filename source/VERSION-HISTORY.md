@@ -1,3 +1,9 @@
+## v130 — 19 December 2026
+
+Show nonblocking advisories when a selected employee/date has an initial project-plan activity that has not been allocated. Daily allocations, Quick work, AMC visits and employee-calendar forms/date moves display the warning without disabling Save, requiring acknowledgment or waiting for the lookup. Failed advisory lookups do not block scheduling. Calendar availability remains available for unallocated plans and identifies the plan warning.
+
+Warnings respect employee/project access, hide details of unreadable plans, follow saved unpushed date/employee changes, skip cancelled/completed/allocated proposals and account for partial team allocation. Read-only authenticated/CSRF-protected advisory queries do not create allocations or change baselines. Confirmed allocation conflicts, leave, weekends and existing scheduling permissions remain enforced. No database migration.
+
 ## v129 — 19 December 2026
 
 Implement three login layouts: Minimal workspace (Option 3), Unified split (Option 1) and Immersive brand (Option 2). Start with Option 3 during the Qatar week beginning 13 December 2026, then switch to Option 1 on 20 December, Option 2 on 27 December and repeat 3/1/2 continuously. The server determines the active layout using Sunday midnight in Qatar (UTC+3); no device-time-zone or ISO year/week reset dependence. An anonymous no-store endpoint provides the design and next change time without database access. Open/returning login pages refresh the schedule and update styling without replacing fields, losing entered credentials or changing authentication.
