@@ -1,0 +1,9 @@
+Project Tracker v129 — automatic weekly login designs
+
+Rotation: Option 3 Minimal workspace -> Option 1 Unified split -> Option 2 Immersive brand -> repeat.
+Changeover: Sunday 00:00 Qatar (UTC+3), equal for all employees.
+Initial week: 13–19 December 2026, Option 3. Next: 20 December Option 1; 27 December Option 2; 3 January Option 3.
+
+The public server endpoint /api/login-design returns the active option/design and next change time. It uses no database or account data. Refreshing the visible login page or returning to the tab checks the server; an open page also schedules a boundary refresh. Applying a design preserves the sign-in form and its entered values. A failed schedule request retains the current layout; a fresh page falls back to Option 3 while retrying.
+
+Branding settings on sign-in lets Rajesh choose Company logo or Login picture, then authenticate through normal company sign-in. Other logins cannot edit these assets. The application appearance settings and employee permissions are separate from the automatic login design. No database migration.

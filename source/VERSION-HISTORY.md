@@ -1,3 +1,9 @@
+## v129 — 19 December 2026
+
+Implement three login layouts: Minimal workspace (Option 3), Unified split (Option 1) and Immersive brand (Option 2). Start with Option 3 during the Qatar week beginning 13 December 2026, then switch to Option 1 on 20 December, Option 2 on 27 December and repeat 3/1/2 continuously. The server determines the active layout using Sunday midnight in Qatar (UTC+3); no device-time-zone or ISO year/week reset dependence. An anonymous no-store endpoint provides the design and next change time without database access. Open/returning login pages refresh the schedule and update styling without replacing fields, losing entered credentials or changing authentication.
+
+Use connected-card, navy/teal brand and minimal white treatments with left artwork/right sign-in and a full-width Sign in action; stack on mobile. Replace prominent upload buttons with a discreet Branding settings chooser that keeps Rajesh-only sign-in and asset permissions. Existing company logo/picture assets and account protections are retained. No database migration or external scheduling service.
+
 ## v128 — 19 December 2026
 
 Enlarge login artwork to fill an 8:9 portrait frame with left-aligned cover positioning, removing the padded letterbox area around the uploaded design. The current illustration’s logos and caption remain in its left content area while the mostly empty right area is cropped by the display. Move the upload button into a separate footer below the image so it cannot cover the caption. Balance the page width/gap with the right-side sign-in card; retain the stacked mobile layout. Editor guidance explains portrait sizing and display cropping. No stored image changes, permissions changes or database migration.
