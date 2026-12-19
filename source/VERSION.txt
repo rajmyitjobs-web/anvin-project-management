@@ -1,5 +1,5 @@
-Project Tracker v129
-Application version: 129.0.0
-Installed base: v128.0.0
+Project Tracker v130
+Application version: 130.0.0
+Installed base: v129.0.0
 Prepared: 19 December 2026 (Qatar)
-Automatic weekly login layouts: Option 3, then 1, then 2; Sunday midnight Qatar time. No database migration.
+Unallocated plan warnings are advisory; confirmed allocations retain scheduling validation. No database migration.

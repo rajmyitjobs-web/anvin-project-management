@@ -1,0 +1,7 @@
+Project Tracker v130
+
+Initial project-plan dates are proposals until allocated to employees. Scheduling other work on such dates shows a yellow Unallocated project plan — advisory only notice. Save works normally without an extra confirmation. The warning shows the employee, date, project and activity where the user has access; private plan details remain hidden.
+
+Covered entry points: daily allocation, Quick work, AMC visit review/rescheduling, calendar planning and calendar date moves. Calendar employee availability remains selectable for unallocated plans. Date/employee changes refresh the warning; stale replies are ignored.
+
+Only actual saved allocations and existing confirmed meetings/leave reserve time. If AMC/direct work is allocated first, subsequently allocating an overlapping project-plan activity is rejected with the existing conflict details. Non-overlapping timed work is still allowed. No automatic allocation, deletion or baseline edits are performed. No database migration.

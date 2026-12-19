@@ -1,9 +1,9 @@
 {
-  "version": "129.0.0",
-  "label": "v129",
-  "previous_application": "v128.0.0",
+  "version": "130.0.0",
+  "label": "v130",
+  "previous_application": "v129.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/26-Employee-Calendar-v100.sql (optional read-only reporting view; no mandatory migration)",
   "date": "2026-12-19",
-  "features": "Automatic weekly login designs, starting Option 3 then 1 then 2, switching Sundays at midnight Qatar time; discreet Rajesh-only branding settings"
+  "features": "Unallocated project plans show advisory warnings when scheduling other activities; Save remains available and confirmed bookings retain overlap protection"
 }
