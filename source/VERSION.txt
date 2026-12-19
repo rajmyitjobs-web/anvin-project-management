@@ -1,5 +1,5 @@
-Project Tracker v127
-Application version: 127.0.0
-Installed base: v126.0.0
+Project Tracker v128
+Application version: 128.0.0
+Installed base: v127.0.0
 Prepared: 19 December 2026 (Qatar)
-Company sidebar logo, clean Project Tracker label and right-side sign-in with a separate Rajesh-managed team/login picture. No database migration.
+Full-panel login artwork, balanced spacing and picture controls below the image. No database migration.

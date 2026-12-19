@@ -1,9 +1,9 @@
 {
-  "version": "127.0.0",
-  "label": "v127",
-  "previous_application": "v126.0.0",
+  "version": "128.0.0",
+  "label": "v128",
+  "previous_application": "v127.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/26-Employee-Calendar-v100.sql (optional read-only reporting view; no mandatory migration)",
   "date": "2026-12-19",
-  "features": "Company logo above sidebar workspace branding; right-side sign-in with separate Rajesh-managed team/login picture, compact logo spacing and clean Project Tracker label"
+  "features": "Larger login artwork fills a portrait frame aligned left, reduced surrounding whitespace and upload control outside the picture"
 }
