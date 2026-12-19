@@ -1,3 +1,7 @@
+## v127 — 19 December 2026
+
+Move Project Tracker and Delivery operations into the workspace block below the main sidebar logo area. Display the uploaded company logo above, using the current workspace’s shared logo. Preserve image proportions with a neutral background across themes; show a Company logo placeholder if none is uploaded. Existing login-logo upload and Rajesh-only permissions remain unchanged. No data or database changes.
+
 ## v126 — 19 December 2026
 
 Rename the visible application to Project Tracker across desktop/mobile headers, sign-in, page titles, install labels, current report/message branding and offline fallback. Preserve existing account cookies, technical identifiers and calendar event UIDs.
