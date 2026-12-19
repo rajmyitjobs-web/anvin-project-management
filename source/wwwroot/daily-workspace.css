@@ -4,3 +4,5 @@
 .daily-workspace-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));align-items:end}.daily-workspace-filters>.field{margin:0}.daily-workspace-filters select{width:100%}
 
 .daily-work-instructions{margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+
+.daily-compact .daily-allocation-date{white-space:nowrap}

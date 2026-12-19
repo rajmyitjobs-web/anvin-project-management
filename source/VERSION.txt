@@ -1,5 +1,5 @@
-Project Tracker v136
-Application version: 136.0.0
-Installed base: v135.0.1
+Project Tracker v137
+Application version: 137.0.0
+Installed base: v136.0.0
 Prepared: 19 December 2026 (Qatar)
-AMC visits require review and allocation before calendar or daily work. No database migration.
+Allocated work grid date column. No database migration.

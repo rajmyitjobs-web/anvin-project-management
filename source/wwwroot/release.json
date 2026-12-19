@@ -1,9 +1,9 @@
 {
-  "version": "136.0.0",
-  "label": "v136",
-  "previous_application": "v135.0.1",
+  "version": "137.0.0",
+  "label": "v137",
+  "previous_application": "v136.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/26-Employee-Calendar-v100.sql (optional read-only reporting view; no mandatory migration)",
   "date": "2026-12-19",
-  "features": "Unreviewed AMC visit proposals stay in AMC Schedule; only explicit review and allocation creates calendar/daily work, with current overlap checks"
+  "features": "Allocated work grid includes a dedicated allocation date column in DD Mon YY format"
 }
