@@ -9,7 +9,8 @@ public static class PlanAdvisories {
    string tid=J.S(task,"id"),pid=J.S(task,"project");if(tid==exceptTask||!ProjectPlanLifecycle.Reviewed(task)||J.S(task,"status")=="Completed"||ActivityTypes.Id(task)=="amc"||ActivityTypes.OnCall(s.Settings,ActivityTypes.Id(task)))continue;
    var project=policy.Project(pid);if(project is null)continue;
    var baseline=J.A(project,"implementationPlanRows").FirstOrDefault(r=>J.S(r,"taskId")==tid);
-   foreach(var slot in EmployeeCalendar.PlanSlots(task,baseline)){
+   List<(string Date,decimal Hours)> slots;try{slots=EmployeeCalendar.PlanSlots(task,baseline);}catch(Exception error) when(error is ApiError or FormatException or OverflowException or InvalidOperationException){continue;}
+   foreach(var slot in slots){
     string source="plan:"+tid+":"+slot.Date;
     var stored=J.A(project,EmployeeCalendar.Field).FirstOrDefault(e=>J.S(e,"sourceKey")==source);
     if(stored is not null&&(J.B(stored,"cancelled")||J.B(stored,"deleted")||J.A(stored,"links").Any()))continue;
