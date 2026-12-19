@@ -1,3 +1,11 @@
+## v126 — 19 December 2026
+
+Rename the visible application to Project Tracker across desktop/mobile headers, sign-in, page titles, install labels, current report/message branding and offline fallback. Preserve existing account cookies, technical identifiers and calendar event UIDs.
+
+Login offers Upload company logo, followed by the normal company sign-in. Only Rajesh Viswanathan’s existing employee-linked account can initially manage the logo; the first successful change pins its immutable login ID. All other roles, including unrelated owners, cannot upload/replace/remove it. Logos are resized to PNG, structurally checked and limited to 512 KB/2048 pixels, persisted in protected workspace settings, and served publicly as image/png with nosniff/no-store. Shared settings saves cannot override the logo or account binding. Conflicts retain upload edits. No database migration.
+
+Company pages require authenticated identity. Startup and late renders retain sign-in rather than exposing demo profiles; header/sidebar bind to the authenticated employee (including Kareem’s remembered-session reload), demo switching is blocked, and missing profiles require login mapping correction instead of falling back to another employee.
+
 ## v125 — 17 December 2026
 
 My tasks list and cards show project name first, instructions second and activity third, matching allocated work. Instructions use visible allocations within employee/date filters, deduplicate repeated text, retain line breaks and escape HTML. Task-level instructions provide the legacy fallback. Project detail tables retain their existing layout. No data or database changes.

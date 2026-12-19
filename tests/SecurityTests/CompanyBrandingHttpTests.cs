@@ -1,0 +1,22 @@
+using System.Net;
+using System.Net.Http.Json;
+using System.Text.Json.Nodes;
+using Microsoft.AspNetCore.Mvc.Testing;
+using MyProjectManagement;
+public sealed class MemoryCompanyBrandingStore(MemoryAccounts accounts):ICompanyBrandingStore {
+ public async Task<Snapshot> Read(AppUser u)=>await accounts.Workspace(u);
+ public Task<CompanyLogo?> Public(Guid? workspace)=>Task.FromResult(workspace is null||workspace==accounts.WorkspaceId?CompanyBranding.Logo(accounts.Settings[CompanyBranding.Field]?.AsObject()):null);
+ public async Task<Snapshot> Save(AppUser u,long revision,JsonObject body){var s=await Read(u);CompanyBranding.Apply(s,u,revision,body);accounts.Settings=s.Settings;accounts.Records=s.Records;s.Revision=++accounts.Revision;return s;}
+}
+public static class CompanyBrandingHttpTests {
+ const string Png="iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jD5kAAAAASUVORK5CYII=";
+ static void Check(bool b,string m){if(!b)throw new Exception(m);}
+ static async Task<HttpResponseMessage> Post(HttpClient c,string path,object body,bool csrf=true){using var r=new HttpRequestMessage(HttpMethod.Post,path){Content=JsonContent.Create(body)};if(csrf){var session=await c.GetFromJsonAsync<JsonObject>("/api/session");r.Headers.Add("X-CSRF-Token",session!["csrf"]!.GetValue<string>());}return await c.SendAsync(r);}
+ public static async Task Run(){using var f=new SecurityFactory();const string password="Branding test unique secure passphrase!";f.Accounts.Seed(password);using var c=f.CreateClient(new WebApplicationFactoryClientOptions{BaseAddress=new Uri("https://app.example.test"),AllowAutoRedirect=false,HandleCookies=true});
+ Check((await c.GetAsync("/api/company-logo")).StatusCode==HttpStatusCode.NotFound,"No logo before upload");Check((await Post(c,"/api/company-logo",new{expectedRevision=0,png=Png})).StatusCode==HttpStatusCode.Unauthorized,"Anonymous upload denied");Check((await c.GetAsync("/api/company-logo/manage")).StatusCode==HttpStatusCode.Unauthorized,"Anonymous management denied");
+ Check((await Post(c,"/api/auth/login",new{email="test@example.test",password})).IsSuccessStatusCode,"Sign in");Check((await c.GetAsync("/api/company-logo/manage")).StatusCode==HttpStatusCode.Forbidden,"Generic owner is not Rajesh");Check((await Post(c,"/api/company-logo",new{expectedRevision=0,png=Png})).StatusCode==HttpStatusCode.Forbidden,"Owner cannot bypass Rajesh restriction");
+ f.Accounts.Settings[CompanyBranding.Field]=new JsonObject{["authorizedUserId"]=f.Accounts.Account!.Id.ToString()};var info=await c.GetFromJsonAsync<JsonObject>("/api/company-logo/manage");Check(info!["revision"]!.GetValue<long>()==0,"Pinned account can manage");Check((await Post(c,"/api/company-logo",new{expectedRevision=0,png=Png},false)).StatusCode==HttpStatusCode.BadRequest,"CSRF mandatory");Check((await Post(c,"/api/company-logo",new{expectedRevision=0,png="<svg/>"})).StatusCode==HttpStatusCode.BadRequest,"Non-image payload rejected");Check((await Post(c,"/api/company-logo",new{expectedRevision=0,png=Png})).IsSuccessStatusCode,"Authorized logo stored");
+ using var anonymous=f.CreateClient(new WebApplicationFactoryClientOptions{BaseAddress=new Uri("https://app.example.test"),AllowAutoRedirect=false,HandleCookies=true});var logo=await anonymous.GetAsync("/api/company-logo");Check(logo.IsSuccessStatusCode&&logo.Content.Headers.ContentType?.MediaType=="image/png","Company logo visible before login");Check(logo.Headers.GetValues("X-Content-Type-Options").Contains("nosniff")&&logo.Headers.CacheControl?.NoStore==true,"Public image is typed and not cached");Check((await logo.Content.ReadAsByteArrayAsync()).SequenceEqual(Convert.FromBase64String(Png)),"Logo round trip");Check((await anonymous.GetAsync("/api/company-logo?workspace="+Guid.NewGuid())).StatusCode==HttpStatusCode.NotFound,"Other workspace not selected");
+ Check((await Post(c,"/api/company-logo",new{expectedRevision=0,remove=true})).StatusCode==HttpStatusCode.Conflict,"Stale removal blocked");Check((await Post(c,"/api/company-logo",new{expectedRevision=1,remove=true})).IsSuccessStatusCode,"Logo removed");Check((await anonymous.GetAsync("/api/company-logo")).StatusCode==HttpStatusCode.NotFound,"Removed logo no longer visible");Console.WriteLine("PASS company logo HTTP: authentication, Rajesh/pinned-login restriction, CSRF, malformed uploads, public PNG, no-store/nosniff, workspace scope, revision conflict and removal.");
+ }
+}

@@ -1,0 +1,13 @@
+Project Tracker v126
+
+LOGIN LOGO
+1. On the sign-in page select Upload company logo.
+2. Sign in with Rajesh Viswanathan’s existing company login. Change the initial password first if required.
+3. Select PNG/JPG/WebP up to 5 MB; preview the resized image and Save logo.
+4. Rajesh can later use Company logo in the header to replace/remove it. Other users only see the logo.
+
+Initial authorization requires the unique existing Rajesh Viswanathan employee profile, matching signed-in account/email, and an active login. The first successful save/removal binds the immutable account ID; profile renames do not transfer permission. Image data and binding are protected database settings, omitted from normal workspace loads. No database migration.
+
+For a server hosting several workspaces, set Branding__WorkspaceId to choose the login-page logo. With one workspace no extra setting is needed. A workspace-specific image URL is also supported.
+
+The sign-in identity fix prevents sample profiles such as Daniel George from appearing before authentication or after a failed session request. If an account is linked to an incorrect real employee profile, its login mapping still needs correction in account management.

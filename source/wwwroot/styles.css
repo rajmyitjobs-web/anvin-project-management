@@ -35,3 +35,5 @@
 .amc-plan-stats{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:950px){.amc-plan-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.amc-plan-stats{grid-template-columns:1fr}}
 
 .task-work-instructions{display:block;margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:400}.tasktitle .task-work-instructions{color:var(--ink,#26334b)}
+
+.company-login-logo{display:block;max-width:min(100%,280px);max-height:120px;width:auto;height:auto;object-fit:contain;margin:0 auto 22px}.company-login-logo[hidden]{display:none}.company-logo-login-action{margin-top:18px}.brand{font-size:21px}
