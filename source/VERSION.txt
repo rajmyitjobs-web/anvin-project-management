@@ -1,5 +1,5 @@
-Project Tracker v128
-Application version: 128.0.0
-Installed base: v127.0.0
+Project Tracker v129
+Application version: 129.0.0
+Installed base: v128.0.0
 Prepared: 19 December 2026 (Qatar)
-Full-panel login artwork, balanced spacing and picture controls below the image. No database migration.
+Automatic weekly login layouts: Option 3, then 1, then 2; Sunday midnight Qatar time. No database migration.
