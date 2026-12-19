@@ -1,9 +1,9 @@
 {
-  "version": "132.0.0",
-  "label": "v132",
-  "previous_application": "v131.0.0",
+  "version": "133.0.0",
+  "label": "v133",
+  "previous_application": "v132.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/26-Employee-Calendar-v100.sql (optional read-only reporting view; no mandatory migration)",
   "date": "2026-12-19",
-  "features": "Record-scoped concurrency for activity actual updates and shared record saves; unrelated team updates no longer force reload, with same-record and permission protections retained"
+  "features": "Allocated-work and other-pending-work dates show day, month and two-digit year, including Details and deletion review"
 }

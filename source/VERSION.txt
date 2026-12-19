@@ -1,5 +1,5 @@
-Project Tracker v132
-Application version: 132.0.0
-Installed base: v131.0.0
+Project Tracker v133
+Application version: 133.0.0
+Installed base: v132.0.0
 Prepared: 19 December 2026 (Qatar)
-Record-scoped concurrency for shared actuals saves. No database migration.
+Allocated-work dates include the two-digit year. No database migration.
