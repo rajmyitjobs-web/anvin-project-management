@@ -1,5 +1,5 @@
-Project Tracker v137
-Application version: 137.0.0
-Installed base: v136.0.0
+Project Tracker v138
+Application version: 138.0.0
+Installed base: v137.0.0
 Prepared: 19 December 2026 (Qatar)
-Allocated work grid date column. No database migration.
+Shared employee exclusion, live calendar actions and API error diagnostics. No database migration.

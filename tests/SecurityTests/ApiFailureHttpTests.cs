@@ -1,0 +1,10 @@
+using System.Net;
+using System.Net.Http.Json;
+using System.Text.Json.Nodes;
+using Microsoft.AspNetCore.Mvc.Testing;
+public static class ApiFailureHttpTests {
+ static void Check(bool ok,string message){if(!ok)throw new Exception(message);}
+ public static async Task Run(){using var f=new SecurityFactory();const string password="API failures isolated test passphrase!";f.Accounts.Seed(password);using var c=f.CreateClient(new WebApplicationFactoryClientOptions{BaseAddress=new Uri("https://app.example.test"),AllowAutoRedirect=false,HandleCookies=true});var session=await c.GetFromJsonAsync<JsonObject>("/api/session");using var login=new HttpRequestMessage(HttpMethod.Post,"/api/auth/login"){Content=JsonContent.Create(new{email="test@example.test",password})};login.Headers.Add("X-CSRF-Token",session!["csrf"]!.GetValue<string>());Check((await c.SendAsync(login)).IsSuccessStatusCode,"Test sign-in succeeds");
+ foreach(bool authFailure in new[]{true,false}){if(authFailure)f.Accounts.FindFailure=new NullReferenceException("private-test-detail");else f.Accounts.WorkspaceFailure=new Exception("private-test-detail");var response=await c.GetAsync("/api/session");Check(response.StatusCode==HttpStatusCode.InternalServerError&&response.Content.Headers.ContentType?.MediaType=="application/json","Authentication/database lookup failures return JSON instead of HTML");var text=await response.Content.ReadAsStringAsync();var body=JsonNode.Parse(text)!.AsObject();Check(body["reference"]?.ToString().Length>0&&!text.Contains("private-test-detail")&&response.Headers.CacheControl?.NoStore==true,"Sanitized error reference and no-store, with no server exception leakage");f.Accounts.FindFailure=null;f.Accounts.WorkspaceFailure=null;}
+ Check((await c.GetFromJsonAsync<JsonObject>("/api/session"))!["authenticated"]!.GetValue<bool>(),"Session recovers after transient store failure");Check(f.Accounts.Revision==0,"Failure handling changes no workspace records");Console.WriteLine("PASS API failure HTTP: authentication/store exceptions become sanitized JSON with reference/no-store, preserved session recovery and no workspace writes.");}
+}
