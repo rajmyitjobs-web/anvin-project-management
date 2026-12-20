@@ -1,5 +1,5 @@
-Project Tracker v141
-Application version: 141.0.0
-Installed base: v140.0.0
+Project Tracker v142
+Application version: 142.0.0
+Installed base: v141.0.0
 Prepared: 20 December 2026 (Qatar)
-Multiple customer industries, industry filters and immediate master save refresh. No database migration.
+Reliable calendar refresh after saving and pushing multiple/shared activities. No database migration.

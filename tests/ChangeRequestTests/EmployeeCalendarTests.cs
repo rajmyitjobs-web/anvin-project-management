@@ -31,6 +31,14 @@ public static class EmployeeCalendarTests {
   string before=System.Text.Json.JsonSerializer.Serialize(s.Records);var employees=J.A(EmployeeCalendar.Report(s,new Policy(s,Owner(s)),Query()),"employees").ToList();
   Check(employees.Take(names.Length).Select(e=>J.S(e,"name")).SequenceEqual(names),"Calendar uses requested employee order and keeps full names");Check(!employees.Any(e=>new[]{"cto","ceo"}.Contains(J.S(e,"id"))),"CEO and CTO excluded using role keys and metadata");Check(employees.Skip(names.Length).Select(e=>J.S(e,"name")).SequenceEqual(new[]{"one","other","two"}),"Unlisted employees follow alphabetically");Check(System.Text.Json.JsonSerializer.Serialize(s.Records)==before,"Ordering does not mutate plans or bookings");
  }
+ static void BatchVisibility(){
+  var s=Setup();s.Records.Remove(s.Records.First(x=>x.Key.StartsWith("task:")).Key);var selected=new List<JsonObject>();
+  for(int i=0;i<3;i++){var body=new JsonObject{["action"]="save",["projectId"]="p",["companyId"]="company",["module"]="General",["activityId"]="work",["date"]=Day(2),["start"]=$"{9+i*2:00}:00",["end"]=$"{10+i*2:00}:00",["staff"]=new JsonArray("one"),["mode"]="Offsite",["charge"]="Internal",["notes"]="Activity "+i};Mutate(s,body);selected.Add(J.A(EmployeeCalendar.Report(s,new Policy(s,Owner(s)),Query()),"entries").Single(e=>J.S(e,"notes")=="Activity "+i));}
+  var result=Mutate(s,Push(selected.ToArray()));Check(J.N(result,"created")==3,"All three selected activities pushed");
+  foreach(var user in new[]{Owner(s),Worker(s,"one")}){var fresh=s.Copy();Check(J.A(EmployeeCalendar.Report(fresh,new Policy(fresh,user),Query(),displayActualDates:true),"entries").Count(e=>J.A(e,"bookings").Any())==3,"Fresh calendar load retains all three activities");}
+  var shared=new JsonObject{["action"]="save",["projectId"]="p",["companyId"]="company",["module"]="General",["activityId"]="work",["date"]=Day(3),["start"]="09:00",["end"]="10:00",["staff"]=new JsonArray("one","two"),["mode"]="Offsite",["charge"]="Internal",["notes"]="Shared visit"};Mutate(s,shared);var entry=J.A(EmployeeCalendar.Report(s,new Policy(s,Owner(s)),Query()),"entries").Single(e=>J.S(e,"notes")=="Shared visit");Mutate(s,Push(entry));
+  foreach(string employee in new[]{"one","two"})Check(J.A(EmployeeCalendar.Report(s,new Policy(s,Worker(s,employee)),Query(),displayActualDates:true),"entries").Any(e=>J.S(e,"notes")=="Shared visit"&&J.A(e,"bookings").Any(b=>J.S(b,"employee")==employee)),"Shared visit is visible to each allocated employee");
+ }
  static void Enhancements(){
   var s=Setup();var e=Entry(s,"project");var del=Identity(e,"delete");string before=J.S(s.Records["project:p"],"id");
   Deny(()=>Mutate(s,del));del["reason"]="Client cancelled";Mutate(s,del);
@@ -47,7 +55,7 @@ public static class EmployeeCalendarTests {
   snapshot=System.Text.Json.JsonSerializer.Serialize(s.Records);b=Save(moved);b["destinationProjectId"]="q";b["reason"]="Conflicting transfer";Deny(()=>Mutate(s,b));Check(System.Text.Json.JsonSerializer.Serialize(s.Records)==snapshot,"Overlap failure rolls back cancellation, metadata and replacement together");s.Records.Remove("task:blocker");
   var own=Worker(s,"one");del=Identity(moved,"delete");del["expectedRevision"]=s.Revision;del["reason"]="Unauthorized";Deny(()=>EmployeeCalendar.Change(s,own,del));Check(Allocations(s)==2,"Employee cannot delete manager allocations");
  }
- public static void Run(){
+ public static void Run(){BatchVisibility();
   EmployeeOrdering();Enhancements();
   var s=Setup();var e=Entry(s,"project");Check(J.S(e,"clientStatus")=="white"&&Allocations(s)==0,"Project suggestions start white and unallocated");
   foreach(string color in new[]{"yellow","green"}){var status=Identity(e,"status");status["clientStatus"]=color;Mutate(s,status);Check(Allocations(s)==0,"Client confirmation alone does not create employee work");}
