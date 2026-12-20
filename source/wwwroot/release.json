@@ -1,9 +1,9 @@
 {
-  "version": "140.0.0",
-  "label": "v140",
-  "previous_application": "v139.0.0",
+  "version": "141.0.0",
+  "label": "v141",
+  "previous_application": "v140.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/26-Employee-Calendar-v100.sql (optional read-only reporting view; no mandatory migration)",
   "date": "2026-12-20",
-  "features": "Refresh restores verified sessions without login flash; current login design is loaded before anonymous sign-in; neutral startup and connection retry"
+  "features": "Multiple customer industries with customer/project industry filters and semicolon-separated imports; industry/customer saves immediately refresh shared master data without page reload"
 }

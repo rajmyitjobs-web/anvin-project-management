@@ -49,3 +49,6 @@
 .plan-advisory{display:block;padding:14px 16px;margin:0 0 18px;background:#fff8e5;border:1px solid #e6c365;border-left:4px solid #bc8615;border-radius:7px;color:#634611}.plan-advisory strong{display:block;font-size:14px}.plan-advisory ul{margin:8px 0;padding-left:20px}.plan-advisory li{margin:5px 0;overflow-wrap:anywhere}.plan-advisory p{margin:8px 0 0;font-size:13px;line-height:1.5}
 
 .auth-startup{min-height:100dvh;display:grid;place-items:center;padding:24px;background:var(--bg,#f2f5fa);color:var(--text,#192d47)}.auth-startup>section{max-width:520px;text-align:center}.auth-startup strong{font-size:24px}.auth-startup p{margin-top:16px}.auth-startup .notice{text-align:left}
+
+/* Customer industry multi-selection keeps large catalogs inside the form. */
+.industry-picker{max-height:240px;overflow:auto;align-content:flex-start}.industry-picker [hidden]{display:none}.industry-picker .check{flex-shrink:0}
