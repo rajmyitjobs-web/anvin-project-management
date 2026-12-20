@@ -1,3 +1,9 @@
+## v141 — 20 December 2026
+
+Customers can select multiple industries using searchable checkboxes. Preserve existing single tags and retained inactive tags; prevent new assignments to inactive or unknown industries. Customer master and the project list filter by any selected customer industry, including Not tagged. Project industry display and save derive all tags from the customer. Customer spreadsheet imports accept semicolon-separated industry codes/names.
+
+Industry/customer saves apply the confirmed shared snapshot before form completion, updating visible rows and the next save revision immediately. Ordinary polling remains deferred while editing, and stale workspace/session responses are rejected. Existing tags remain compatible; no database migration.
+
 ## v140 — 20 December 2026
 
 Defer authentication bootstrap until all renderer/branding scripts are registered. During session verification and workspace loading, render a neutral startup view and suppress premature login calls, including late page renderers. Valid cookie sessions open the authenticated workspace directly without posting credentials. Anonymous sessions wait for the current server-selected login design before rendering sign-in, with bounded design-fetch fallback. Connection failures stay on a retry view rather than implying logout. Preserve forced password changes, cross-tab logout and stale-response protections. No database migration.
