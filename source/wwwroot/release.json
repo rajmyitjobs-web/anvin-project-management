@@ -1,9 +1,9 @@
 {
-  "version": "138.0.0",
-  "label": "v138",
-  "previous_application": "v137.0.0",
+  "version": "139.0.0",
+  "label": "v139",
+  "previous_application": "v138.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/26-Employee-Calendar-v100.sql (optional read-only reporting view; no mandatory migration)",
-  "date": "2026-12-19",
-  "features": "Remove one employee from shared work and allocate another activity; live calendar action resolution; sanitized JSON API errors with HTTP/reference diagnostics"
+  "date": "2026-12-20",
+  "features": "My Tasks and Daily Activity share the same allocation-specific update form, with employee/date-aware selection and unambiguous allocation labels"
 }
