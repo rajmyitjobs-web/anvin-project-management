@@ -1,3 +1,7 @@
+## v140 — 20 December 2026
+
+Defer authentication bootstrap until all renderer/branding scripts are registered. During session verification and workspace loading, render a neutral startup view and suppress premature login calls, including late page renderers. Valid cookie sessions open the authenticated workspace directly without posting credentials. Anonymous sessions wait for the current server-selected login design before rendering sign-in, with bounded design-fetch fallback. Connection failures stay on a retry view rather than implying logout. Preserve forced password changes, cross-tab logout and stale-response protections. No database migration.
+
 ## v139 — 20 December 2026
 
 My Tasks Update opens the existing shared Activity status & actual update form with the matching allocation selected from employee and date filters. Prefer pending work and the visible task date when there is one clear match; keep explicit selection when multiple allocations remain. Include year and time in allocation choices. Daily Activity, mobile, actual-hour saves and permissions continue through the same editor and save function. No data or database migration.
