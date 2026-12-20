@@ -1,9 +1,9 @@
 {
-  "version": "141.0.0",
-  "label": "v141",
-  "previous_application": "v140.0.0",
+  "version": "142.0.0",
+  "label": "v142",
+  "previous_application": "v141.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/26-Employee-Calendar-v100.sql (optional read-only reporting view; no mandatory migration)",
   "date": "2026-12-20",
-  "features": "Multiple customer industries with customer/project industry filters and semicolon-separated imports; industry/customer saves immediately refresh shared master data without page reload"
+  "features": "Calendar save/push invalidates earlier report requests; explicit refresh supersedes pending reads and rejects reports older than confirmed saves"
 }

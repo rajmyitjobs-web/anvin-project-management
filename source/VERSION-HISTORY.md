@@ -1,3 +1,9 @@
+## v142 — 20 December 2026
+
+Invalidate calendar report requests started before a save or push. Forced refresh supersedes a pending read instead of being skipped, and Refresh remains available during loading. Only the newest matching workspace/date/filter request can update the report; older responses cannot replace saved work or clear a newer request’s loading state. Require report revisions to include the latest confirmed save/shared snapshot. Preserve session-switch isolation and existing activity/overlap rules.
+
+Regression coverage reproduces one displayed item after three were pushed with the previous client, then verifies all three stay visible with the fix, including reversed responses, current push labels and calendar/review parity. Domain tests verify three separate allocations and each employee’s shared attendance survive a fresh report. No database migration or replay of existing allocations.
+
 ## v141 — 20 December 2026
 
 Customers can select multiple industries using searchable checkboxes. Preserve existing single tags and retained inactive tags; prevent new assignments to inactive or unknown industries. Customer master and the project list filter by any selected customer industry, including Not tagged. Project industry display and save derive all tags from the customer. Customer spreadsheet imports accept semicolon-separated industry codes/names.
