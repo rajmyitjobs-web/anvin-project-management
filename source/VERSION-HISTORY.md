@@ -1,3 +1,11 @@
+## v138 — 19 December 2026
+
+Add Remove employee on shared allocated calendar activities, restricted to pending attendance and authorized allocation/rescheduling users. Require a reason, preserve colleagues and recorded actuals, update AMC per-visit roster without changing the contract, retain cancellation audit and clear the selected employee’s calendar/task booking. Allocate another activity opens the normal allocation form with employee, date, hours and start time prefilled.
+
+Resolve move/delete actions from the same current calendar projection shown to the user, so deleted unallocated proposal metadata cannot shadow a later live allocation. Preserve revision, recorded-work and cancellation protections.
+
+Unexpected API/account-store failures return sanitized JSON with a reference; SQL and bad-request statuses are preserved. Client non-JSON errors include HTTP status and retain entries without claiming the Hosting Bundle is missing or replaying writes. Pending shared-save errors are identified accurately. This improves failure handling and diagnostics; it does not establish the cause of a past unobserved Azure failure. No database migration.
+
 ## v137 — 19 December 2026
 
 Add a dedicated Date column after Employee in the allocated-work grid, including Other pending work. Display day, month and two-digit year with an overdue label where applicable. Retain the detail date, refresh desktop/mobile assets and update the empty-state column span. No data or database migration.
