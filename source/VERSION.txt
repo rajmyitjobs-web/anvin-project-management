@@ -1,5 +1,5 @@
-Project Tracker v138
-Application version: 138.0.0
-Installed base: v137.0.0
-Prepared: 19 December 2026 (Qatar)
-Shared employee exclusion, live calendar actions and API error diagnostics. No database migration.
+Project Tracker v139
+Application version: 139.0.0
+Installed base: v138.0.0
+Prepared: 20 December 2026 (Qatar)
+Unified My Tasks and Daily Activity update context. No database migration.

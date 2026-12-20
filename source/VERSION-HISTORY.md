@@ -1,3 +1,7 @@
+## v139 — 20 December 2026
+
+My Tasks Update opens the existing shared Activity status & actual update form with the matching allocation selected from employee and date filters. Prefer pending work and the visible task date when there is one clear match; keep explicit selection when multiple allocations remain. Include year and time in allocation choices. Daily Activity, mobile, actual-hour saves and permissions continue through the same editor and save function. No data or database migration.
+
 ## v138 — 19 December 2026
 
 Add Remove employee on shared allocated calendar activities, restricted to pending attendance and authorized allocation/rescheduling users. Require a reason, preserve colleagues and recorded actuals, update AMC per-visit roster without changing the contract, retain cancellation audit and clear the selected employee’s calendar/task booking. Allocate another activity opens the normal allocation form with employee, date, hours and start time prefilled.
