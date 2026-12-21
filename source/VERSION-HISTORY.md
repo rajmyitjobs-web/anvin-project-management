@@ -1,3 +1,9 @@
+## v143 — 21 December 2026
+
+Compact the employee-calendar heading, action buttons, tabs, filters, legend, pagination and activity cards. Keep every control and the complete instructions, activity, project, hours and status text. Expanded desktop layout fits the viewport and gives the matrix one scroll region while preserving sticky date/employee headers. Reduce day-column spacing so a week fits across more desktop screens; use two filter columns and larger touch controls on mobile. Keep white/yellow/green client states and red weekend marking.
+
+Presentation CSS and release metadata only. Calendar load/save/push, allocation, permissions, date/availability rules, drag/drop, leave, holidays and image export logic are unchanged. No database migration.
+
 ## v142 — 20 December 2026
 
 Invalidate calendar report requests started before a save or push. Forced refresh supersedes a pending read instead of being skipped, and Refresh remains available during loading. Only the newest matching workspace/date/filter request can update the report; older responses cannot replace saved work or clear a newer request’s loading state. Require report revisions to include the latest confirmed save/shared snapshot. Preserve session-switch isolation and existing activity/overlap rules.
