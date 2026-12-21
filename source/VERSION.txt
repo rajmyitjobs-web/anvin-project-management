@@ -1,5 +1,5 @@
-Project Tracker v142
-Application version: 142.0.0
-Installed base: v141.0.0
-Prepared: 20 December 2026 (Qatar)
-Reliable calendar refresh after saving and pushing multiple/shared activities. No database migration.
+Project Tracker v143
+Application version: 143.0.0
+Installed base: v142.0.0
+Prepared: 21 December 2026 (Qatar)
+Compact employee calendar spacing and responsive presentation only. Existing behavior retained; no database migration.
