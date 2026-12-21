@@ -21,8 +21,6 @@ const snapshot=()=>[...w.document.querySelectorAll('#editForm [name]')].map(x=>(
  run(`state.role='manager';cloud.active=true;cloud.viewer={isOwner:true};cloud.config={provider:'mssql',workspace:'unified-test'};cloud.revision=14;let openedAllocation,unallocatePayload;allocationForm=(...args)=>{openedAllocation=args;};ensureSharedSaved=async()=>{};loadShared=async()=>{};sqlRequest=async(path,method,body)=>{if(path==='employee-calendar/change'){unallocatePayload=body;return {revision:15};}throw Error(path);};reportActual('unified-task','two-today');`);
  $('#actualEntryOpenAllocation').click();assert.equal(run('openedAllocation[0]'),'unified-task');assert.equal(run('openedAllocation[1]'),'two-today');
  run("reportActual('unified-task','two-today')");
- $('#actualEntryUnallocate').click();assert($('#actualEntryUnallocateForm'));$('#actualEntryUnallocateForm [name=reason]').value='Another colleague attended';
- $('#actualEntryUnallocateForm').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
- await new Promise(r=>setTimeout(r,20));assert.equal(run('unallocatePayload.taskId'),'unified-task');assert.equal(run('unallocatePayload.allocationId'),'two-today');assert.equal(run('unallocatePayload.expectedRevision'),14);assert.equal(run('unallocatePayload.reason'),'Another colleague attended');
+ assert(!$('#actualEntryUnallocate'));assert($('#editForm [data-allocation-attendance]')); // Dedicated allocation-work tests exercise the shared chooser, version checks and save.
  console.log('PASS unified task update: real My Tasks and Daily Activity buttons open identical fields/values, employee/date filter selection, ambiguous choice, consultant privacy and no fabricated legacy allocations.');dom.window.close();
 })().catch(e=>{console.error(e);process.exitCode=1;dom.window.close()});
