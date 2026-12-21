@@ -32,14 +32,22 @@ public static class EmployeeCalendar {
   if(rows.Count==0||rows.Count!=People(entry).Count())return false;
   return People(entry).Order().SequenceEqual(rows.Select(x=>J.S(x.Row,"assignee")).Order())&&rows.All(x=>J.S(x.Row,"date")==J.S(entry,"date")&&J.S(x.Row,"plannedStartTime")==J.S(entry,"start")&&J.S(x.Row,"plannedEndTime")==J.S(entry,"end")&&Math.Abs(Amc.Hours(x.Row,false)-J.N(entry,"hours"))<.01m&&(!J.B(entry,"draftChanged")||J.S(x.Row,"workMode")==J.S(entry,"mode")&&J.S(x.Row,"chargeType")==J.S(entry,"charge")&&J.S(x.Row,"instructions")==J.S(entry,"notes")));
  }
- internal static bool Recorded(JsonObject task,JsonObject row)=>AmcSchedule.Updated(new JsonObject{["status"]="To do"},row)||J.B(task,"legacyActualUnknown")||J.S(task,"status")=="Completed"&&J.S(row,"status")!="Completed"&&!J.A(task,"allocations").Any(peer=>J.S(peer,"id")!=J.S(row,"id")&&J.S(peer,"status")=="Completed")||J.A(task,"sessions").Any(x=>J.S(x,"date")==J.S(row,"date")&&(J.S(x,"assignee")==""||J.S(x,"assignee")==J.S(row,"assignee")));
+ internal static bool Recorded(JsonObject task,JsonObject row)=>AmcSchedule.Updated(new JsonObject{["status"]="To do"},row)||J.B(task,"legacyActualUnknown")||J.S(task,"status")=="Completed"&&J.S(row,"status")!="Completed"||J.A(task,"sessions").Any(x=>J.S(x,"date")==J.S(row,"date")&&(J.S(x,"assignee")==""||J.S(x,"assignee")==J.S(row,"assignee")));
+ internal static bool RecordedForExclusion(JsonObject task,JsonObject row){
+  if(!Recorded(task,row))return false;
+  if(J.S(task,"status")!="Completed"||J.B(task,"legacyActualUnknown")||AmcSchedule.Updated(new JsonObject{["status"]="To do"},row))return true;
+  string employee=J.S(row,"assignee"),date=J.S(row,"date");
+  if(J.A(task,"sessions").Any(x=>J.S(x,"date")==date&&(J.S(x,"assignee")==""||J.S(x,"assignee")==employee)))return true;
+  return !J.A(task,"allocations").Any(a=>J.S(a,"assignee")!=employee&&J.S(a,"status")=="Completed"&&AmcSchedule.Updated(new JsonObject{["status"]="To do"},a));
+ }
+
  static JsonObject Decorate(Snapshot s,Policy p,JsonObject entry){
   var e=J.Clone(entry);var project=p.Project(J.S(e,"projectId"));e["projectName"]=J.S(project,"name");e["projectCode"]=J.S(project,"code");e["customerName"]=J.S(J.A(s.Settings,"customers").FirstOrDefault(c=>J.S(c,"id")==J.S(project,"customerId")),"name");
   var links=Linked(s,e);bool had=J.A(e,"links").Any();if(had&&links.Count!=J.A(e,"links").Count()&&J.S(e,"source")=="amc"){string visit=J.S(e,"sourceKey")["amc:".Length..];var reallocated=Tasks(s).Where(t=>J.S(t,"project")==J.S(e,"projectId")).SelectMany(t=>J.A(t,"allocations").Where(a=>J.S(a,"amcVisitId")==visit).Select(a=>(t,a))).ToList();if(reallocated.Count>0){CopySchedule(e,AllocationEntry(reallocated[0].t,reallocated,J.S(e,"sourceKey")));e["links"]=Links(reallocated);links=reallocated;e["baseSignature"]=Signature(links);e["draftChanged"]=false;e["clientStatus"]="white";e["cancelled"]=false;e["deleted"]=false;}}if(had&&links.Count>0&&links.Count!=J.A(e,"links").Count()&&J.S(e,"source")!="amc"&&!J.B(entry,"cancelled")&&!J.B(entry,"deleted")){CopySchedule(e,AllocationEntry(links[0].Task,links,J.S(e,"sourceKey")));e["links"]=Links(links);e["baseSignature"]=Signature(links);e["draftChanged"]=false;}
   e["cancelled"]=J.B(e,"cancelled")||had&&links.Count!=J.A(e,"links").Count();e["pushed"]=had&&!J.B(e,"cancelled");e["recorded"]=links.Any(x=>Recorded(x.Task,x.Row));if(links.Count>0){var parent=AllocationEntry(links[0].Task,links,J.S(e,"sourceKey"));foreach(string key in new[]{"taskId","companyId","module","activityId","activity","completionOnly"})e[key]=parent[key]?.DeepClone();}
   string signature=Signature(links);bool baseChanged=had&&J.S(e,"baseSignature")!=""&&signature!=J.S(e,"baseSignature");
   if(baseChanged&&!J.B(e,"draftChanged")&&links.Count==J.A(e,"links").Count()){var live=AllocationEntry(links[0].Task,links,J.S(e,"sourceKey"));bool reconfirm=new[]{"date","start","end"}.Any(k=>J.S(e,k)!=J.S(live,k))||!People(e).Order().SequenceEqual(People(live).Order());CopySchedule(e,live);if(reconfirm)e["clientStatus"]="white";e["baseSignature"]=signature;baseChanged=false;}
-  e["generalActivity"]=GeneralActivity.Is(s.Settings,J.S(e,"activityId"),J.S(e,"activity"));if(J.B(e,"generalActivity"))e["activity"]=J.S(e,"notes").Trim() is {Length:>0} instructions?instructions:links.Count>0?GeneralActivity.Instructions(links[0].Task,links[0].Row):"";e["externalConflict"]=baseChanged;e["needsPush"]=!J.B(e,"cancelled")&&(!had||!Same(e,links));e["canEdit"]=Edit(p,J.S(e,"projectId"))&&!J.B(e,"cancelled")&&!J.B(e,"deleted");e["canPush"]=J.B(e,"canEdit");e["canExcludeEmployees"]=J.B(e,"canEdit")&&p.Can("rescheduleAllocations",J.S(e,"projectId"))&&links.Select(x=>J.S(x.Row,"assignee")).Distinct().Count()>1?Staff(links.GroupBy(x=>J.S(x.Row,"assignee")).Where(g=>g.All(x=>!Recorded(x.Task,x.Row))).Select(g=>g.Key)):new JsonArray();e["links"]??=new JsonArray();e["bookings"]=new JsonArray(links.Select(x=>(JsonNode)new JsonObject{["taskId"]=J.S(x.Task,"id"),["allocationId"]=J.S(x.Row,"id"),["employee"]=J.S(x.Row,"assignee"),["date"]=J.S(x.Row,"date"),["actualDate"]=Workforce.CalendarDate(x.Row),["plannedDate"]=J.S(x.Row,"date"),["actualStatus"]=J.S(x.Row,"status"),["start"]=J.S(x.Row,"plannedStartTime"),["end"]=J.S(x.Row,"plannedEndTime"),["hours"]=Amc.Hours(x.Row,false),["activity"]=GeneralActivity.CalendarText(s.Settings,x.Task,x.Row),["notes"]=GeneralActivity.Instructions(x.Task,x.Row),["module"]=J.S(x.Task,"module")}).ToArray());return e;
+  e["generalActivity"]=GeneralActivity.Is(s.Settings,J.S(e,"activityId"),J.S(e,"activity"));if(J.B(e,"generalActivity"))e["activity"]=J.S(e,"notes").Trim() is {Length:>0} instructions?instructions:links.Count>0?GeneralActivity.Instructions(links[0].Task,links[0].Row):"";e["externalConflict"]=baseChanged;e["needsPush"]=!J.B(e,"cancelled")&&(!had||!Same(e,links));e["canEdit"]=Edit(p,J.S(e,"projectId"))&&!J.B(e,"cancelled")&&!J.B(e,"deleted");e["canPush"]=J.B(e,"canEdit");e["canExcludeEmployees"]=J.B(e,"canEdit")&&p.Can("rescheduleAllocations",J.S(e,"projectId"))&&links.Select(x=>J.S(x.Row,"assignee")).Distinct().Count()>1?Staff(links.GroupBy(x=>J.S(x.Row,"assignee")).Where(g=>g.All(x=>!RecordedForExclusion(x.Task,x.Row))).Select(g=>g.Key)):new JsonArray();e["links"]??=new JsonArray();e["bookings"]=new JsonArray(links.Select(x=>(JsonNode)new JsonObject{["taskId"]=J.S(x.Task,"id"),["allocationId"]=J.S(x.Row,"id"),["employee"]=J.S(x.Row,"assignee"),["date"]=J.S(x.Row,"date"),["actualDate"]=Workforce.CalendarDate(x.Row),["plannedDate"]=J.S(x.Row,"date"),["actualStatus"]=J.S(x.Row,"status"),["start"]=J.S(x.Row,"plannedStartTime"),["end"]=J.S(x.Row,"plannedEndTime"),["hours"]=Amc.Hours(x.Row,false),["activity"]=GeneralActivity.CalendarText(s.Settings,x.Task,x.Row),["notes"]=GeneralActivity.Instructions(x.Task,x.Row),["module"]=J.S(x.Task,"module")}).ToArray());return e;
  }
  internal static List<(string Date,decimal Hours)> PlanSlots(JsonObject task,JsonObject? baseline){
   if(baseline is not null)return ImplementationPlanImports.Schedule(baseline).Select(x=>(x.Date,x.Units*4m)).ToList();
@@ -103,6 +111,28 @@ public static class EmployeeCalendar {
   var result=entries.Values.SelectMany(e=>displayActualDates?CentralViews(s,p,e).SelectMany(CalendarDates):new[]{e}).Where(e=>!J.B(e,"deleted")&&(DateOnly.TryParseExact(J.S(e,"date"),"yyyy-MM-dd",out var d)&&d>=from&&d<=to||J.A(e,"bookings").Any(a=>DateOnly.TryParseExact(J.S(a,"date"),"yyyy-MM-dd",out var bd)&&bd>=from&&bd<=to))&&(employee==""||People(e).Contains(employee)||J.A(e,"bookings").Any(b=>J.S(b,"employee")==employee))).OrderBy(e=>J.S(e,"date")).ThenBy(e=>J.S(e,"start")).ToList();J.Require(result.Count<=3000,"Too many calendar items. Narrow the date/project filters",400);
   foreach(var entry in result){entry.Remove("history");entry.Remove("baseSignature");}var employees=s.Members.Values.Where(m=>!Executive(s.Settings,m)&&(manager||p.Flag("viewAllProjects")?J.B(m,"active",true)||result.Any(e=>People(e).Contains(J.S(m,"id"))||J.A(e,"bookings").Any(b=>J.S(b,"employee")==J.S(m,"id"))):J.S(m,"id")==p.Actor)).OrderBy(EmployeeRank).ThenBy(m=>J.S(m,"name"),StringComparer.OrdinalIgnoreCase).ThenBy(m=>J.S(m,"id"),StringComparer.Ordinal).Select(m=>(JsonNode)new JsonObject{["id"]=J.S(m,"id"),["name"]=J.S(m,"name")}).ToArray();
   return new(){["revision"]=s.Revision,["entries"]=new JsonArray(result.Select(e=>(JsonNode)e).ToArray()),["employees"]=new JsonArray(employees),["canManage"]=manager,["canExport"]=p.Flag("exportReports"),["truncatedAmc"]=truncatedAmc,["canManageLeave"]=EmployeeLeave.CanManage(p),["canManageHolidays"]=WorkingCalendar.CanManage(p),["publicHolidays"]=WorkingCalendar.Public(s.Settings),["leaves"]=EmployeeLeave.Visible(s,p,from,to,employees.OfType<JsonObject>().Select(m=>J.S(m,"id")).ToHashSet())};
+ }
+ // Activity entry points identify a single daily allocation, never a person by display name.
+ static JsonObject ResolveAllocation(Snapshot s,Policy p,JsonObject body){
+  string tid=J.S(body,"taskId"),aid=J.S(body,"allocationId");
+  var task=s.Records.GetValueOrDefault("task:"+tid);J.Require(task is not null,"Activity not found",404);
+  string pid=J.S(task,"project");J.Require(Edit(p,pid)&&p.Can("rescheduleAllocations",pid),"Allocation and rescheduling permissions required",403);
+  var row=J.A(task,"allocations").FirstOrDefault(a=>J.S(a,"id")==aid);J.Require(row is not null,"Allocation no longer exists. Reopen the activity",409);
+  string date=J.S(row,"date");
+  var report=Report(s,p,new JsonObject{["from"]=date,["to"]=date,["projectId"]=pid});
+  var candidates=J.A(report,"entries").Where(e=>!J.B(e,"cancelled")&&!J.B(e,"deleted")&&J.A(e,"links").Any(l=>J.S(l,"taskId")==tid&&J.S(l,"allocationId")==aid)).ToList();
+  J.Require(candidates.Count==1,"The shared booking changed. Reopen the activity",409);
+  var entry=J.Clone(candidates[0]);var linked=Linked(s,entry);
+  // Allocations made directly in Daily Work can lack a stored Calendar plan.
+  // Use their saved team group; never absorb another centralized booking.
+  string team=J.S(row,"teamGroupId");
+  if(linked.Count==1&&J.S(entry,"sourceKey")=="daily:"+tid+":"+aid&&team!=""){
+   var peers=J.A(task,"allocations").Where(a=>J.S(a,"teamGroupId")==team&&J.S(a,"date")==date&&J.S(a,"plannedStartTime")==J.S(row,"plannedStartTime")&&J.S(a,"plannedEndTime")==J.S(row,"plannedEndTime"))
+    .Where(a=>!J.A(p.Project(pid),Field).Any(e=>!J.B(e,"deleted")&&!J.B(e,"cancelled")&&J.A(e,"links").Any(l=>J.S(l,"taskId")==tid&&J.S(l,"allocationId")==J.S(a,"id"))))
+    .Select(a=>(Task:task!,Row:a)).ToList();
+   if(peers.Count>1){linked=peers;entry=AllocationEntry(task!,linked,"daily-team:"+tid+":"+team);}
+  }
+  entry["baseSignature"]=Signature(linked);return entry;
  }
  static JsonObject Resolve(Snapshot s,Policy p,JsonObject body){
   string pid=J.S(body,"projectId"),id=J.S(body,"id");J.Require(Edit(p,pid),"Task allocation permission and project access required");
@@ -169,7 +199,7 @@ public static class EmployeeCalendar {
  internal static bool WithdrawForLeave(Snapshot s,AppUser user,JsonObject entry,string employee,string reason,bool forLeave=true,bool store=true){
   string action=forLeave?"leave-attendee-cancel":"attendee-cancel";var p=new Policy(s,user);string pid=J.S(entry,"projectId");J.Require(Edit(p,pid)&&p.Can("rescheduleAllocations",pid),"Allocation and rescheduling permissions required");var links=Linked(s,entry);var removed=links.Where(x=>J.S(x.Row,"assignee")==employee).ToList();
   if(links.Count==0){if(!People(entry).Contains(employee))return false;entry["staff"]=Staff(People(entry).Where(id=>id!=employee));entry["cancelled"]=!People(entry).Any();entry["clientStatus"]="white";entry["draftChanged"]=true;Store(s,p,entry,action,reason);return true;}
-  if(removed.Count==0)return false;J.Require(removed.All(x=>!Recorded(x.Task,x.Row)),"Recorded work for the selected employee cannot be removed",409);
+  if(removed.Count==0)return false;J.Require(removed.All(x=>!(forLeave?Recorded(x.Task,x.Row):RecordedForExclusion(x.Task,x.Row))),"Recorded work for the selected employee cannot be removed",409);
   string at=DateTimeOffset.UtcNow.ToString("O");foreach(var group in removed.GroupBy(x=>J.S(x.Task,"id"))){var task=group.First().Task;var before=J.Clone(task);foreach(var item in group)AllocationLifecycle.Record(task,item.Row,p.Actor,at,reason);var ids=group.Select(x=>J.S(x.Row,"id")).ToHashSet();task["allocations"]=new JsonArray(J.A(task,"allocations").Where(row=>!ids.Contains(J.S(row,"id"))).Select(row=>(JsonNode)J.Clone(row)).ToArray());foreach(var item in group){string id=Guid.NewGuid().ToString();s.Records["activity:"+id]=new JsonObject{["id"]=id,["who"]=p.Actor,["project"]=pid,["at"]=at,["action"]="allocation-delete",["text"]=(forLeave?"cancelled employee attendance for leave: ":"removed employee from shared activity: ")+reason,["reason"]=reason,["allocationId"]=J.S(item.Row,"id"),["beforeTask"]=before.DeepClone()};}}
   var remaining=Linked(s,entry);
   if(ActivityTypes.Id(p.Project(pid),"stageType")=="amc"){
@@ -201,9 +231,11 @@ public static class EmployeeCalendar {
   var s=original.Copy();var p=new Policy(s,user);J.Require(p.Active,"Inactive account");string action=J.S(body,"action");var result=new JsonObject();
   if(action=="move"){var entry=Resolve(s,p,body);MoveForLeave(s,user,entry,J.S(body,"targetDate"),"Moved in employee calendar");result["moved"]=true;}
   else if(action=="exclude-employee"){
-   var entry=Resolve(s,p,body);var links=Linked(s,entry);string employee=J.S(body,"employeeId"),reason=J.S(body,"reason").Trim();
+   bool fromAllocation=J.S(body,"taskId")!=""&&J.S(body,"allocationId")!="";
+   var entry=fromAllocation?ResolveAllocation(s,p,body):Resolve(s,p,body);var links=Linked(s,entry);
+   string employee=fromAllocation?J.S(links.Single(x=>J.S(x.Task,"id")==J.S(body,"taskId")&&J.S(x.Row,"id")==J.S(body,"allocationId")).Row,"assignee"):J.S(body,"employeeId"),reason=J.S(body,"reason").Trim();
    J.Require(!J.B(entry,"cancelled")&&!J.B(entry,"deleted")&&links.Select(x=>J.S(x.Row,"assignee")).Distinct().Count()>1,"Choose a shared allocated activity with at least two employees",400);
-   J.Require(links.Any(x=>J.S(x.Row,"assignee")==employee),"Select an employee allocated to this activity",400);J.Require(reason.Length is >0 and <=1000,"Enter a reason for removing this employee (maximum 1000 characters)",400);
+   J.Require(links.Any(x=>J.S(x.Row,"assignee")==employee),"Select an employee allocated to this activity",400);if(fromAllocation)J.Require(links.Count(x=>J.S(x.Row,"assignee")==employee)==1,"This employee has multiple linked bookings. Review them in the calendar",409);J.Require(reason.Length is >0 and <=1000,"Enter a reason for removing this employee (maximum 1000 characters)",400);
    J.Require(WithdrawForLeave(s,user,entry,employee,reason,forLeave:false),"Employee allocation changed. Refresh the calendar",409);result["excludedEmployee"]=employee;result["date"]=J.S(entry,"date");result["start"]=J.S(entry,"start");result["end"]=J.S(entry,"end");
   }
   else if(action=="leave"){result=EmployeeLeave.Apply(s,user,body);}

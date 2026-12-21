@@ -1,8 +1,12 @@
-## v144 — 21 December 2026
+## v145 — 21 December 2026
 
 Link existing daily allocations to a plan activity in the same project/company/module with an audited reason. Preserve original actual activity, dates, hours, billing and timesheet records. Recorded work requires a manager or delegated manager. Show tagged work against the plan without duplicating project actuals or completing the baseline automatically.
 
 Remove one pending employee from shared allocated work while preserving colleagues’ recorded work. Update the central calendar and booking, retain per-visit AMC cancellation behavior, and offer a prefilled replacement allocation with normal availability checks. Record-level version checks protect concurrent edits. No database migration.
+
+## v144 — 21 December 2026
+
+Open the selected daily allocation from Activity status & actual update and add daily work linked to the activity. Remove a selected pending employee from shared Daily Work, Calendar or AMC work with a reason. Keep other attendees, actual hours, billing and completed activity status. No database migration.
 
 ## v143 — 21 December 2026
 

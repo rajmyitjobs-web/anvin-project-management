@@ -1,5 +1,5 @@
-Project Tracker v144
-Application version: 144.0.0
-Installed base: v143.0.0
+Project Tracker v145
+Application version: 145.0.0
+Installed base: v144.0.0
 Prepared: 21 December 2026 (Qatar)
 Audited allocation-to-plan links and pending shared-attendance removal. No database migration.
