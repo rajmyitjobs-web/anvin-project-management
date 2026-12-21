@@ -1,9 +1,9 @@
 {
-  "version": "145.0.0",
-  "label": "v145",
-  "previous_application": "v144.0.0",
+  "version": "146.0.0",
+  "label": "v146",
+  "previous_application": "v145.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/26-Employee-Calendar-v100.sql (optional read-only reporting view; no mandatory migration)",
   "date": "2026-12-21",
-  "features": "Audited links from daily allocations to project-plan activities; per-employee removal of pending shared attendance with protected recorded work and replacement-allocation shortcut"
+  "features": "Show confirmed follow-up reminders on the centralized calendar, including untimed reservations postponed by leave; review their saved dates without creating duplicate daily work"
 }
