@@ -1,7 +1,7 @@
 // AMC ranges show the year on both endpoints, including cross-year cycles.
 function amcDateText(value){return value?fmt(value,{day:'numeric',month:'short',year:'2-digit'}):'—';}
 /* Release v24: AMC contract cycles, session compliance and weekly suggestions. */
-window.APP_RELEASE={version:'143.0.0',label:'v143.0.0',date:'2026-12-21'};
+window.APP_RELEASE={version:'144.0.0',label:'v144.0.0',date:'2026-12-21'};
 permissionLabels.viewAmcCompliance='View AMC visit/hour compliance and alerts';for(const role of ['Project manager','Project lead','ERP consultant'])defaultPermissions[role].viewAmcCompliance=role!=='ERP consultant';
 function syncAmcPermissions(d=data){for(const r of ['Project manager','Project lead','ERP consultant']){d.rolePermissions[r]??={};if(d.rolePermissions[r].viewAmcCompliance===undefined)d.rolePermissions[r].viewAmcCompliance=r!=='ERP consultant';}}
 const amcSnapshot=applySharedSnapshot;applySharedSnapshot=function(s){syncAmcPermissions(s.data);return amcSnapshot(s);};
