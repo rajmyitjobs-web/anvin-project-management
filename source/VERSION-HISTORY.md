@@ -1,3 +1,7 @@
+## v144 — 21 December 2026
+
+Open the selected daily allocation from Activity status & actual update and add daily work linked to the activity. Remove a selected pending employee from shared Daily Work, Calendar or AMC work with a reason. Keep other attendees, actual hours, billing and completed activity status. No database migration.
+
 ## v143 — 21 December 2026
 
 Compact the employee-calendar heading, action buttons, tabs, filters, legend, pagination and activity cards. Keep every control and the complete instructions, activity, project, hours and status text. Expanded desktop layout fits the viewport and gives the matrix one scroll region while preserving sticky date/employee headers. Reduce day-column spacing so a week fits across more desktop screens; use two filter columns and larger touch controls on mobile. Keep white/yellow/green client states and red weekend marking.

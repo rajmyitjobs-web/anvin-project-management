@@ -1,5 +1,5 @@
-Project Tracker v143
+Project Tracker v144
 Application version: 144.0.0
-Installed base: v142.0.0
+Installed base: v143.0.0
 Prepared: 21 December 2026 (Qatar)
-Compact employee calendar spacing and responsive presentation only. Existing behavior retained; no database migration.
+Open a linked daily allocation from activity details, or remove only a selected pending employee from a shared activity. Preserve other attendees and recorded work. No database migration.
