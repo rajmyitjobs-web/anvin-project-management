@@ -1,9 +1,9 @@
 {
-  "version": "143.0.0",
-  "label": "v143",
-  "previous_application": "v142.0.0",
+  "version": "144.0.0",
+  "label": "v144",
+  "previous_application": "v143.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/26-Employee-Calendar-v100.sql (optional read-only reporting view; no mandatory migration)",
   "date": "2026-12-21",
-  "features": "Compact employee-calendar presentation: smaller header, filters, cards and cell actions; expanded view uses one matrix scroll region; existing controls, details, colours and scheduling behavior retained"
+  "features": "Open linked daily allocations from activity details and safely remove only one pending employee from shared work."
 }
