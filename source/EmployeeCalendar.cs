@@ -121,7 +121,17 @@ public static class EmployeeCalendar {
   var report=Report(s,p,new JsonObject{["from"]=date,["to"]=date,["projectId"]=pid});
   var candidates=J.A(report,"entries").Where(e=>!J.B(e,"cancelled")&&!J.B(e,"deleted")&&J.A(e,"links").Any(l=>J.S(l,"taskId")==tid&&J.S(l,"allocationId")==aid)).ToList();
   J.Require(candidates.Count==1,"The shared booking changed. Reopen the activity",409);
-  var entry=J.Clone(candidates[0]);entry["baseSignature"]=Signature(Linked(s,entry));return entry;
+  var entry=J.Clone(candidates[0]);var linked=Linked(s,entry);
+  // Allocations made directly in Daily Work can lack a stored Calendar plan.
+  // Use their saved team group; never absorb another centralized booking.
+  string team=J.S(row,"teamGroupId");
+  if(linked.Count==1&&J.S(entry,"sourceKey")=="daily:"+tid+":"+aid&&team!=""){
+   var peers=J.A(task,"allocations").Where(a=>J.S(a,"teamGroupId")==team&&J.S(a,"date")==date&&J.S(a,"plannedStartTime")==J.S(row,"plannedStartTime")&&J.S(a,"plannedEndTime")==J.S(row,"plannedEndTime"))
+    .Where(a=>!J.A(p.Project(pid),Field).Any(e=>!J.B(e,"deleted")&&!J.B(e,"cancelled")&&J.A(e,"links").Any(l=>J.S(l,"taskId")==tid&&J.S(l,"allocationId")==J.S(a,"id"))))
+    .Select(a=>(Task:task!,Row:a)).ToList();
+   if(peers.Count>1){linked=peers;entry=AllocationEntry(task!,linked,"daily-team:"+tid+":"+team);}
+  }
+  entry["baseSignature"]=Signature(linked);return entry;
  }
  static JsonObject Resolve(Snapshot s,Policy p,JsonObject body){
   string pid=J.S(body,"projectId"),id=J.S(body,"id");J.Require(Edit(p,pid),"Task allocation permission and project access required");
