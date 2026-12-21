@@ -1,3 +1,9 @@
+## v144 — 21 December 2026
+
+Link existing daily allocations to a plan activity in the same project/company/module with an audited reason. Preserve original actual activity, dates, hours, billing and timesheet records. Recorded work requires a manager or delegated manager. Show tagged work against the plan without duplicating project actuals or completing the baseline automatically.
+
+Remove one pending employee from shared allocated work while preserving colleagues’ recorded work. Update the central calendar and booking, retain per-visit AMC cancellation behavior, and offer a prefilled replacement allocation with normal availability checks. Record-level version checks protect concurrent edits. No database migration.
+
 ## v143 — 21 December 2026
 
 Compact the employee-calendar heading, action buttons, tabs, filters, legend, pagination and activity cards. Keep every control and the complete instructions, activity, project, hours and status text. Expanded desktop layout fits the viewport and gives the matrix one scroll region while preserving sticky date/employee headers. Reduce day-column spacing so a week fits across more desktop screens; use two filter columns and larger touch controls on mobile. Keep white/yellow/green client states and red weekend marking.
