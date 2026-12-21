@@ -95,7 +95,7 @@ body.ec-page-expanded #toast{z-index:1100}
 #employeeCalendarPage .ec-pager label{display:flex;align-items:center;gap:5px}
 #employeeCalendarPage .ec-pager select{height:28px;min-height:28px;padding:3px 6px;font-size:12px}
 #employeeCalendarPage .ec-pager .btn{min-height:28px;padding:4px 8px;font-size:11px}
-#employeeCalendarPage .ec-grid{max-height:calc(100dvh - 350px);min-height:260px;border-radius:5px;scrollbar-gutter:stable;overscroll-behavior:contain;scrollbar-width:thin}
+#employeeCalendarPage .ec-grid{max-height:calc(100dvh - 350px);min-height:260px;border-radius:5px;scrollbar-gutter:stable;scrollbar-width:thin}
 #employeeCalendarPage .ec-matrix{width:100%;min-width:100%}
 #employeeCalendarPage .ec-matrix td,#employeeCalendarPage .ec-matrix th{width:166px;min-width:160px;padding:6px;font-size:12px;line-height:1.35}
 #employeeCalendarPage .ec-matrix th:first-child{width:138px;min-width:138px;padding:8px;font-size:11px;line-height:1.4}
@@ -131,7 +131,7 @@ body.ec-page-expanded #toast{z-index:1100}
  #employeeCalendarPage.ec-expanded>.pageheading{flex-shrink:0}
  #employeeCalendarPage.ec-expanded>.employee-calendar{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}
  #employeeCalendarPage.ec-expanded .ec-tabs,#employeeCalendarPage.ec-expanded .ec-tools,#employeeCalendarPage.ec-expanded .ec-legend,#employeeCalendarPage.ec-expanded .ec-bottom{flex-shrink:0}
- #employeeCalendarPage.ec-expanded .ec-grid{flex:1;min-height:0;max-height:none}
+ #employeeCalendarPage.ec-expanded .ec-grid{flex:1;min-height:0;max-height:none;overscroll-behavior:contain}
  #employeeCalendarPage.ec-expanded .employee-calendar>.tablewrap{flex:1;min-height:0;overflow:auto}
  #employeeCalendarPage.ec-expanded .ec-share{display:flex;flex-direction:column;flex:1;min-height:0;padding:10px}
  #employeeCalendarPage.ec-expanded .ec-share>.tablewrap{flex:1;min-height:0;overflow:auto}
