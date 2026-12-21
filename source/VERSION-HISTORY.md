@@ -1,3 +1,9 @@
+## v146 — 21 December 2026
+
+Show saved Follow-up reminders in manager and employee calendars on their current meeting date. Include hours-only reservations that move during sick/annual leave, their instructions and duration, and a Review follow-up action opening the original activity. Follow-ups remain reminders and cannot be pushed as duplicate daily allocations. Preserve existing leave and overlap protection.
+
+Keep parent next-session dates aligned when leave moves a reminder. The actual-update form prefers the saved reminder date, so already-postponed reminders with an older summary also display correctly. No database migration or replay of work.
+
 ## v145 — 21 December 2026
 
 Link existing daily allocations to a plan activity in the same project/company/module with an audited reason. Preserve original actual activity, dates, hours, billing and timesheet records. Recorded work requires a manager or delegated manager. Show tagged work against the plan without duplicating project actuals or completing the baseline automatically.
