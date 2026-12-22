@@ -1,3 +1,7 @@
+## v151.0.0 — 22 December 2026
+
+AMC linking visit choices show visit number, due date, hours and allocated date/time without activity code or name. Mapping behavior is unchanged. No database migration.
+
 ## v150 — 22 December 2026
 
 Map direct AMC daily allocations to a contract, cycle and visit from Allocated work or the shared activity-update window. Show visit due date, required hours, saved date/time and activity code/name. Preserve original employees, dates, activity, work mode, actual hours, billing and native visit references. Support audited correction and explicit removal, historical contract terms and source/visit concurrency checks. Recorded-work mapping requires a project manager or authorized delegate.

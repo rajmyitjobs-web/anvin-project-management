@@ -1,5 +1,5 @@
-Project Tracker v150
-Application version: 150.0.0
-Installed base: v149.0.0
+Project Tracker v151
+Application version: 151.0.0
+Installed base: v150.0.0
 Prepared: 22 December 2026 (Qatar)
-Direct AMC daily-work mapping to contract/cycle/visit and schedule attribution. No database migration.
+AMC linking visit choices show schedule details only. No database migration.
