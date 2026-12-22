@@ -1,5 +1,5 @@
-Project Tracker v149
-Application version: 149.0.0
-Installed base: v148.0.0
+Project Tracker v150
+Application version: 150.0.0
+Installed base: v149.0.0
 Prepared: 22 December 2026 (Qatar)
-Completion review date changes and calendar date synchronization. No database migration.
+Direct AMC daily-work mapping to contract/cycle/visit and schedule attribution. No database migration.

@@ -1,3 +1,9 @@
+## v150 — 22 December 2026
+
+Map direct AMC daily allocations to a contract, cycle and visit from Allocated work or the shared activity-update window. Show visit due date, required hours, saved date/time and activity code/name. Preserve original employees, dates, activity, work mode, actual hours, billing and native visit references. Support audited correction and explicit removal, historical contract terms and source/visit concurrency checks. Recorded-work mapping requires a project manager or authorized delegate.
+
+AMC Schedule shows mapped work and planned/actual employee hours separately, with links back to the original activity. Mapping is attribution only: it does not create another task/visit, change qualification or transfer AMC cycle credit. Existing onsite/offsite/travel, billing, cancellation and schedule-allocation rules remain unchanged. Enforce project/company scope, block new mappings to cancelled visits, retain older-client metadata and keep individual mapped actuals scoped to authorized readers. The v149 calendar date fix remains included. No database migration.
+
 ## v149 — 22 December 2026
 
 Handle the Completion review date input by name as well as ID, matching the shared date-field helper. Previously a change to 21-Dec could leave the report request on 22-Dec. Share the selected date with Employee calendar, push review and dashboard drilldowns; extend the visible range when required and invalidate reads from the previous range. Preserve existing ranges when they already contain the selected date.
