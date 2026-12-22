@@ -169,3 +169,11 @@ body.ec-page-expanded #toast{z-index:1100}
 .employee-calendar .ec-items-toggle:hover{background:#ede7ff}
 .employee-calendar .ec-items-toggle:focus-visible{outline:2px solid #5745ba;outline-offset:2px}
 @media(max-width:760px){.employee-calendar .ec-items-toggle{min-height:36px}.employee-calendar .ec-day-items.is-expanded{max-height:55dvh}}
+
+/* Completion belongs to the employee; client confirmation retains card colours. */
+.employee-calendar .ec-actual-hours{font-size:11px;font-weight:600;margin:4px 0}
+.employee-calendar .ec-progress-badge{display:inline-block;padding:3px 6px;border-radius:4px;font-size:10px;font-weight:650;margin:2px 0 5px;line-height:1.3}
+.employee-calendar .ec-progress-completed{background:#dcf3e3;color:#176534}
+.employee-calendar .ec-progress-progress{background:#dfedff;color:#174fa3}
+.employee-calendar .ec-progress-not-updated,.employee-calendar .ec-progress-draft{background:#edf0f4;color:#4b5565}
+#employeeCalendarPage .ec-item .ec-client-status{display:block;margin-top:3px;font-size:10px}

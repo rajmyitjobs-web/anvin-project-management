@@ -6,3 +6,7 @@
 .daily-work-instructions{margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}
 
 .daily-compact .daily-allocation-date{white-space:nowrap}
+
+.daily-compact .daily-time-range{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:12px}
+
+@media(min-width:801px){.daily-compact{overflow-x:auto}.daily-compact table{min-width:1150px}.daily-compact th:first-child{width:24%}.daily-compact th:last-child{width:22%}.daily-compact th:nth-child(5),.daily-compact th:nth-child(6){width:11%}}

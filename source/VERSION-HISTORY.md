@@ -1,3 +1,7 @@
+## v155.0.0 — 22 December 2026
+
+Calendar activity cards show each employee’s saved actual hours and Not updated / In progress / Completed badges, with daily completed/pending counts. Client confirmation colours and independent two-card expansion remain. Shared-work colleagues retain independent status/percentage; the actual editor now saves the selected employee’s percentage and audit entry, with server permission/range/work-date checks. Legacy shared work with no individual percentage shows In progress without borrowing another employee’s/task percentage. Daily allocations grid adds allocated and actual from–to time columns using saved clock values; hours-only actuals show Time not recorded. No inferred times, data backfill or database migration.
+
 ## v154.0.0 — 22 December 2026
 
 Daily team image adds Download Word report (.docx), using all accessible employees and saved daily allocations for the selected date, independent of pagination and compact calendar cards. The editable landscape report contains employee, project, full instructions/activity/module, time, planned hours in H.MM, status, leave and no-work rows, total planned employee hours and an excluded unpushed-plan notice. Table headers repeat over pages. Export permission and current signed-in report state are required. Existing PNG export remains. No database migration.

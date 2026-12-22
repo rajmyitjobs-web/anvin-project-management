@@ -1,5 +1,5 @@
-Project Tracker v154
-Application version: 154.0.0
-Installed base: v153.0.0
+Project Tracker v155
+Application version: 155.0.0
+Installed base: v154.0.0
 Prepared: 22 December 2026 (Qatar)
-Daily team Word report download; existing PNG download retained. No database migration.
+Employee calendar progress and actual hours; daily grid allocated/actual time ranges. No database migration.
