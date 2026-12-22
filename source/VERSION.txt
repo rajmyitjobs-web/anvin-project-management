@@ -1,5 +1,5 @@
-Project Tracker v147
-Application version: 147.0.0
-Installed base: v146.0.0
+Project Tracker v148
+Application version: 148.0.0
+Installed base: v147.0.0
 Prepared: 22 December 2026 (Qatar)
-Shared module plan-link choices and implementation activity/code identification. No database migration.
+Daily completion review, private 8-hour tracking and in-app reminders. No database migration.

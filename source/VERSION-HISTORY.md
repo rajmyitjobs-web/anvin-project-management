@@ -1,3 +1,9 @@
+## v148 — 22 December 2026
+
+Add Daily completion review to the calendar and summary cards to manager dashboards. Track confirmed per-employee allocations, missing updates, incomplete work and actual hours separately. Count saved allocation actuals once across all projects; exclude plan tags, baseline proposals, legacy aggregate duplication and follow-up reservations. Project filters narrow activity detail while the daily hours target stays across all projects. Preserve employee ordering; exclude CTO/CEO from employee tracking.
+
+Employees receive private daily-target cards and in-app notices after 17:00 Qatar time, plus previous-working-day review and manager-requested reminders. Approved leave, weekends and active public holidays are exempt from the 8-hour target. Manager reminders are audited, private and idempotent per employee/date. These are in-app reminders while connected or on next sign-in; no Teams/email integration or browser push service. Existing actual-update forms remain the update path, with no automatic completion or hours changes. Desktop/mobile filters, details, notification scope and stale-session guards are covered by domain/browser tests. No database migration.
+
 ## v147 — 22 December 2026
 
 Daily work in a specific module can link to a shared General project-plan activity within the same project and company. Retain the source module, actuals and original activity; another specific module remains ineligible. Recognize existing Us implementation activity rows even when legacy tasks lack plan flags, while keeping headings, totals and Client dependencies out of link targets.
