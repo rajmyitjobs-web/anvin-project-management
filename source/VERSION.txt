@@ -1,5 +1,5 @@
-Project Tracker v146
-Application version: 146.0.0
-Installed base: v145.0.0
+Project Tracker v147
+Application version: 147.0.0
+Installed base: v146.0.0
 Prepared: 21 December 2026 (Qatar)
-Central calendar visibility and review of leave-postponed follow-up reminders. No database migration.
+Shared module plan-link choices and implementation activity/code identification. No database migration.

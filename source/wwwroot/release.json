@@ -1,9 +1,9 @@
 {
-  "version": "146.0.0",
-  "label": "v146",
-  "previous_application": "v145.0.0",
+  "version": "147.0.0",
+  "label": "v147",
+  "previous_application": "v146.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/26-Employee-Calendar-v100.sql (optional read-only reporting view; no mandatory migration)",
   "date": "2026-12-21",
-  "features": "Show confirmed follow-up reminders on the centralized calendar, including untimed reservations postponed by leave; review their saved dates without creating duplicate daily work"
+  "features": "List shared General project-plan targets for module-specific daily work; identify implementation activity, phase, activity code/name, plan module and dates when linking"
 }
