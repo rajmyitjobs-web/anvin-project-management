@@ -1,3 +1,9 @@
+## v147 — 21 December 2026
+
+Daily work in a specific module can link to a shared General project-plan activity within the same project and company. Retain the source module, actuals and original activity; another specific module remains ineligible. Recognize existing Us implementation activity rows even when legacy tasks lack plan flags, while keeping headings, totals and Client dependencies out of link targets.
+
+Identify each choice by Implementation ACTIVITY, surrounding phase, Activity code/name, plan module and dates. Show selected details and the saved plan activity alongside the link. Existing permissions, audit reasons, record concurrency and single-count actuals remain enforced. No database migration.
+
 ## v146 — 21 December 2026
 
 Show saved Follow-up reminders in manager and employee calendars on their current meeting date. Include hours-only reservations that move during sick/annual leave, their instructions and duration, and a Review follow-up action opening the original activity. Follow-ups remain reminders and cannot be pushed as duplicate daily allocations. Preserve existing leave and overlap protection.
