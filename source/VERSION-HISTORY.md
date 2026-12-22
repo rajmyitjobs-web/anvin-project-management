@@ -1,3 +1,7 @@
+## v152.0.0 — 22 December 2026
+
+Employee calendar shows two time-ordered activities per employee/day, with Show more / Show less controls and a bounded scrollable expanded list. Expansion is independent for each cell and retained through view redraws; it resets on workspace logout. Calendar, review, exports and booking actions retain all records. Quick work entries are identified in the calendar, including pending and completed work and actual-date corrections, using the original allocation and existing visibility permissions. No database migration.
+
 ## v151.0.0 — 22 December 2026
 
 AMC linking visit choices show visit number, due date, hours and allocated date/time without activity code or name. Mapping behavior is unchanged. No database migration.

@@ -160,3 +160,12 @@ body.ec-page-expanded #toast{z-index:1100}
  #employeeCalendarPage .ec-legend{font-size:10px}
  #employeeCalendarPage.ec-expanded{height:100dvh;padding:10px;overflow:auto}
 }
+
+/* Two visible activities per employee/day, with an independently bounded expanded list. */
+.employee-calendar .ec-day-summary{font-size:10px;font-weight:600;color:#52647c;margin:0 0 5px}
+.employee-calendar .ec-day-items.is-expanded{max-height:380px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:3px}
+.employee-calendar .ec-day-more[hidden]{display:none!important}
+.employee-calendar .ec-items-toggle{display:block;width:100%;margin:4px 0 5px;padding:6px 5px;border:1px solid #c7bff0;border-radius:5px;background:#f6f3ff;color:#5745ba;font-size:11px;font-weight:600;text-align:center;cursor:pointer}
+.employee-calendar .ec-items-toggle:hover{background:#ede7ff}
+.employee-calendar .ec-items-toggle:focus-visible{outline:2px solid #5745ba;outline-offset:2px}
+@media(max-width:760px){.employee-calendar .ec-items-toggle{min-height:36px}.employee-calendar .ec-day-items.is-expanded{max-height:55dvh}}
