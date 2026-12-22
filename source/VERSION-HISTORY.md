@@ -1,3 +1,7 @@
+## v153.0.0 — 22 December 2026
+
+New calendar plans save against current server state despite unrelated workspace revision changes. Existing save/postpone forms use an activity version based on the stored calendar item, linked task records and relevant AMC contract, protecting same-work edits while accepting unrelated changes. Save checks latest employee bookings and permits touching time boundaries. Background refresh invalidation no longer rejects these safe open forms. Leave previews, push and destructive action protections remain unchanged; permissions, leave/weekend rules and required fields still apply. No database migration.
+
 ## v152.0.0 — 22 December 2026
 
 Employee calendar shows two time-ordered activities per employee/day, with Show more / Show less controls and a bounded scrollable expanded list. Expansion is independent for each cell and retained through view redraws; it resets on workspace logout. Calendar, review, exports and booking actions retain all records. Quick work entries are identified in the calendar, including pending and completed work and actual-date corrections, using the original allocation and existing visibility permissions. No database migration.
