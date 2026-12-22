@@ -1,3 +1,7 @@
+## v154.0.0 — 22 December 2026
+
+Daily team image adds Download Word report (.docx), using all accessible employees and saved daily allocations for the selected date, independent of pagination and compact calendar cards. The editable landscape report contains employee, project, full instructions/activity/module, time, planned hours in H.MM, status, leave and no-work rows, total planned employee hours and an excluded unpushed-plan notice. Table headers repeat over pages. Export permission and current signed-in report state are required. Existing PNG export remains. No database migration.
+
 ## v153.0.0 — 22 December 2026
 
 New calendar plans save against current server state despite unrelated workspace revision changes. Existing save/postpone forms use an activity version based on the stored calendar item, linked task records and relevant AMC contract, protecting same-work edits while accepting unrelated changes. Save checks latest employee bookings and permits touching time boundaries. Background refresh invalidation no longer rejects these safe open forms. Leave previews, push and destructive action protections remain unchanged; permissions, leave/weekend rules and required fields still apply. No database migration.
