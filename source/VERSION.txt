@@ -1,5 +1,5 @@
-Project Tracker v152
-Application version: 152.0.0
-Installed base: v151.0.0
+Project Tracker v153
+Application version: 153.0.0
+Installed base: v152.0.0
 Prepared: 22 December 2026 (Qatar)
-Two-card calendar with independent bounded expand/collapse and identified Quick work entries. No database migration.
+Calendar plan saves tolerate unrelated updates and recheck latest confirmed bookings; existing edits protect relevant work. No database migration.

@@ -1,9 +1,9 @@
 {
-  "version": "152.0.0",
-  "label": "v152",
-  "previous_application": "v151.0.0",
+  "version": "153.0.0",
+  "label": "v153",
+  "previous_application": "v152.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/26-Employee-Calendar-v100.sql (optional read-only reporting view; no mandatory migration)",
   "date": "2026-12-22",
-  "features": "Compact employee calendar: two activities per employee/day with bounded expand/collapse; Quick work identified and included on its effective work date"
+  "features": "Calendar save validates latest employee time slots without blocking unrelated workspace saves; relevant activity version protects existing edits"
 }
