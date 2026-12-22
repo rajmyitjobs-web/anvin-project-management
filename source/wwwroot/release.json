@@ -1,9 +1,9 @@
 {
-  "version": "148.0.0",
-  "label": "v148",
-  "previous_application": "v147.0.0",
+  "version": "149.0.0",
+  "label": "v149",
+  "previous_application": "v148.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/26-Employee-Calendar-v100.sql (optional read-only reporting view; no mandatory migration)",
   "date": "2026-12-22",
-  "features": "Daily completion review in calendar and dashboards; separate missing updates, incomplete work and 8-hour shortfalls; private employee in-app reminders and manager follow-up"
+  "features": "Fix Completion review date input reloads and keep selected date/calendar range synchronized across review tabs; clearer empty status filters"
 }

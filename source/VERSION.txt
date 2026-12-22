@@ -1,5 +1,5 @@
-Project Tracker v148
-Application version: 148.0.0
-Installed base: v147.0.0
+Project Tracker v149
+Application version: 149.0.0
+Installed base: v148.0.0
 Prepared: 22 December 2026 (Qatar)
-Daily completion review, private 8-hour tracking and in-app reminders. No database migration.
+Completion review date changes and calendar date synchronization. No database migration.

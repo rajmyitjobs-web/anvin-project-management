@@ -1,3 +1,9 @@
+## v149 — 22 December 2026
+
+Handle the Completion review date input by name as well as ID, matching the shared date-field helper. Previously a change to 21-Dec could leave the report request on 22-Dec. Share the selected date with Employee calendar, push review and dashboard drilldowns; extend the visible range when required and invalidate reads from the previous range. Preserve existing ranges when they already contain the selected date.
+
+Explain that status filters can hide completed work and offer Clear filters / show all without changing the date. Browser regressions reproduce the old date request and verify previous-day allocated work, both tab directions, previous-workday navigation, desktop/mobile date inputs and no booking writes. Allocation records, hours, permissions and completion calculations are unchanged. No database migration.
+
 ## v148 — 22 December 2026
 
 Add Daily completion review to the calendar and summary cards to manager dashboards. Track confirmed per-employee allocations, missing updates, incomplete work and actual hours separately. Count saved allocation actuals once across all projects; exclude plan tags, baseline proposals, legacy aggregate duplication and follow-up reservations. Project filters narrow activity detail while the daily hours target stays across all projects. Preserve employee ordering; exclude CTO/CEO from employee tracking.
