@@ -9,8 +9,8 @@ namespace MyProjectManagement;
 public static class EmployeeCalendar {
  public const string Field="employeeCalendarPlans";
  static readonly string[][] EmployeeOrder=[["rajesh"],["manoj"],["kareem"],["faheem"],["ayoob"],["akshay"],["shessy"],["joshuva","joshua"],["athira"],["eric"],["hasif"],["mazher"]];
- static int EmployeeRank(JsonObject member){var words=Regex.Matches(J.S(member,"name").ToLowerInvariant(),"[a-z]+").Select(m=>m.Value).ToHashSet();int rank=Array.FindIndex(EmployeeOrder,aliases=>aliases.Any(words.Contains));return rank<0?EmployeeOrder.Length:rank;}
- static bool Executive(JsonObject settings,JsonObject member){
+ internal static int EmployeeRank(JsonObject member){var words=Regex.Matches(J.S(member,"name").ToLowerInvariant(),"[a-z]+").Select(m=>m.Value).ToHashSet();int rank=Array.FindIndex(EmployeeOrder,aliases=>aliases.Any(words.Contains));return rank<0?EmployeeOrder.Length:rank;}
+ internal static bool Executive(JsonObject settings,JsonObject member){
   bool Match(string text)=>new[]{"CTO","CEO","CHIEFTECHNOLOGYOFFICER","CHIEFEXECUTIVEOFFICER"}.Contains(Regex.Replace(text.ToUpperInvariant(),"[^A-Z0-9]",""));
   string key=J.S(member,"role");var role=MasterData.Roles(settings).OfType<JsonObject>().FirstOrDefault(r=>J.S(r,"name")==key);
   return Match(key)||new[]{"name","label","code"}.Any(field=>Match(J.S(role,field)));
