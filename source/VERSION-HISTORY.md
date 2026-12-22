@@ -1,4 +1,4 @@
-## v147 — 21 December 2026
+## v147 — 22 December 2026
 
 Daily work in a specific module can link to a shared General project-plan activity within the same project and company. Retain the source module, actuals and original activity; another specific module remains ineligible. Recognize existing Us implementation activity rows even when legacy tasks lack plan flags, while keeping headings, totals and Client dependencies out of link targets.
 
