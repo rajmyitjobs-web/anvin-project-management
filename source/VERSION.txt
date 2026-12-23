@@ -1,5 +1,5 @@
-Project Tracker v156
-Application version: 156.0.0
-Installed base: v155.0.0
+Project Tracker v158
+Application version: 158.0.0
+Installed base: v156.0.0 (v157 rolled back)
 Prepared: 23 December 2026 (Qatar)
-Employee names in project-plan input instead of visible internal IDs. No database migration.
+Select all review/push and calendar booking checks with next-free time suggestions. No database migration.

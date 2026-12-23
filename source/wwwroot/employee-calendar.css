@@ -177,3 +177,5 @@ body.ec-page-expanded #toast{z-index:1100}
 .employee-calendar .ec-progress-progress{background:#dfedff;color:#174fa3}
 .employee-calendar .ec-progress-not-updated,.employee-calendar .ec-progress-draft{background:#edf0f4;color:#4b5565}
 #employeeCalendarPage .ec-item .ec-client-status{display:block;margin-top:3px;font-size:10px}
+
+.employee-calendar .ec-select-all{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;cursor:pointer}.employee-calendar .ec-select-all input{width:16px;height:16px;flex:0 0 16px;margin:0;accent-color:#5745ba}
