@@ -1,7 +1,3 @@
-## v157.0.0 — 23 December 2026
-
-The shared My tasks / Daily activity update window adds Actual from/to (Qatar) and an optional whole-minute break. Entering both times calculates net H.MM actual hours; the saved range appears in the existing grid columns and reloads into the editor. Clock metadata is saved in the existing employee allocation and actual history, retaining IDs, colleagues and the planned schedule. Both blank preserves hours-only reporting; planned times are not copied into actuals. Server validation rejects partial/reversed ranges, invalid breaks and new/edited actual hours inconsistent with the clock range. No inferred historical times or database migration.
-
 ## v156.0.0 — 23 December 2026
 
 Implementation project-plan Assigned People inputs display employee names when existing rows contain internal IDs. Employee selection inserts names instead of IDs and avoids duplicate selections. Name/email resolution still links the same employee records; duplicate names use company email when available. Template instructions now request names rather than IDs. No employee identities or stored assignments are rewritten. No database migration.
