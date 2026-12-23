@@ -1,3 +1,7 @@
+## v158.0.0 — 23 December 2026
+
+Evening review & push adds Select all for visible eligible activities, with partial-selection state and shared-visit deduplication. Calendar booking saves and availability checks include explicitly saved unpushed calendar plans, while unallocated baselines, client-confirmation-only proposals and unreviewed AMC plans remain advisory. New bookings suggest a common free interval for selected employees and the current duration within 08:30–18:00; manual time edits and existing bookings are retained unless Next available time is requested. Moves and leave postponement/cover selection also avoid explicitly booked tentative calendar slots. Push retains its final confirmed-booking check. The v156 hours-only actual update form remains restored; v157 actual-clock entry is not reintroduced. No database migration.
+
 ## v156.0.0 — 23 December 2026
 
 Implementation project-plan Assigned People inputs display employee names when existing rows contain internal IDs. Employee selection inserts names instead of IDs and avoids duplicate selections. Name/email resolution still links the same employee records; duplicate names use company email when available. Template instructions now request names rather than IDs. No employee identities or stored assignments are rewritten. No database migration.
