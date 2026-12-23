@@ -1,5 +1,5 @@
-Project Tracker v157
-Application version: 157.0.0
-Installed base: v156.0.0
+Project Tracker v156
+Application version: 156.0.0
+Installed base: v155.0.0
 Prepared: 23 December 2026 (Qatar)
-Actual from/to clock entry, calculated hours and audited times. Hours-only records remain supported. No database migration.
+Employee names in project-plan input instead of visible internal IDs. No database migration.
