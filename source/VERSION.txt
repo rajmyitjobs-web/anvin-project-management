@@ -1,5 +1,5 @@
-Project Tracker v155
-Application version: 155.0.0
-Installed base: v154.0.0
-Prepared: 22 December 2026 (Qatar)
-Employee calendar progress and actual hours; daily grid allocated/actual time ranges. No database migration.
+Project Tracker v156
+Application version: 156.0.0
+Installed base: v155.0.0
+Prepared: 23 December 2026 (Qatar)
+Employee names in project-plan input instead of visible internal IDs. No database migration.

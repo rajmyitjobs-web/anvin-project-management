@@ -1,9 +1,9 @@
 {
-  "version": "155.0.0",
-  "label": "v155",
-  "previous_application": "v154.0.0",
+  "version": "156.0.0",
+  "label": "v156",
+  "previous_application": "v155.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/26-Employee-Calendar-v100.sql (optional read-only reporting view; no mandatory migration)",
-  "date": "2026-12-22",
-  "features": "Per-employee calendar completion badges, actual hours and daily completion counts; daily allocation grid shows allocated and actual from-to times"
+  "date": "2026-12-23",
+  "features": "Project plan employee fields show names instead of internal IDs; existing assignment links preserved"
 }

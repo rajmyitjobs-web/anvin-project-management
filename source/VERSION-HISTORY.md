@@ -1,3 +1,7 @@
+## v156.0.0 — 23 December 2026
+
+Implementation project-plan Assigned People inputs display employee names when existing rows contain internal IDs. Employee selection inserts names instead of IDs and avoids duplicate selections. Name/email resolution still links the same employee records; duplicate names use company email when available. Template instructions now request names rather than IDs. No employee identities or stored assignments are rewritten. No database migration.
+
 ## v155.0.0 — 22 December 2026
 
 Calendar activity cards show each employee’s saved actual hours and Not updated / In progress / Completed badges, with daily completed/pending counts. Client confirmation colours and independent two-card expansion remain. Shared-work colleagues retain independent status/percentage; the actual editor now saves the selected employee’s percentage and audit entry, with server permission/range/work-date checks. Legacy shared work with no individual percentage shows In progress without borrowing another employee’s/task percentage. Daily allocations grid adds allocated and actual from–to time columns using saved clock values; hours-only actuals show Time not recorded. No inferred times, data backfill or database migration.
