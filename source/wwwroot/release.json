@@ -1,9 +1,9 @@
 {
-  "version": "161.0.0",
-  "label": "v161",
-  "previous_application": "v160.0.0",
+  "version": "162.0.0",
+  "label": "v162",
+  "previous_application": "v161.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/26-Employee-Calendar-v100.sql (optional read-only reporting view; no mandatory migration)",
   "date": "2026-12-24",
-  "features": "Paginated AMC monitoring with Contracts/Cycle fulfillment/Schedules tabs, actual hours beside project, expandable full breakdown, compact responsive layout, project/customer search and unchanged full Excel export"
+  "features": "Employee actual updates allow performed activity and Onsite/Offsite choices per allocation, with audit history, protected shared plans, consistent reports and actual-mode AMC credit"
 }
