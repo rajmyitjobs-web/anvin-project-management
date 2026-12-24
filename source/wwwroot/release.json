@@ -1,9 +1,9 @@
 {
-  "version": "160.0.0",
-  "label": "v160",
-  "previous_application": "v159.0.0",
+  "version": "161.0.0",
+  "label": "v161",
+  "previous_application": "v160.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/26-Employee-Calendar-v100.sql (optional read-only reporting view; no mandatory migration)",
   "date": "2026-12-24",
-  "features": "Copy for AMC renewal opens prefilled new project; requires changed code, name and both AMC period dates; editable modules and employee roster; preserves source and excludes old work/history"
+  "features": "Paginated AMC monitoring with Contracts/Cycle fulfillment/Schedules tabs, actual hours beside project, expandable full breakdown, compact responsive layout, project/customer search and unchanged full Excel export"
 }
