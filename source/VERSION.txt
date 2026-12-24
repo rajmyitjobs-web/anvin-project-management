@@ -1,5 +1,5 @@
-Project Tracker v159
-Application version: 159.0.0
-Installed base: v158.0.0
+Project Tracker v160
+Application version: 160.0.0
+Installed base: v159.0.0
 Prepared: 24 December 2026 (Qatar)
-Project/AMC closure with one-month work buffer and expanded calendar list spacing. No database migration.
+Copy for AMC renewal with mandatory code/name/period changes and editable modules/employees. No database migration.
