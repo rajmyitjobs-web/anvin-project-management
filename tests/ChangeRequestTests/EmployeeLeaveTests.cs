@@ -3,7 +3,7 @@ using System.Text.Json.Nodes;
 public static class EmployeeLeaveTests {
  static void Check(bool v,string message){if(!v)throw new Exception(message);}
  static ApiError Deny(Action a){try{a();}catch(ApiError e){return e;}throw new Exception("Expected leave validation");}
- static DateOnly Thursday(){var day=J.Today.AddDays(1);while(day.DayOfWeek!=DayOfWeek.Thursday)day=day.AddDays(1);return day;}
+ static DateOnly Thursday(){var day=J.Today.AddDays(1);while(day.DayOfWeek!=DayOfWeek.Thursday||!((day.AddDays(2).Day>=8&&day.AddDays(2).Day<=14)||(day.AddDays(2).Day>=22&&day.AddDays(2).Day<=28)))day=day.AddDays(1);return day;}
  static string Day(int n=0)=>Amc.Date(Thursday().AddDays(n));
  internal static AppUser Owner(Snapshot s)=>new(s.Owner,s.Id,"owner@test.invalid","",true,null,false,false,0,null,"");
  static JsonObject Body(Snapshot s,string date,string type="Annual Leave",string employee="one")=>new(){["action"]="leave",["expectedRevision"]=s.Revision,["employeeId"]=employee,["leaveFrom"]=date,["leaveTo"]=date,["leaveType"]=type};

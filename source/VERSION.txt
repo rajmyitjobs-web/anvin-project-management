@@ -1,5 +1,5 @@
-Project Tracker v158
-Application version: 158.0.0
-Installed base: v156.0.0 (v157 rolled back)
-Prepared: 23 December 2026 (Qatar)
-Select all review/push and calendar booking checks with next-free time suggestions. No database migration.
+Project Tracker v159
+Application version: 159.0.0
+Installed base: v158.0.0
+Prepared: 24 December 2026 (Qatar)
+Project/AMC closure with one-month work buffer and expanded calendar list spacing. No database migration.
