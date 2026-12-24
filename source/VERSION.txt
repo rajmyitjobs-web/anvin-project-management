@@ -1,5 +1,5 @@
-Project Tracker v160
-Application version: 160.0.0
-Installed base: v159.0.0
+Project Tracker v161
+Application version: 161.0.0
+Installed base: v160.0.0
 Prepared: 24 December 2026 (Qatar)
-Copy for AMC renewal with mandatory code/name/period changes and editable modules/employees. No database migration.
+Paginated compact AMC monitoring and easy access to actual hours. Presentation changes only; no database migration.
