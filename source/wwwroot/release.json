@@ -1,9 +1,9 @@
 {
-  "version": "159.0.0",
-  "label": "v159",
-  "previous_application": "v158.0.0",
+  "version": "160.0.0",
+  "label": "v160",
+  "previous_application": "v159.0.0",
   "required_database_patch": "v35",
   "optional_database_migration": "database/26-Employee-Calendar-v100.sql (optional read-only reporting view; no mandatory migration)",
   "date": "2026-12-24",
-  "features": "Project and AMC closure with one Qatar calendar month buffer, then read-only work protection; expanded calendar activities use main calendar scrolling"
+  "features": "Copy for AMC renewal opens prefilled new project; requires changed code, name and both AMC period dates; editable modules and employee roster; preserves source and excludes old work/history"
 }
