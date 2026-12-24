@@ -1,5 +1,5 @@
-Project Tracker v161
-Application version: 161.0.0
-Installed base: v160.0.0
+Project Tracker v162
+Application version: 162.0.0
+Installed base: v161.0.0
 Prepared: 24 December 2026 (Qatar)
-Paginated compact AMC monitoring and easy access to actual hours. Presentation changes only; no database migration.
+Actual activity and Onsite/Offsite selection per employee, with reporting and AMC classification. No database migration.

@@ -16,8 +16,8 @@ public static class GeneralActivity {
   bool planChanged=old is null||new[]{"instructions"}.Any(k=>!JsonNode.DeepEquals(row[k],old[k]));
   if(general&&planChanged)J.Require(Instructions(task,row)!="","Instructions are required for General activity",400);
   string id=J.S(row,"actualActivityId");bool identityChanged=!JsonNode.DeepEquals(row["actualActivityId"],old?["actualActivityId"])||!JsonNode.DeepEquals(row["actualActivityName"],old?["actualActivityName"]);
-  if(!general){J.Require(!identityChanged,"Performed activity selection applies only to General activity",400);return;}
-  bool changed=old is null||new[]{"actualHours","actualWorkDate","actualStartTime","actualEndTime","actualBreakMinutes","status","completionRemarks","actualSavedAt","actualHistory","deliveredUnits","countsAsAmcVisit","actualActivityId","actualActivityName"}.Any(k=>!JsonNode.DeepEquals(row[k],old[k]));
+  if(!general&&id==""){J.Require(J.S(row,"actualActivityName")=="","Choose a performed activity before setting its name",400);return;}
+  bool changed=old is null||new[]{"actualHours","actualWorkDate","actualStartTime","actualEndTime","actualBreakMinutes","status","completionRemarks","actualSavedAt","actualHistory","deliveredUnits","countsAsAmcVisit","actualActivityId","actualActivityName","actualWorkMode"}.Any(k=>!JsonNode.DeepEquals(row[k],old[k]));
   bool reporting=Workforce.HasActual(row)||J.S(row,"actualSavedAt")!=""||J.S(row,"actualWorkDate")!=""||J.S(row,"status")!="Planned"||identityChanged;
   if(!changed||!reporting)return;
   var master=J.A(state.Settings,"activityMaster").FirstOrDefault(m=>J.S(m,"id")==id&&ActivityTypes.Id(m)==ActivityTypes.Id(task)&&!Is(state.Settings,J.S(m,"id"),J.S(m,"name")));
